@@ -21,6 +21,8 @@ beforeEach(() => {
   stubMatchMedia();
   // jsdom logs "not implemented" for scrollTo.
   vi.stubGlobal('scrollTo', vi.fn());
+  // jsdom has no scrollIntoView either.
+  Element.prototype.scrollIntoView = vi.fn();
   // No test may reach the real GitHub API; tests that need an answer stub fetch themselves.
   vi.stubGlobal(
     'fetch',

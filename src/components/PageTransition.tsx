@@ -14,6 +14,9 @@ export function PageTransition({ children }: PageTransitionProps) {
   const [displayed, setDisplayed] = useState(location);
   // While the router is ahead of what is on screen, the old page is leaving.
   const stage = location.pathname === displayed.pathname ? 'enter' : 'exit';
+  // A change of the part after the # (or of the query) on the same page is not a new page: it is shown
+  // at once, as the page itself reads it, for example to choose a topic of the documentation.
+  const shown = stage === 'enter' ? location : displayed;
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget || stage !== 'exit') return;
@@ -23,7 +26,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
   return (
     <div className={`page page--${stage}`} onAnimationEnd={handleAnimationEnd}>
-      {children(displayed)}
+      {children(shown)}
     </div>
   );
 }

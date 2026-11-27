@@ -37,4 +37,32 @@ describe('Markdown', () => {
     renderMarkdown('| A | B |\n| --- | --- |\n| 1 | 2 |');
     expect(screen.getByRole('table').parentElement).toHaveClass('table-scroll');
   });
+
+  it('shows a screenshot of the app for an image whose address is "screenshot:<name>"', () => {
+    const { container } = renderMarkdown('Look:\n\n![The Dashboard](screenshot:dashboard)');
+
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Enlarge the screenshot: The Dashboard' })).toBeInTheDocument();
+    expect(container.querySelector('p .screenshot')).not.toBeNull();
+  });
+
+  it('leaves out every other image, so a page never loads a picture from elsewhere', () => {
+    const { container } = renderMarkdown('![Tracker](https://example.com/pixel.png)');
+
+    expect(container.querySelector('img')).toBeNull();
+    expect(container).not.toHaveTextContent('Tracker');
+  });
+
+  it('shows the description of a screenshot that is not there', () => {
+    const { container } = renderMarkdown('![Missing picture](screenshot:nothing)');
+
+    expect(container).toHaveTextContent('Missing picture');
+    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('shows a screenshot given without a description', () => {
+    const { container } = renderMarkdown('![](screenshot:dashboard)');
+
+    expect(container.querySelector('img')).not.toBeNull();
+  });
 });

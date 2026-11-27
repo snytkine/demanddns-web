@@ -1,27 +1,105 @@
 # Features
 
-Demand DNS brings the DNS server for your local network and its administration together in one application.
+Demand DNS brings a DNS server for your local network and its administration together in one desktop application for macOS and Windows. Each feature below says whether it is in the **Free** version, in **PRO**, or comes with the next version.
 
 ## Graphical administration
 
-Manage everything from a GUI. Add zones and records, change settings and review activity without editing configuration files by hand.
+_Free and PRO_
+
+Manage everything from a native-looking app: zones and records, upstream servers, settings and the log. The Dashboard shows at a glance whether the server is running, the address other devices should use, and how many queries were answered in the last hour, how many from the cache and how many by your own zones.
+
+![The Dashboard: server status, the DNS server address, traffic of the last hour and the limits of your version](screenshot:dashboard)
+
+## Menu bar control
+
+_Free and PRO_
+
+Demand DNS lives in the menu bar. The server keeps running when you close the window. Open any view, pause or restart the server, or quit, from the menu.
+
+![The menu bar menu with the views, Pause, Restart and Quit](screenshot:menubar_menu)
 
 ## Local names for local devices
 
-Give workstations, servers, printers and services on your network memorable names, and keep those names under your own control.
+_Free: 1 zone and 3 records. PRO: any number of zones and up to 10,000 records._
+
+Add your own zones and give workstations, servers, printers and services memorable names. Records can be A, AAAA, CNAME, MX, TXT, NS, SRV, PTR or CAA, with up to six values each. Changes take effect at once, and names you do not define still work: they go to the upstream servers. PRO adds wildcard records, such as `*.example.com`.
+
+## Export and import
+
+_Free and PRO_
+
+Save your zones, and optionally your settings, to a plain text file as a backup, or to move them to Demand DNS on another computer. The file never holds accounts, passwords or any private information.
 
 ## Fast answers from cache
 
-Answers are cached on your network segment, so repeated lookups are served locally instead of travelling to the Internet every time.
+_Free and PRO_
+
+Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
+
+![Settings: the cache size, Cache+, block lists and the appearance](screenshot:settings)
 
 ## Upstream forwarding
 
-Names that Demand DNS does not know are forwarded to the upstream resolvers you choose. Only those queries leave your network.
+_Free: one upstream server. PRO: up to four._
+
+Names that Demand DNS does not know are forwarded to the upstream servers you choose, and only those queries leave your network. When a server does not answer, the next one is asked.
+
+## Encrypted upstream DNS
+
+_Free: Cloudflare, Google and Quad9. PRO: also AdGuard, NextDNS and servers of your own choice._
+
+Talk to your upstream servers over DNS over HTTPS (DoH) or DNS over TLS (DoT), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
+
+## DNS block lists
+
+_PRO, in the next version_
+
+Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
 
 ## Query visibility
 
-See which devices are asking for which names, so you can understand and troubleshoot what is happening on your network.
+_Free and PRO_
+
+See which devices ask for which names. **Logs** lists every query of the last seven days with its result and where the answer came from: your own zone, the cache, an upstream server or a block list. Filter by name, device, type or result, and sort by any column.
+
+![Logs: every query with its result and where the answer came from](screenshot:logs)
+
+**Statistics** charts the same data over the last hour, day or week, so you can see how much the cache and your own zones do for you.
+
+![Statistics: queries over time by where the answer came from](screenshot:statistics)
+
+**Events** records starts, stops, errors, configuration changes and every remote administration login.
+
+![Events: starts, stops, configuration changes and logins](screenshot:events_view)
+
+## Use it from any device
+
+_Free and PRO_
+
+The server listens on port 53 over UDP and TCP, on IPv4 and IPv6. Point other computers, phones or your router's DHCP settings at the address the Dashboard shows, and every device on the network gets your local names, the cache and more privacy.
+
+## Remote administration
+
+_Free: read-only. PRO: full read and write._
+
+Look after the server from another computer on your network with just a web browser. The web interface looks like the app. Each person gets an account of their own (one in the free version, up to ten in PRO), and every change is recorded in Events with the person who made it. Reach it by name at `demanddns.local`, limit it to the computers you choose, and encrypt it with https using a certificate authority the app makes for itself.
+
+![The login page of the remote administration web interface](screenshot:remote_web_based_admin_login)
+
+![The Zones page in a browser through remote administration](screenshot:remote_admin_functionality)
+
+## Updates
+
+_Free and PRO, in the next version_
+
+The app looks for a newer version when it starts and every 12 hours, and tells you on the Dashboard, where you can upgrade or skip that version. The check only asks GitHub for the list of releases and sends nothing about you or your computer. You can switch it off in Settings and check by hand in About.
+
+## Light and dark
+
+_Free and PRO_
+
+The app and the web interface follow your system's light or dark appearance, and you can choose either one yourself.
 
 ## Locally hosted
 
-Demand DNS runs on hardware you own, on your own network. Your DNS configuration and query history stay with you.
+Demand DNS runs on a computer you own, on your own network. Your zones, settings and query history stay with you.

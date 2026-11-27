@@ -36,6 +36,34 @@ describe('App', () => {
     expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   });
 
+  it('opens a topic of the documentation from its address', () => {
+    renderApp('/documentation#blocklists');
+    expect(
+      within(screen.getByRole('main')).getByRole('heading', { level: 2, name: 'Block lists' }),
+    ).toBeInTheDocument();
+  });
+
+  it('changes the topic of the documentation when another topic is chosen in the list', async () => {
+    renderApp('/documentation');
+    const main = within(screen.getByRole('main'));
+    expect(main.getByRole('heading', { level: 2, name: 'Getting started' })).toBeInTheDocument();
+
+    await userEvent.click(main.getByRole('link', { name: 'Block lists' }));
+
+    expect(main.getByRole('heading', { level: 2, name: 'Block lists' })).toBeInTheDocument();
+    expect(main.queryByRole('heading', { level: 2, name: 'Getting started' })).not.toBeInTheDocument();
+    expect(main.getByRole('link', { name: 'Block lists' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('opens the documentation topic a link on another page points to', async () => {
+    const { container } = renderApp('/');
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    await userEvent.click(within(nav).getByRole('link', { name: 'Documentation' }));
+    fireEvent.animationEnd(container.querySelector('.page')!);
+
+    expect(within(screen.getByRole('main')).getByRole('heading', { level: 2, name: 'Getting started' })).toBeVisible();
+  });
+
   it('opens a deep link served under a repository path, as on GitHub Pages', () => {
     renderApp('/demanddns-web/features', '/demanddns-web/');
     expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: 'Features' })).toBeInTheDocument();

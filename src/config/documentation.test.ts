@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { buildTopics, docTopics, topicId, topicTitle } from './documentation';
+
+describe('topicId', () => {
+  it('is the file name without its order number and extension', () => {
+    expect(topicId('../content/documentation/06-blocklists.md')).toBe('blocklists');
+    expect(topicId('12-remote.md')).toBe('remote');
+    expect(topicId('plain.md')).toBe('plain');
+  });
+});
+
+describe('topicTitle', () => {
+  it('is the first level 2 heading', () => {
+    expect(topicTitle('## Zones and records\n\ntext\n\n### Sub', 'zones')).toBe('Zones and records');
+  });
+
+  it('falls back to the id when there is no heading', () => {
+    expect(topicTitle('text only', 'zones')).toBe('zones');
+  });
+});
+
+describe('buildTopics', () => {
+  it('lists the topics in the order of the file names', () => {
+    const topics = buildTopics({
+      '/d/10-last.md': '## Last',
+      '/d/02-second.md': '## Second',
+      '/d/01-first.md': '## First',
+    });
+
+    expect(topics.map((topic) => [topic.id, topic.title])).toEqual([
+      ['first', 'First'],
+      ['second', 'Second'],
+      ['last', 'Last'],
+    ]);
+  });
+});
+
+describe('the documentation of the app', () => {
+  it('has the 13 topics of the app in its order', () => {
+    expect(docTopics.map((topic) => topic.id)).toEqual([
+      'start',
+      'zones',
+      'export',
+      'upstream',
+      'secure',
+      'blocklists',
+      'updates',
+      'devices',
+      'pause',
+      'tiers',
+      'trouble',
+      'remote',
+      'security',
+    ]);
+  });
+
+  it('gives every topic a title and a text that starts with it', () => {
+    for (const topic of docTopics) {
+      expect(topic.title, topic.id).not.toBe(topic.id);
+      expect(topic.content.startsWith(`## ${topic.title}\n`), topic.id).toBe(true);
+    }
+  });
+
+  it('has no leftovers of the conversion: raw tags or unrendered emphasis', () => {
+    for (const topic of docTopics) {
+      expect(topic.content, topic.id).not.toMatch(/<\/?(p|li|ul|ol|strong|em|code|h4|table|sup)\b/);
+      expect(topic.content, topic.id).not.toContain("{' '}");
+      expect(topic.content, topic.id).not.toContain('&apos;');
+    }
+  });
+});
