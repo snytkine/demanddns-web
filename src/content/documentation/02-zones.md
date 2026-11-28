@@ -12,3 +12,9 @@ A **zone** is a domain you answer for. A **record** is one name inside it with a
 - Zones can be saved to a file and imported again, here or on another computer. See the topic **Export and import**.
 
 Changes take effect immediately; there is nothing to reload.
+
+![The Zones page lists your zones with the number of records, the default TTL and a switch to enable or disable each](screenshot:own_zones)
+
+![Click a zone to see its records, with their values and TTLs, and to add, edit, disable or delete them](screenshot:own_zone_records)
+
+![Add record: type a name, choose the type of the first value and enter its address and TTL](screenshot:adding_zone_record)

@@ -24,6 +24,14 @@ describe('the content of the pages', () => {
     }
   });
 
+  it('has no control characters, which a mistyped backslash in a Windows path leaves behind', () => {
+    for (const [page, text] of Object.entries(pages)) {
+      // Tabs and line breaks are fine; the other control characters never belong in text.
+      // eslint-disable-next-line no-control-regex -- finding control characters is the point of this test
+      expect(text, page).not.toMatch(/[\x00-\x08\x0b\x0c\x0e-\x1f]/);
+    }
+  });
+
   it('describes every picture it shows', () => {
     for (const [page, text] of Object.entries(pages)) {
       expect(text, page).not.toMatch(/!\[\]\(screenshot:/);
