@@ -4,3 +4,6 @@ dist
 .DS_Store
 *.tsbuildinfo
 coverage
+
+# Original full-size screenshots; the site uses the resized copies in src/assets/screenshots
+src/images/

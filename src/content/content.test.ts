@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { docTopics } from '../config/documentation';
+import { SCREENSHOT_PREFIX, findScreenshot, screenshotNames } from '../config/screenshots';
+import features from './features.md?raw';
+import homePreview from './home-preview.md?raw';
+
+const pages: Readonly<Record<string, string>> = {
+  features,
+  'home-preview': homePreview,
+  ...Object.fromEntries(docTopics.map((topic) => [`documentation/${topic.id}`, topic.content])),
+};
+
+/** The names of the screenshots a text refers to. */
+function referenced(text: string): string[] {
+  return [...text.matchAll(/!\[[^\]]*\]\(screenshot:([^)\s]+)\)/g)].map((match) => match[1] ?? '');
+}
+
+describe('the content of the pages', () => {
+  it('only refers to screenshots that exist', () => {
+    for (const [page, text] of Object.entries(pages)) {
+      for (const name of referenced(text)) {
+        expect(findScreenshot(name), `${page}: ${SCREENSHOT_PREFIX}${name}`).toBeDefined();
+      }
+    }
+  });
+
+  it('describes every picture it shows', () => {
+    for (const [page, text] of Object.entries(pages)) {
+      expect(text, page).not.toMatch(/!\[\]\(screenshot:/);
+    }
+  });
+
+  it('uses every screenshot on the Features page', () => {
+    expect(new Set(referenced(features))).toEqual(new Set(screenshotNames()));
+  });
+
+  it('uses every screenshot in the documentation', () => {
+    const used = new Set(docTopics.flatMap((topic) => referenced(topic.content)));
+
+    expect(used).toEqual(new Set(screenshotNames()));
+  });
+
+  it('shows the Dashboard on the home page', () => {
+    expect(referenced(homePreview)).toEqual(['dashboard']);
+  });
+
+  it('says for every feature which version has it', () => {
+    const headings = features.split(/^## /m).slice(1);
+
+    expect(headings.length).toBeGreaterThan(10);
+    for (const section of headings) {
+      const title = section.split('\n')[0] ?? '';
+      if (title === 'Locally hosted') continue;
+      expect(section, title).toMatch(/^[^\n]+\n\n_(Free|PRO)[^_]*_/);
+    }
+  });
+
+  it('mentions the features of the next version as such', () => {
+    expect(features).toMatch(/## DNS block lists\n\n_PRO, in the next version_/);
+    expect(features).toMatch(/## Updates\n\n_Free and PRO, in the next version_/);
+  });
+});

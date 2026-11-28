@@ -1,0 +1,5 @@
+## Troubleshooting
+
+- **"DNS server is not running"** on the Dashboard usually means another program already uses port 53, such as Internet Connection Sharing on Windows or another DNS server. Stop that program, then choose _Retry_. The reason is also recorded in **Events**.
+- **Names do not resolve:** check that an upstream server is enabled and that _Test_ gets an answer.
+- **An old address is still returned** by a device: the device or its operating system caches answers too. Wait for the TTL to pass or flush that device's DNS cache.

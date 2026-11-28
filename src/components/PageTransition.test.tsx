@@ -53,4 +53,21 @@ describe('PageTransition', () => {
     expect(content()).toHaveTextContent('/one');
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
+
+  it('follows a change of the part after the # at once, without animating the page out', async () => {
+    render(
+      <MemoryRouter initialEntries={['/one']}>
+        <Link to="/one#topic">same page</Link>
+        <PageTransition>
+          {(location) => <p data-testid="content">{location.pathname + location.hash}</p>}
+        </PageTransition>
+      </MemoryRouter>,
+    );
+
+    await userEvent.click(screen.getByRole('link', { name: 'same page' }));
+
+    expect(screen.getByTestId('content')).toHaveTextContent('/one#topic');
+    expect(screen.getByTestId('content').parentElement).toHaveClass('page--enter');
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
 });

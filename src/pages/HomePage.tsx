@@ -5,6 +5,7 @@ import { Markdown } from '../components/Markdown';
 import type { IconName } from '../config/site';
 import type { Theme } from '../hooks/useTheme';
 import home from '../content/home.md?raw';
+import homePreview from '../content/home-preview.md?raw';
 import downloadCard from '../content/cards/download.md?raw';
 import featuresCard from '../content/cards/features.md?raw';
 import howItWorksCard from '../content/cards/how-it-works.md?raw';
@@ -63,6 +64,10 @@ export function HomePage({ theme }: HomePageProps) {
             </Link>
           </div>
         ))}
+      </section>
+
+      <section className="glass panel prose preview" aria-label="Screenshot">
+        <Markdown content={homePreview} />
       </section>
     </>
   );

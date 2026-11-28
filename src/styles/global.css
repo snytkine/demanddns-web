@@ -741,6 +741,245 @@ a:hover {
   color: var(--muted);
 }
 
+/* ---------- Which version has a feature: the italic line under a Features heading ---------- */
+.panel h2 + p > em:only-child {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--hairline);
+}
+
+/* ---------- Screenshots ---------- */
+.screenshot {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 20px;
+}
+
+.screenshot__button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  cursor: zoom-in;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.screenshot__button:hover {
+  transform: translateY(-2px);
+}
+
+.screenshot__button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.screenshot__image {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+}
+
+.screenshot__caption {
+  display: block;
+  max-width: 420px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.screenshot--missing {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.preview .screenshot__image,
+.preview .screenshot__caption {
+  max-width: 640px;
+}
+
+.preview > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.preview {
+  margin-top: clamp(40px, 7vw, 88px);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 4vw, 40px);
+  background: rgba(6, 12, 24, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: modal-in 0.2s ease;
+}
+
+.modal__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.modal__image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+.modal__caption {
+  max-width: 70ch;
+  font-size: 14px;
+  text-align: center;
+  color: #e8effb;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.modal__close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.modal__close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+
+  .screenshot__button {
+    transition: none;
+  }
+}
+
+/* ---------- Documentation: topic list and topic ---------- */
+.docs__layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: 28px;
+}
+
+.docs__nav ul {
+  position: sticky;
+  top: 96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs__nav li {
+  max-width: none;
+}
+
+.docs__nav li + li {
+  margin-top: 2px;
+}
+
+.docs__topic {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.docs__topic:hover {
+  background: var(--accent-soft);
+}
+
+.docs__topic[aria-current='page'] {
+  font-weight: 650;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+.docs__article > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.docs__article h3 {
+  margin-top: 26px;
+}
+
+@media (max-width: 900px) {
+  .docs__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs__nav ul {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .docs__nav li + li {
+    margin-top: 0;
+  }
+
+  .docs__topic {
+    border: 1px solid var(--hairline);
+  }
+}
+
 /* ---------- Footer ---------- */
 .footer {
   padding: 22px 0 26px;

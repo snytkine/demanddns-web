@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { HomePage } from './HomePage';
@@ -47,5 +48,14 @@ describe('HomePage', () => {
     renderHome();
     expect(screen.getByRole('link', { name: 'Download' })).toHaveAttribute('href', '/download');
     expect(screen.getByRole('link', { name: 'See features' })).toHaveAttribute('href', '/features');
+  });
+
+  it('shows the Dashboard of the app, which opens at full size', async () => {
+    renderHome();
+    const preview = screen.getByRole('region', { name: 'Screenshot' });
+
+    expect(within(preview).getByRole('heading', { level: 2, name: 'See it in action' })).toBeInTheDocument();
+    await userEvent.click(within(preview).getByRole('button', { name: /Enlarge the screenshot: The Dashboard/ }));
+    expect(screen.getByRole('dialog', { name: 'The Dashboard of Demand DNS' })).toBeInTheDocument();
   });
 });
