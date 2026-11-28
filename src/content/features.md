@@ -24,11 +24,19 @@ _Free: 1 zone and 3 records. PRO: any number of zones and up to 10,000 records._
 
 Add your own zones and give workstations, servers, printers and services memorable names. Records can be A, AAAA, CNAME, MX, TXT, NS, SRV, PTR or CAA, with up to six values each. Changes take effect at once, and names you do not define still work: they go to the upstream servers. PRO adds wildcard records, such as `*.example.com`.
 
+![Zones: the domains Demand DNS answers for, with their records, default TTL and an on/off switch](screenshot:own_zones)
+
+![The records of a zone: names, values and TTLs, each with an on/off switch](screenshot:own_zone_records)
+
+![Adding a record: its name, and values of any type with their TTLs](screenshot:adding_zone_record)
+
 ## Export and import
 
 _Free and PRO_
 
 Save your zones, and optionally your settings, to a plain text file as a backup, or to move them to Demand DNS on another computer. The file never holds accounts, passwords or any private information.
+
+![The Export zones window, with the option to include settings](screenshot:export_zones)
 
 ## Fast answers from cache
 
@@ -44,17 +52,27 @@ _Free: one upstream server. PRO: up to four._
 
 Names that Demand DNS does not know are forwarded to the upstream servers you choose, and only those queries leave your network. When a server does not answer, the next one is asked.
 
+![Upstream DNS: the servers in the order they are asked, each with a Test button and an on/off switch](screenshot:upstream_dns_servers)
+
 ## Encrypted upstream DNS
 
 _Free: Cloudflare, Google and Quad9. PRO: also AdGuard, NextDNS and servers of your own choice._
 
 Talk to your upstream servers over DNS over HTTPS (DoH) or DNS over TLS (DoT), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
 
+![Adding an upstream server: standard DNS, DNS over HTTPS or DNS over TLS, and a provider from the list](screenshot:upstream_dns_server_configuration)
+
+![Adding a server of your own choice in PRO: the DoH URL, the server's IP address and the port](screenshot:adding_custom_doh_server)
+
 ## DNS block lists
 
 _PRO, in the next version_
 
 Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
+
+![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
+
+![Choosing a block list file to add](screenshot:adding_blocklist)
 
 ## Query visibility
 
@@ -84,6 +102,8 @@ _Free: read-only. PRO: full read and write._
 
 Look after the server from another computer on your network with just a web browser. The web interface looks like the app. Each person gets an account of their own (one in the free version, up to ten in PRO), and every change is recorded in Events with the person who made it. Reach it by name at `demanddns.local`, limit it to the computers you choose, and encrypt it with https using a certificate authority the app makes for itself.
 
+![The Remote admin page of the app: the service switch, the addresses to open, https and the accounts](screenshot:remote_admin_setup)
+
 ![The login page of the remote administration web interface](screenshot:remote_web_based_admin_login)
 
 ![The Zones page in a browser through remote administration](screenshot:remote_admin_functionality)
@@ -93,6 +113,8 @@ Look after the server from another computer on your network with just a web brow
 _Free and PRO, in the next version_
 
 The app looks for a newer version when it starts and every 12 hours, and tells you on the Dashboard, where you can upgrade or skip that version. The check only asks GitHub for the list of releases and sends nothing about you or your computer. You can switch it off in Settings and check by hand in About.
+
+![About: the version, edition and platform, with a button to check for updates](screenshot:check_for_updates)
 
 ## Light and dark
 

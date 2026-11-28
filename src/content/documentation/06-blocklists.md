@@ -11,6 +11,10 @@ A **block list** is a list of names, usually advertising, tracking or malware se
 
 Nothing needs to be saved: every step takes effect at once. Use the **Enabled** switch to stop using a list without losing it, and the trash icon to delete it. Deleting a list removes everything the app kept for it. The same file cannot be added twice, and up to 4 lists can be added.
 
+![Add List opens a window to choose the block list file](screenshot:adding_blocklist)
+
+![The Block Lists box of Settings: the order of the lists, the number of names in each and a switch to turn each on or off](screenshot:block_lists)
+
 In the remote administration web interface the same box is in **Settings**. There **Add List** opens the file chooser of the browser and sends the file to the app. Like everything else in the web interface it can only be changed in PRO.
 
 ### The order of the lists

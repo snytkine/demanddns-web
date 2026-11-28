@@ -8,6 +8,8 @@ Remote administration lets you look through the zones, upstream servers, cache s
 2. Under **Accounts** click **Add account** and choose a **username** (at least 6 letters or digits) and a **password** (at least 8 characters, with a lower case letter, an upper case letter and one of the characters . ! @ # \_ $).
 3. Check **Access Control** (below), then switch **Remote admin service** to _Enabled_. It cannot be enabled before an account exists. Switching it off takes effect at once.
 
+![The Remote admin page: the service switch, the addresses to open in a browser, the https switch with Export CA certificate, and the accounts](screenshot:remote_admin_setup)
+
 ### Accounts
 
 The free version has one account; PRO has up to ten. Give everyone who manages this DNS server remotely an account of their own, so **Events** shows who made each change. Usernames ignore letter case when logging in (`Admin1` and `admin1` are the same account); passwords do not. Accounts can only be added, changed or deleted here in the app, never through the web interface.
@@ -53,7 +55,7 @@ sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keyc
 Or in an administrator Command Prompt or PowerShell:
 
 ```
-certutil -addstore -f Root C:ullpath	odemanddnsCA.pem
+certutil -addstore -f Root C:\full\path\to\demanddnsCA.pem
 ```
 
 Close and reopen the browser afterwards. Safari, Chrome and Edge use the system's list of trusted certificate authorities. Firefox keeps its own list: import the file in Settings, Privacy & Security, View Certificates, Authorities, Import, or let Firefox use the system list (`security.enterprise_roots.enabled`).

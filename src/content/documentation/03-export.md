@@ -8,6 +8,8 @@
 2. Switch on **Include settings** if the file should also hold the app settings.
 3. Click **Export…** and choose where to save the file.
 
+![The Export zones window: all zones and records are saved, and Include settings adds the app settings](screenshot:export_zones)
+
 ### Where the file is saved
 
 The Save panel opens in your **Downloads** folder: `~/Downloads` on macOS, and the Downloads folder of your account on Windows, also when you moved it to another drive or to OneDrive. You can choose any other folder and change the name before saving. The file is saved exactly where you choose, and nowhere else. If you cancel, nothing is saved.

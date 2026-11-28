@@ -28,14 +28,25 @@ describe('groupScreenshots', () => {
 
 describe('the screenshots of the app', () => {
   const names = [
+    'adding_blocklist',
+    'adding_custom_doh_server',
+    'adding_zone_record',
+    'block_lists',
+    'check_for_updates',
     'dashboard',
     'events_view',
+    'export_zones',
     'logs',
     'menubar_menu',
+    'own_zone_records',
+    'own_zones',
     'remote_admin_functionality',
+    'remote_admin_setup',
     'remote_web_based_admin_login',
     'settings',
     'statistics',
+    'upstream_dns_server_configuration',
+    'upstream_dns_servers',
   ];
 
   it('has every picture, named after its file', () => {

@@ -2,6 +2,8 @@
 
 The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. When a server does not answer within two seconds, or refuses, the next one is asked. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS or DNS over TLS; see **Encrypted DNS (DoH and DoT)**.
 
+![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
+
 Answers are cached for as long as their TTL allows, at most one day. Negative answers (names that do not exist) are cached for the time the domain asks for. The cache holds 1,000 answers by default; change it under **Settings** > **Caching** (1 to 5,000). Restarting the server empties it.
 
 ![Settings: the cache size, Cache+ and clearing the cache, with the block lists and the appearance below](screenshot:settings)

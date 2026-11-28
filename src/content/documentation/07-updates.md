@@ -6,6 +6,8 @@ The app looks for a newer version by itself when it starts and then every 12 hou
 
 Click **Check for updates** in **About** to check at once. The answer, or the reason it did not work, such as being offline, is shown there. The button works even when automatic checks are switched off. A check that fails by itself is not shown anywhere except **Events**.
 
+![About shows the version, edition and platform, and the Check for updates button](screenshot:check_for_updates)
+
 ### Switching automatic checks off
 
 Switch off **Check for updates automatically** in **Settings**. The app then makes no request by itself and the note on the Dashboard goes away.
