@@ -980,6 +980,101 @@ a:hover {
   }
 }
 
+/* ---------- Documentation: search ---------- */
+.docs__search {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.docs__search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--glass-strong);
+  border: 1px solid var(--hairline);
+}
+
+.docs__search-input::placeholder {
+  color: var(--muted);
+}
+
+.docs__search-button {
+  gap: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.docs__search-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.docs__results > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.docs__results-count {
+  color: var(--muted);
+}
+
+.docs__results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs__result {
+  max-width: none;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.docs__result-link {
+  font-weight: 600;
+}
+
+.docs__excerpt {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.docs__excerpt mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Keeps a heading a search result opens clear of the sticky header. */
+.docs__article [id] {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 600px) {
+  .docs__search {
+    flex-direction: column;
+  }
+
+  .docs__search-button {
+    justify-content: center;
+  }
+}
+
 /* ---------- Footer ---------- */
 .footer {
   padding: 22px 0 26px;

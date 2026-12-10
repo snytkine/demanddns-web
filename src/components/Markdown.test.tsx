@@ -65,4 +65,15 @@ describe('Markdown', () => {
 
     expect(container.querySelector('img')).not.toBeNull();
   });
+
+  it('gives every heading an anchor from its text, so a link can open it', () => {
+    renderMarkdown('## Remote\n\n### Enable HTTPS\n\n### Notes\n\n### Notes');
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Remote' })).toHaveAttribute('id', 'remote');
+    expect(screen.getByRole('heading', { level: 3, name: 'Enable HTTPS' })).toHaveAttribute('id', 'enable-https');
+    expect(screen.getAllByRole('heading', { level: 3, name: 'Notes' }).map((heading) => heading.id)).toEqual([
+      'notes',
+      'notes-2',
+    ]);
+  });
 });

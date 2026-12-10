@@ -1,6 +1,6 @@
 # Features
 
-Demand DNS brings a DNS server for your local network and its administration together in one desktop application for macOS and Windows. Each feature below says whether it is in the **Free** version, in **PRO**, or comes with the next version.
+Demand DNS brings a DNS server for your local network and its administration together in one desktop application for macOS and Windows. Each feature below says whether it is in the **Free** version or in **PRO**.
 
 ## Graphical administration
 
@@ -66,7 +66,7 @@ Talk to your upstream servers over DNS over HTTPS (DoH) or DNS over TLS (DoT), s
 
 ## DNS block lists
 
-_PRO, in the next version_
+_PRO_
 
 Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
 
@@ -110,7 +110,7 @@ Look after the server from another computer on your network with just a web brow
 
 ## Updates
 
-_Free and PRO, in the next version_
+_Free and PRO_
 
 The app looks for a newer version when it starts and every 12 hours, and tells you on the Dashboard, where you can upgrade or skip that version. The check only asks GitHub for the list of releases and sends nothing about you or your computer. You can switch it off in Settings and check by hand in About.
 

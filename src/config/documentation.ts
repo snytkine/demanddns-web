@@ -39,3 +39,28 @@ const files = import.meta.glob<string>('../content/documentation/*.md', {
 });
 
 export const docTopics: readonly DocTopic[] = buildTopics(files);
+
+/** How the documentation search ranks, shows and names what it finds. */
+export const docSearchConfig = {
+  /** How much a match in each field counts: a word in a topic's title outranks one in its text. */
+  boost: { topicTitle: 3, heading: 2, text: 1 },
+  /** About how many characters of a section a result shows around the first word found. */
+  excerptLength: 160,
+  /** The name of the search field and the text of its button. */
+  label: 'Search documentation',
+  placeholder: 'Search, for example: enable https',
+  resultsLabel: 'Search results',
+  noResults: 'No results found',
+  /** The parameter of the address that holds the search: `/documentation?q=enable+https`. */
+  queryParam: 'q',
+} as const;
+
+/** The heading over the results of a search. */
+export function resultsHeading(query: string): string {
+  return `Search results for “${query}”`;
+}
+
+/** How many sections a search found, read out to screen readers. */
+export function resultCount(count: number): string {
+  return count === 1 ? '1 section found' : `${String(count)} sections found`;
+}
