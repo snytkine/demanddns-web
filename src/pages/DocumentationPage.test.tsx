@@ -1,13 +1,26 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
 import { docTopics } from '../config/documentation';
 import { DocumentationPage } from './DocumentationPage';
 
 function Where() {
-  const { pathname, hash } = useLocation();
-  return <output data-testid="where">{pathname + hash}</output>;
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <>
+      <output data-testid="where">{pathname + search + hash}</output>
+      <button
+        type="button"
+        onClick={() => {
+          void navigate(-1);
+        }}
+      >
+        Back
+      </button>
+    </>
+  );
 }
 
 function renderDocs(path = '/documentation') {
@@ -119,5 +132,92 @@ describe('DocumentationPage', () => {
     expect(screen.getAllByRole('button', { name: /Enlarge the screenshot/ })).toHaveLength(2);
     await userEvent.click(screen.getByRole('button', { name: /Enlarge the screenshot: The Dashboard shows/ }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  describe('search', () => {
+    function searchField() {
+      return screen.getByRole('searchbox', { name: 'Search documentation' });
+    }
+
+    function results() {
+      return screen.getByRole('region', { name: 'Search results' });
+    }
+
+    it('has a search under the title, and mentions it in the introduction', () => {
+      renderDocs();
+
+      expect(screen.getByRole('search', { name: 'Search documentation' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Search documentation' })).toBeInTheDocument();
+      expect(screen.getByText(/To find something, type one or more words/)).toBeInTheDocument();
+    });
+
+    it('shows the results in place of the topic and puts the search in the address', async () => {
+      renderDocs('/documentation#zones');
+
+      await userEvent.type(searchField(), 'enable https{Enter}');
+
+      expect(screen.getByTestId('where')).toHaveTextContent('/documentation?q=enable+https');
+      expect(screen.queryByRole('region', { name: 'Zones and records' })).not.toBeInTheDocument();
+      const first = within(results()).getAllByRole('link')[0];
+      expect(first).toHaveTextContent('Remote administration › Enable HTTPS');
+      expect(within(topicList()).queryByRole('link', { current: 'page' })).not.toBeInTheDocument();
+    });
+
+    it('shows the search named in the address when the page opens', () => {
+      renderDocs('/documentation?q=cert');
+
+      expect(searchField()).toHaveValue('cert');
+      const marked = [...results().querySelectorAll('mark')].map((mark) => mark.textContent.toLowerCase());
+      expect(marked).toContain('certificate');
+    });
+
+    it('says when nothing is found', async () => {
+      renderDocs();
+
+      await userEvent.type(searchField(), 'xylophone{Enter}');
+
+      expect(within(results()).getByRole('status')).toHaveTextContent('No results found');
+    });
+
+    it('opens a result at its section, and Back returns to the search', async () => {
+      const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+      renderDocs('/documentation?q=enable+https');
+
+      await userEvent.click(within(results()).getByRole('link', { name: 'Remote administration › Enable HTTPS' }));
+
+      expect(screen.getByTestId('where')).toHaveTextContent(/^\/documentation#remote$/);
+      const heading = screen.getByRole('heading', { level: 3, name: 'Enable HTTPS' });
+      expect(heading).toHaveAttribute('id', 'enable-https');
+      expect(scroll.mock.contexts.at(-1)).toBe(heading);
+
+      await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+      expect(screen.getByTestId('where')).toHaveTextContent('/documentation?q=enable+https');
+      expect(searchField()).toHaveValue('enable https');
+      expect(results()).toBeInTheDocument();
+    });
+
+    it('opens a result in the introduction of a topic at the top of the topic', async () => {
+      const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+      renderDocs('/documentation?q=getting+started');
+
+      await userEvent.click(within(results()).getByRole('link', { name: 'Getting started' }));
+
+      expect(scroll.mock.contexts.at(-1)).toBe(screen.getByRole('region', { name: 'Getting started' }));
+    });
+
+    it('goes back to the topics when the field is cleared or Escape is pressed', async () => {
+      renderDocs('/documentation?q=zones');
+
+      await userEvent.clear(searchField());
+      expect(screen.getByTestId('where')).toHaveTextContent(/^\/documentation$/);
+      expect(screen.getByRole('region', { name: 'Getting started' })).toBeInTheDocument();
+
+      await userEvent.type(searchField(), 'zones{Enter}');
+      expect(results()).toBeInTheDocument();
+      await userEvent.type(searchField(), '{Escape}');
+      expect(screen.queryByRole('region', { name: 'Search results' })).not.toBeInTheDocument();
+      expect(searchField()).toHaveValue('');
+    });
   });
 });

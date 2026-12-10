@@ -1,6 +1,7 @@
 import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown';
 import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
+import { remarkHeadingIds } from '../lib/markdownText';
 import { SCREENSHOT_PREFIX } from '../config/screenshots';
 import { Screenshot } from './Screenshot';
 
@@ -40,7 +41,7 @@ interface MarkdownProps {
 
 export function Markdown({ content }: MarkdownProps) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={transformUrl}>
+    <ReactMarkdown remarkPlugins={[remarkGfm, remarkHeadingIds]} components={components} urlTransform={transformUrl}>
       {content}
     </ReactMarkdown>
   );
