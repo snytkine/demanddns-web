@@ -73,6 +73,6 @@ describe('the content of the pages', () => {
   it('says on the home page which systems there are downloads for, right after the first sentence', () => {
     const hero = home.split('\n').find((line) => line.startsWith('Demand DNS is')) ?? '';
 
-    expect(hero).toMatch(/^[^.]+\. Downloads available for MacOS and Windows\. /);
+    expect(hero).toMatch(/^[^.]+\. Downloads available for macOS and Windows\. /);
   });
 });

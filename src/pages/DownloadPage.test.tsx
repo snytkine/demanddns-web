@@ -36,7 +36,7 @@ describe('DownloadPage', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(body) }));
     renderPage();
     await vi.waitFor(() => {
-      expect(screen.getByRole('link', { name: 'Download for Mac' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute(
         'href',
         `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_universal.dmg`,
       );

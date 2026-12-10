@@ -58,7 +58,7 @@ export const RELEASES_DOWNLOAD_PREFIX = `https://github.com/${RELEASES_REPO}/rel
 export const DOWNLOADS: readonly DownloadOption[] = [
   {
     platform: 'mac',
-    label: 'Download for Mac',
+    label: 'Download for macOS',
     requirement: 'macOS, Apple Silicon and Intel',
     url: RELEASES_PAGE_URL,
   },
