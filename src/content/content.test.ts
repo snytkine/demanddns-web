@@ -3,6 +3,7 @@ import { docTopics } from '../config/documentation';
 import { SCREENSHOT_PREFIX, findScreenshot, screenshotNames } from '../config/screenshots';
 import features from './features.md?raw';
 import homePreview from './home-preview.md?raw';
+import home from './home.md?raw';
 
 const pages: Readonly<Record<string, string>> = {
   features,
@@ -63,8 +64,15 @@ describe('the content of the pages', () => {
     }
   });
 
-  it('mentions the features of the next version as such', () => {
-    expect(features).toMatch(/## DNS block lists\n\n_PRO, in the next version_/);
-    expect(features).toMatch(/## Updates\n\n_Free and PRO, in the next version_/);
+  it('describes every feature as in the downloadable version, not the next one', () => {
+    expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
+    expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
+    expect(features).not.toMatch(/next version/i);
+  });
+
+  it('says on the home page which systems there are downloads for, right after the first sentence', () => {
+    const hero = home.split('\n').find((line) => line.startsWith('Demand DNS is')) ?? '';
+
+    expect(hero).toMatch(/^[^.]+\. Downloads available for MacOS and Windows\. /);
   });
 });
