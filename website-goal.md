@@ -4,7 +4,7 @@ The goal of the website is to promote this new project. The project is called "D
 
 Design should use light background color, lots of white space. The main color scheme will be light and dark blue with some elements of silver color. It will use gradients and a "Glass" visual effect of some elements. 
 
-The layout and overall design of this website should resemble a modern MacOS desktop application. 
+The layout and overall design of this website should resemble a modern macOS desktop application. 
 
 The backgound will have some images that showcase technology, with enphasys on Internet, Local Network Setup, simulation of network diagrams that has workstations, servers, router and Internet. The DNS server sits on a local network segment. 
 This background image will be non-obtrusive, and will be used to create a sense of immersion but will not be distracting. Network devices should be represented by commonly used icons that similar to the once that used by cloud providers like AWS, Google Cloud, etc. 
@@ -26,6 +26,6 @@ There should be an animated element on the home page, taking approximately 1/3 t
 
 The animation should be looping "N" seconds before stopping where "N" is stored in the configuration and defaults to 10 seconds. The animation should be able to be paused and resumed by clicking on it.
 
-The website should have a "Light/Dark" mode switch visible on the top right corner of the page. The switch should be able to toggle between light and dark mode and the switch should be in a form of toggle commonly used in MacOS applications.
+The website should have a "Light/Dark" mode switch visible on the top right corner of the page. The switch should be able to toggle between light and dark mode and the switch should be in a form of toggle commonly used in macOS applications.
 
 

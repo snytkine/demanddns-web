@@ -507,7 +507,26 @@ a:hover {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+}
+
+/* Beats the indent and spacing that .panel gives lists, which shifted the buttons out of line. */
+.panel .download-list {
+  padding: 0;
+}
+
+.download-list > .download-card {
   margin: 0;
+}
+
+.download-card__button {
+  gap: 10px;
+}
+
+.platform-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: currentColor;
 }
 
 .download-card__req {

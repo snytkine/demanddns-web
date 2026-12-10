@@ -20,9 +20,9 @@ describe('DownloadButtons', () => {
       { name: 'DemandDNS_1.0.1_x64-setup.exe', size: 5 * 1024 * 1024 },
     ]);
     render(<DownloadButtons />);
-    expect(screen.getByRole('link', { name: 'Download for Mac' })).toHaveAttribute('href', RELEASES_PAGE_URL);
+    expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute('href', RELEASES_PAGE_URL);
     await vi.waitFor(() =>
-      expect(screen.getByRole('link', { name: 'Download for Mac' })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute(
         'href',
         `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_universal.dmg`,
       ),
@@ -40,7 +40,7 @@ describe('DownloadButtons', () => {
     stubRelease([{ name: 'DemandDNS_1.0.1_x64-setup.exe', size: 1024 }]);
     render(<DownloadButtons />);
     await screen.findByText(/Version 1\.0\.1/);
-    expect(screen.getByRole('link', { name: 'Download for Mac' })).toHaveAttribute('href', RELEASES_PAGE_URL);
+    expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute('href', RELEASES_PAGE_URL);
   });
 
   it('falls back to the releases page and explains it when the lookup fails', async () => {
@@ -62,14 +62,27 @@ describe('DownloadButtons', () => {
 
 describe('DownloadButtons platform order', () => {
   it.each([
-    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'Download for Mac'],
+    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'Download for macOS'],
     ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Download for Windows'],
-  ])('lists the visitor’s own platform first and highlights it (%s)', (userAgent, first) => {
+  ])('lists the visitor’s own platform first (%s)', (userAgent, first) => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
     render(<DownloadButtons />);
     const links = screen.getAllByRole('link');
     expect(links[0]).toHaveAccessibleName(first);
-    expect(links[0]).toHaveClass('button--primary');
-    expect(links[1]).not.toHaveClass('button--primary');
+  });
+});
+
+describe('DownloadButtons look', () => {
+  it('shows every button in the same blue, with the logo of its platform', () => {
+    render(<DownloadButtons />);
+
+    for (const [name, platform] of [
+      ['Download for macOS', 'mac'],
+      ['Download for Windows', 'windows'],
+    ]) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveClass('button--primary');
+      expect(link.querySelector('svg')).toHaveAttribute('data-platform', platform);
+    }
   });
 });
