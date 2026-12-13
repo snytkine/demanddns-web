@@ -1,21 +1,50 @@
 ## Certificate Management
 
-The secure **https://** protocol needs an SSL certificate. **Settings** > **Certificate Management** is where the app makes it, where the certificate authority that signs it is exported for other computers, and where the certificate is deleted. Remote administration uses the certificate when its https:// protocol is switched on. Certificate Management is part of the free version and of PRO. It is only in the app itself: the web interface of remote administration does not show it.
+The secure **https://** protocol needs an SSL certificate. **Settings** > **Certificate Management** is where you choose it, where the certificate authority of the app is exported for other computers, and where the certificate is replaced or deleted. Remote administration uses the certificate when its https:// protocol is switched on. Certificate Management is part of the free version and of PRO. It is only in the app itself: the web interface of remote administration does not show it.
 
-The card says whether the SSL certificate is _Generated_ or _Not generated_, and shows only the buttons that apply.
+There are two ways to get the SSL certificate:
+
+- **Use App's Certificate Authority**: the app makes its own certificate authority (CA) and uses it to sign a certificate for the name and the address of this computer, and keeps that certificate up to date. The computers that open the web interface must trust the app's CA.
+- **Upload your own SSL certificate and key**: use a certificate you already have, for example from your company's CA, which the computers on your network already trust.
+
+The card says whether the SSL certificate is _Generated_, _Uploaded_ or _None_. When there is one it shows whose it is, its subject and issuer, the names it holds and the day it is valid until, and only the buttons that apply. The **Remote admin** page shows the same facts next to the https:// switch.
 
 ### Generating the SSL certificate
 
-Click **Generate SSL certificate**. The app makes:
+Click **Use App's Certificate Authority**. The app makes:
 
 - **Its own certificate authority (CA)**, the first time only. The app keeps it, with its private key, in the app's data folder. The certificate is named `O=demanddns, OU=demanddns@` followed by the name of this computer, `CN=demanddns (DNS Server App)`, and is valid for 10 years. A name change of this computer does not change the certificate authority.
 - **A certificate for this server**, signed by the CA. It lists the name this server announces on the local network (for example `demanddns.local`), the IP address the Remote admin page shows, `localhost` and `127.0.0.1`, so https works whichever of them you open. It is valid for 365 days.
 
 Generating does not switch https on: do that on the **Remote admin** page. Each certificate made is written to **Events**. When the certificates cannot be made, a window says _The SSL certificate could not be generated_ and shows the root cause, with a button that copies the error. Nothing is changed.
 
+### Uploading your own SSL certificate and key
+
+Click **Upload your own SSL certificate and key**. In the form, click **Choose file…** and pick the file in the window that opens. The form says what the file holds and asks only for what is still missing. These files are accepted:
+
+- **One PEM file with the certificate and its private key**. No key file is asked for.
+- **A certificate file and a separate key file**: the certificate as `.pem`, `.crt` or `.cer` (PEM or DER), and the key as `.pem` or `.key`.
+- **A `.p12` or `.pfx` file**, as exported by Keychain Access on macOS or the certificate manager of Windows, which holds the certificate and the key together.
+
+Certificates of the chain that follow the server certificate in the file (intermediate CAs) are kept and served with it, in their order. RSA and ECDSA keys are accepted, in PKCS#8 (`BEGIN PRIVATE KEY`), RSA (`BEGIN RSA PRIVATE KEY`) and EC (`BEGIN EC PRIVATE KEY`) form. A key encrypted the old OpenSSL way (a `Proc-Type: 4,ENCRYPTED` line) is not accepted: convert it first with `openssl pkcs8 -topk8 -in key.pem -out key-pkcs8.pem`.
+
+**Passwords.** When the key is protected by a password (`BEGIN ENCRYPTED PRIVATE KEY`) or the `.p12` file has one, the form shows a **Password** field. The password is asked for once, when you upload: the app uses it to open the file, keeps the private key without it in its data folder, readable only by your user account, and never saves the password. A wrong password is shown at the field and nothing is saved.
+
+The app checks the files before it uses them, and refuses them with the reason when the file cannot be read or holds no certificate, key or `.p12` content, when the key does not belong to the certificate, when the certificate has expired or is not valid yet, or when it is not meant for servers (its key usage does not allow TLS server authentication). Nothing is changed then.
+
+A certificate that does not hold the `.local` name or the IP address the Remote admin page shows is accepted, with a warning: browsers that open the web interface by that name or address show a name mismatch.
+
+The app copies the certificate and the key into its data folder; your own files are never changed or deleted. While https is on, the secure web server starts again with the new certificate. When it cannot, the window _Secure server could not be started_ shows the root cause, and https is switched off. The upload is written to **Events**.
+
+Renewing an uploaded certificate, and making sure it holds the names and addresses this computer is reached by, is up to you: the app never renews or replaces it. It writes a warning to **Events** 30 days before the certificate ends, again 7 days before, and when it has ended, and when the `.local` name or the IP address of this computer changes to one the certificate does not hold. The **Dashboard** shows a note at the top while one of these applies.
+
+### Replacing the SSL certificate
+
+While a certificate is in use, **Replace SSL certificate** opens the same form, to upload a renewed certificate or another one. To go back from your own certificate to one of the app's CA, delete it and click **Use App's Certificate Authority**.
+
 ### Keeping the certificate up to date
 
-Each time the web server starts with https the app checks the certificate, and keeps it only when the CA signed it, it is not about to end (a certificate is replaced 30 days before it ends) and the name and address of this server have not changed. Otherwise it makes a new one, signed by the same CA. A new address or a new name for this server therefore needs no action from you. The app never makes a certificate on its own once it has been deleted: generate a new one in Certificate Management.
+Each time the web server starts with https the app checks the certificate, and keeps it only when the CA signed it, it is not about to end (a certificate is replaced 30 days before it ends) and the name and address of this server have not changed. Otherwise it makes a new one, signed by the same CA. A new address or a new name for this server therefore needs no action from you. The app never makes a certificate on its own once it has been deleted: generate a new one in Certificate Management. This applies only to certificates of the app's CA: an uploaded certificate is used as it is.
 
 ### Trusting the certificate authority on another computer
 
@@ -49,4 +78,4 @@ Anyone who has the private key of a certificate authority that your computer tru
 
 ### Deleting the SSL certificate
 
-While a certificate exists, **Delete SSL certificate** appears at the right of **Export CA certificate**. After you confirm, the app deletes the server certificate and its key and switches https off, so the web server of remote administration serves plain http again. https cannot be switched on again until you generate a new certificate. The certificate authority is kept: the new certificate is signed by the same CA, so computers that already trust it need nothing new. The deletion is written to **Events**.
+While a certificate exists, **Delete SSL certificate** appears at the right of the other buttons. After you confirm, the app deletes the server certificate and its key and switches https off, so the web server of remote administration serves plain http again. For an uploaded certificate only the copies in the app's data folder are deleted, never your original files. https cannot be switched on again until you generate or upload a new certificate. The certificate authority is kept: the new certificate is signed by the same CA, so computers that already trust it need nothing new. The deletion is written to **Events**.
