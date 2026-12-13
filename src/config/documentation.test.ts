@@ -49,6 +49,7 @@ describe('the documentation of the app', () => {
       'pause',
       'tiers',
       'trouble',
+      'certificates',
       'remote',
       'security',
     ]);

@@ -73,7 +73,7 @@ describe('docSearch', () => {
 
   it('finds commands and sections of the documentation', () => {
     expect(docSearch().search('certutil').map(where)).toContain(
-      'remote#trusting-the-certificate-authority-on-another-computer',
+      'certificates#trusting-the-certificate-authority-on-another-computer',
     );
     expect(docSearch().search('enable https')[0]).toMatchObject({ topicId: 'remote', anchor: 'enable-https' });
   });
