@@ -36,13 +36,14 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 13 topics of the app in its order', () => {
+  it('has the 15 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'zones',
       'export',
       'upstream',
       'secure',
+      'dnssec',
       'blocklists',
       'updates',
       'devices',
