@@ -2,7 +2,7 @@
 
 ### What DNSSEC is
 
-With **DNSSEC**, the owner of a domain signs its DNS records. A resolver that validates checks those signatures against a chain of trust that starts at the DNS root, whose keys are built into the app. Only signed domains can be checked, and most domains are not signed: their answers are shown as **Insecure**, which is normal.
+With **DNSSEC**, the owner of a domain signs its DNS records. A resolver that validates checks those signatures against a chain of trust that starts at the DNS root, whose keys are built into the app. Only signed domains can be checked, and most domains are not signed: their answers are shown as **Unsigned**, which is normal.
 
 ### What it protects against
 
@@ -34,4 +34,4 @@ Answers for a domain on the exception list, and for all its subdomains, are neve
 
 ### In the logs and statistics
 
-Logs has a **DNSSEC** column and filter: **Secure** (signed and verified), **Insecure** (not signed), **Bogus** (the check failed) and **Indeterminate** (could not be checked). Statistics counts each outcome. A burst of Bogus answers is recorded in Events.
+Logs has a **DNSSEC** column and filter: **Secure** (signed and verified), **Unsigned** (the domain does not use DNSSEC), **Bogus** (the check failed) and **Indeterminate** (could not be checked). Statistics counts each outcome. A burst of Bogus answers is recorded in Events.
