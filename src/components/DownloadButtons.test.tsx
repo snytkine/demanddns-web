@@ -31,8 +31,13 @@ describe('DownloadButtons', () => {
       'href',
       `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_x64-setup.exe`,
     );
-    expect(screen.getByText(/Version 1\.0\.1 · 20\.0 MB/)).toBeInTheDocument();
-    expect(screen.getByText(/Version 1\.0\.1 · 5\.0 MB/)).toBeInTheDocument();
+    // The requirement and the version describe each button; the dots between them are not read.
+    expect(screen.getByRole('link', { name: 'Download for Windows' })).toHaveAccessibleDescription(
+      /^Windows 10 or later, 64-bit Version 1\.0\.1, 5\.0 MB/,
+    );
+    expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAccessibleDescription(
+      /^macOS, Apple Silicon and Intel Version 1\.0\.1, 20\.0 MB/,
+    );
     expect(screen.getAllByRole('link', { name: 'SHA-256' })).toHaveLength(1);
   });
 
@@ -40,7 +45,9 @@ describe('DownloadButtons', () => {
     stubRelease([{ name: 'DemandDNS_1.0.1_x64-setup.exe', size: 1024 }]);
     render(<DownloadButtons />);
     await screen.findByText(/Version 1\.0\.1/);
-    expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute('href', RELEASES_PAGE_URL);
+    const mac = screen.getByRole('link', { name: 'Download for macOS' });
+    expect(mac).toHaveAttribute('href', RELEASES_PAGE_URL);
+    expect(mac).toHaveAccessibleDescription('macOS, Apple Silicon and Intel');
   });
 
   it('falls back to the releases page and explains it when the lookup fails', async () => {

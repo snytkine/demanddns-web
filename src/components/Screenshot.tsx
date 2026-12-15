@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { findScreenshot } from '../config/screenshots';
 import { ImageModal } from './ImageModal';
 
@@ -15,20 +15,18 @@ interface ScreenshotProps {
  */
 export function Screenshot({ name, alt }: ScreenshotProps) {
   const [open, setOpen] = useState(false);
-  const opener = useRef<HTMLButtonElement>(null);
   const files = findScreenshot(name);
   // A name nobody added a picture for leaves the text, not a broken image.
   if (!files) return <span className="screenshot screenshot--missing">{alt}</span>;
 
+  // The modal gives the focus back to this button when it closes.
   const close = () => {
     setOpen(false);
-    opener.current?.focus();
   };
 
   return (
     <span className="screenshot">
       <button
-        ref={opener}
         type="button"
         className="screenshot__button"
         aria-label={`Enlarge the screenshot: ${alt}`}

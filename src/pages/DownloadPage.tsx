@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { DownloadButtons } from '../components/DownloadButtons';
+import { ExternalLink } from '../components/ExternalLink';
 import { Markdown } from '../components/Markdown';
+import { Separator } from '../components/Separator';
 import { ALL_RELEASES_URL } from '../config/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import intro from '../content/download.md?raw';
@@ -18,10 +20,8 @@ export function DownloadPage() {
       <DownloadButtons showStatus />
       <p className="download-more">
         <Link to="/release-notes">Release notes</Link>
-        <span aria-hidden="true"> · </span>
-        <a href={ALL_RELEASES_URL} target="_blank" rel="noreferrer noopener">
-          Older releases
-        </a>
+        <Separator />
+        <ExternalLink href={ALL_RELEASES_URL}>Older releases</ExternalLink>
       </p>
       <Markdown content={notes} />
     </article>

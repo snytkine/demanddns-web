@@ -3,6 +3,7 @@ import { useLatestRelease } from '../hooks/useLatestRelease';
 import { detectPlatform } from '../lib/platform';
 import { formatSize } from '../lib/release';
 import { PlatformIcon } from './PlatformIcon';
+import { Separator } from './Separator';
 
 interface DownloadButtonsProps {
   /** Show a note under the buttons when the latest version could not be looked up. */
@@ -26,23 +27,32 @@ export function DownloadButtons({ showStatus = false }: DownloadButtonsProps) {
       <ul className="download-list">
         {ordered.map((option) => {
           const asset = release?.assets[option.platform];
+          // The requirement, and the version once it is known, describe the button to screen readers.
+          const requirementId = `download-${option.platform}-requirement`;
+          const versionId = `download-${option.platform}-version`;
+          const shown = release && asset;
           return (
             <li key={option.platform} className="download-card">
               <a
                 className="button button--primary download-card__button"
                 href={asset?.url ?? option.url}
                 rel="noreferrer"
+                aria-describedby={shown ? `${requirementId} ${versionId}` : requirementId}
               >
                 <PlatformIcon platform={option.platform} />
                 {option.label}
               </a>
-              <span className="download-card__req">{option.requirement}</span>
-              {release && asset && (
-                <span className="download-card__req">
-                  Version {release.version} · {formatSize(asset.size)}
+              <span id={requirementId} className="download-card__req">
+                {option.requirement}
+              </span>
+              {shown && (
+                <span id={versionId} className="download-card__req">
+                  Version {release.version}
+                  <Separator />
+                  {formatSize(asset.size)}
                   {asset.checksumUrl && (
                     <>
-                      {' · '}
+                      <Separator />
                       <a href={asset.checksumUrl} rel="noreferrer">
                         SHA-256
                       </a>

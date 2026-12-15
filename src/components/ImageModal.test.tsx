@@ -71,6 +71,35 @@ describe('ImageModal', () => {
     document.body.style.overflow = '';
   });
 
+  it('makes the page behind unreachable while it is open, and gives the focus back when it closes', () => {
+    const page = document.createElement('div');
+    const opener = document.createElement('button');
+    page.append(opener);
+    document.body.append(page);
+    opener.focus();
+
+    const { unmount } = render(<ImageModal src="/x.png" alt="x" onClose={vi.fn()} />);
+    expect(page).toHaveAttribute('inert');
+    expect(screen.getByRole('presentation')).not.toHaveAttribute('inert');
+
+    unmount();
+    expect(page).not.toHaveAttribute('inert');
+    expect(opener).toHaveFocus();
+    page.remove();
+  });
+
+  it('leaves alone what was inert before it opened', () => {
+    const hidden = document.createElement('div');
+    hidden.setAttribute('inert', '');
+    document.body.append(hidden);
+
+    const { unmount } = render(<ImageModal src="/x.png" alt="x" onClose={vi.fn()} />);
+    unmount();
+
+    expect(hidden).toHaveAttribute('inert');
+    hidden.remove();
+  });
+
   it('stops listening for Escape once it is gone', async () => {
     const onClose = vi.fn();
     const { unmount } = render(<ImageModal src="/x.png" alt="x" onClose={onClose} />);

@@ -27,7 +27,7 @@ describe('Markdown', () => {
 
   it('opens external links in a new tab safely', () => {
     renderMarkdown('Visit [Example](https://example.com).');
-    const link = screen.getByRole('link', { name: 'Example' });
+    const link = screen.getByRole('link', { name: 'Example, opens in a new tab' });
     expect(link).toHaveAttribute('href', 'https://example.com');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noreferrer noopener');

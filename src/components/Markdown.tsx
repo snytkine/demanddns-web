@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { remarkHeadingIds } from '../lib/markdownText';
 import { SCREENSHOT_PREFIX } from '../config/screenshots';
+import { ExternalLink } from './ExternalLink';
 import { Screenshot } from './Screenshot';
 
 const components: Components = {
@@ -15,11 +16,7 @@ const components: Components = {
   // Links that start with "/" are pages of this site; everything else is external.
   a({ href, children }) {
     if (href?.startsWith('/')) return <Link to={href}>{children}</Link>;
-    return (
-      <a href={href} target="_blank" rel="noreferrer noopener">
-        {children}
-      </a>
-    );
+    return <ExternalLink href={href ?? ''}>{children}</ExternalLink>;
   },
   table({ children }) {
     return (

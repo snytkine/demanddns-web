@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animationConfig } from '../config/animation';
 import type { Theme } from '../hooks/useTheme';
 import { NetworkSimulation, type SimulationStatus } from '../three/NetworkSimulation';
 
-const HINTS: Record<SimulationStatus, string> = {
-  running: 'Click to pause',
-  paused: 'Paused · click to resume',
-  finished: 'Click to replay',
+/** What the button does in each state of the animation; it is also its name. */
+const CONTROLS: Record<SimulationStatus, string> = {
+  running: 'Pause animation',
+  paused: 'Play animation',
+  finished: 'Replay animation',
 };
+
+const DESCRIPTION =
+  'Network diagram: workstations and servers send DNS queries to the DNS server, which sometimes asks the Internet.';
 
 interface NetworkSceneProps {
   readonly theme: Theme;
@@ -49,26 +53,24 @@ export default function NetworkScene({ theme }: NetworkSceneProps) {
   if (failed) return null;
 
   const toggle = () => simulationRef.current?.toggle();
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggle();
-    }
-  };
 
   return (
-    <div
-      ref={containerRef}
-      className="scene"
-      role="button"
-      tabIndex={0}
-      aria-label={`Animated network diagram: workstations and servers query the DNS server, which occasionally queries the Internet. ${HINTS[status]}.`}
-      onClick={toggle}
-      onKeyDown={handleKeyDown}
-    >
-      <span className="glass scene__hint" aria-hidden="true">
-        {HINTS[status]}
-      </span>
+    // A click anywhere on the picture pauses or plays it, as it always did; the button below is the way for
+    // the keyboard and for screen readers, so the picture itself takes no focus.
+    // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-static-element-interactions -- a mouse shortcut for the button inside it
+    <div className="scene" onClick={toggle}>
+      <div ref={containerRef} className="scene__canvas" role="img" aria-label={DESCRIPTION} />
+      <button
+        type="button"
+        className="glass scene__control"
+        onClick={(event) => {
+          // The click is the button's own; it must not reach the picture and toggle twice.
+          event.stopPropagation();
+          toggle();
+        }}
+      >
+        {CONTROLS[status]}
+      </button>
     </div>
   );
 }
