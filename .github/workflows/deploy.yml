@@ -32,6 +32,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # WCAG 2.2 AA: axe on every page (both themes, desktop and phone width), keyboard-only use and the
+      # contrast of the theme colors. Its own step, so a failure here says that accessibility blocked the
+      # deployment, and which page and rule.
+      - name: Accessibility checks (WCAG 2.2 AA)
+        run: npm run test:a11y
       # Type-check, lint, formatting and tests with the 90% coverage gate.
       - run: npm run check
       # Asks GitHub where the site is served: /<repo> for a project site, empty on a custom domain.

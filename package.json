@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:a11y": "vitest run src/a11y.test.tsx src/keyboard.test.tsx src/styles/contrast.test.ts src/test/a11y.test.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
