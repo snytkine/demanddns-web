@@ -719,6 +719,8 @@ a:hover {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 0.88em;
   background: var(--accent-soft);
+  /* A long URL or setting name has no space to break at; without this it widens the whole page on a phone. */
+  overflow-wrap: anywhere;
 }
 
 .panel pre {
@@ -737,6 +739,11 @@ a:hover {
 .table-scroll {
   overflow-x: auto;
   margin: 16px 0;
+}
+
+/* A table scrolls sideways instead, so the code in its cells stays whole. */
+.panel table code {
+  overflow-wrap: normal;
 }
 
 .panel table {
@@ -1069,6 +1076,8 @@ a:hover {
 .docs__excerpt {
   margin: 6px 0 0;
   color: var(--muted);
+  /* Excerpts quote the same URLs and setting names as the topics' code, as plain text. */
+  overflow-wrap: anywhere;
 }
 
 .docs__excerpt mark {
