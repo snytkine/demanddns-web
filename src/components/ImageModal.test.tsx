@@ -21,7 +21,8 @@ describe('ImageModal', () => {
   it('is shown over the whole page, outside the page content', () => {
     open();
 
-    expect(screen.getByRole('dialog').parentElement).toBe(document.body);
+    // The dialog sits on its backdrop, which is a child of <body>.
+    expect(screen.getByRole('dialog').parentElement?.parentElement).toBe(document.body);
   });
 
   it('puts the focus on the close button, and keeps it there when Tab is pressed', async () => {
@@ -55,6 +56,8 @@ describe('ImageModal', () => {
     await userEvent.click(screen.getByRole('img'));
     expect(onClose).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('dialog'));
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('presentation'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 

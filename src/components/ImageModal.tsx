@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
 interface ImageModalProps {
@@ -20,13 +20,18 @@ export function ImageModal({ src, alt, onClose }: ImageModalProps) {
     closeButton.current?.focus();
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      // The close button is the only control, so Tab stays on it.
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButton.current?.focus();
+      }
     };
-    document.addEventListener('keydown', closeOnEscape);
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = overflow;
-      document.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, [onClose]);
 
@@ -34,30 +39,18 @@ export function ImageModal({ src, alt, onClose }: ImageModalProps) {
     if (event.target === event.currentTarget) onClose();
   };
 
-  // The close button is the only control, so Tab stays on it.
-  const keepFocus = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Tab') {
-      event.preventDefault();
-      closeButton.current?.focus();
-    }
-  };
-
   return createPortal(
-    <div
-      className="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label={alt}
-      onClick={closeOnBackdrop}
-      onKeyDown={keepFocus}
-    >
-      <figure className="modal__figure">
-        <img className="modal__image" src={src} alt={alt} />
-        <figcaption className="modal__caption">{alt}</figcaption>
-      </figure>
-      <button ref={closeButton} type="button" className="modal__close" aria-label="Close" onClick={onClose}>
-        <span aria-hidden="true">×</span>
-      </button>
+    // A click on the dark backdrop closes the picture; it is a mouse shortcut, Escape does it from the keyboard.
+    <div className="modal" role="presentation" onClick={closeOnBackdrop}>
+      <div className="modal__dialog" role="dialog" aria-modal="true" aria-label={alt}>
+        <figure className="modal__figure">
+          <img className="modal__image" src={src} alt={alt} />
+          <figcaption className="modal__caption">{alt}</figcaption>
+        </figure>
+        <button ref={closeButton} type="button" className="modal__close" aria-label="Close" onClick={onClose}>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
     </div>,
     document.body,
   );
