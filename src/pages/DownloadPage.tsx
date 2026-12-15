@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { DownloadButtons } from '../components/DownloadButtons';
 import { Markdown } from '../components/Markdown';
 import { ALL_RELEASES_URL } from '../config/site';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import intro from '../content/download.md?raw';
 import notes from '../content/download-notes.md?raw';
 
@@ -10,6 +11,7 @@ import notes from '../content/download-notes.md?raw';
  * links to the release notes and to the older releases, and the notes for installing.
  */
 export function DownloadPage() {
+  useDocumentTitle('Download');
   return (
     <article className="glass panel prose">
       <Markdown content={intro} />

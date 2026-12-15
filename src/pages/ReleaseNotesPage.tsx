@@ -1,6 +1,7 @@
 import { Markdown } from '../components/Markdown';
 import { ALL_RELEASES_URL } from '../config/site';
 import intro from '../content/release-notes.md?raw';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useReleaseNotes } from '../hooks/useReleaseNotes';
 import { formatReleaseDate } from '../lib/releaseNotes';
 
@@ -9,6 +10,7 @@ import { formatReleaseDate } from '../lib/releaseNotes';
  * one, newest first. When GitHub cannot be reached it points to the releases page instead.
  */
 export function ReleaseNotesPage() {
+  useDocumentTitle('Release notes');
   const { loading, releases } = useReleaseNotes();
   return (
     <article className="glass panel prose">

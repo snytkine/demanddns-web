@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { GlassIcon } from '../components/GlassIcon';
 import { Markdown } from '../components/Markdown';
 import type { IconName } from '../config/site';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { Theme } from '../hooks/useTheme';
 import home from '../content/home.md?raw';
 import homePreview from '../content/home-preview.md?raw';
@@ -31,6 +32,8 @@ interface HomePageProps {
 }
 
 export function HomePage({ theme }: HomePageProps) {
+  // The home page is named after the site alone.
+  useDocumentTitle();
   return (
     <>
       <section className="hero">

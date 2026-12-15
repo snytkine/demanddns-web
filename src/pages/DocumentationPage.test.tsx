@@ -89,6 +89,25 @@ describe('DocumentationPage', () => {
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
   });
 
+  it('moves the focus to the heading of the chosen topic, but not when the page opens', async () => {
+    renderDocs();
+    const link = within(topicList()).getByRole('link', { name: 'Export and import' });
+    expect(document.body).toHaveFocus();
+
+    await userEvent.click(link);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Export and import' })).toHaveFocus();
+  });
+
+  it('names the browser tab after the topic, or the search', async () => {
+    renderDocs('/documentation#zones');
+    expect(document.title).toBe('Zones and records — Documentation — Demand DNS');
+
+    await userEvent.type(screen.getByRole('searchbox'), 'zones{Enter}');
+
+    expect(document.title).toMatch(/zones.* — Documentation — Demand DNS$/);
+  });
+
   it('shows the text of the app: sections, tables and commands', () => {
     renderDocs('/documentation#secure');
 
@@ -189,6 +208,7 @@ describe('DocumentationPage', () => {
       const heading = screen.getByRole('heading', { level: 3, name: 'Enable HTTPS' });
       expect(heading).toHaveAttribute('id', 'enable-https');
       expect(scroll.mock.contexts.at(-1)).toBe(heading);
+      expect(heading).toHaveFocus();
 
       await userEvent.click(screen.getByRole('button', { name: 'Back' }));
 
@@ -203,7 +223,9 @@ describe('DocumentationPage', () => {
 
       await userEvent.click(within(results()).getByRole('link', { name: 'Getting started' }));
 
-      expect(scroll.mock.contexts.at(-1)).toBe(screen.getByRole('region', { name: 'Getting started' }));
+      const heading = screen.getByRole('heading', { level: 2, name: 'Getting started' });
+      expect(scroll.mock.contexts.at(-1)).toBe(heading);
+      expect(heading).toHaveFocus();
     });
 
     it('goes back to the topics when the field is cleared or Escape is pressed', async () => {
