@@ -5,7 +5,7 @@ import { remarkHeadingIds } from '../lib/markdownText';
 import { SCREENSHOT_PREFIX } from '../config/screenshots';
 import { ExternalLink } from './ExternalLink';
 import { Screenshot } from './Screenshot';
-import { TableScroll } from './TableScroll';
+import { ScrollArea } from './ScrollArea';
 
 const components: Components = {
   // `![What it shows](screenshot:name)` is a picture of the app. Any other image is left out: pages only
@@ -21,9 +21,17 @@ const components: Components = {
   },
   table({ children }) {
     return (
-      <TableScroll>
+      <ScrollArea as="div" className="table-scroll" label="Table, scrolls sideways">
         <table>{children}</table>
-      </TableScroll>
+      </ScrollArea>
+    );
+  },
+  // A block of code keeps its lines and scrolls sideways, so it must be reachable from the keyboard too.
+  pre({ children }) {
+    return (
+      <ScrollArea as="pre" label="Code, scrolls sideways">
+        {children}
+      </ScrollArea>
     );
   },
 };

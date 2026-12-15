@@ -795,19 +795,18 @@ a:hover {
 }
 
 .panel code {
-  /* Long names, such as chat.mymeeting.com, break rather than push the page wider (WCAG 1.4.10). */
-  overflow-wrap: anywhere;
   padding: 0.15em 0.4em;
   border-radius: 6px;
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 0.88em;
   background: var(--accent-soft);
+  /* A long URL or setting name has no space to break at; without this it widens the whole page on a phone. */
+  overflow-wrap: anywhere;
 }
 
 .panel pre {
-  /* Long lines wrap: a block that scrolled sideways could not be scrolled from the keyboard. */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  /* A long line scrolls inside the block; while it does, the block is a Tab stop (ScrollArea). */
+  overflow-x: auto;
   padding: 16px 18px;
   border-radius: 14px;
   background: var(--accent-soft);
@@ -822,6 +821,11 @@ a:hover {
 .table-scroll {
   overflow-x: auto;
   margin: 16px 0;
+}
+
+/* A table scrolls sideways instead, so the code in its cells stays whole. */
+.panel table code {
+  overflow-wrap: normal;
 }
 
 .panel table {
@@ -1161,6 +1165,8 @@ a:hover {
 .docs__excerpt {
   margin: 6px 0 0;
   color: var(--muted);
+  /* Excerpts quote the same URLs and setting names as the topics' code, as plain text. */
+  overflow-wrap: anywhere;
 }
 
 .docs__excerpt mark {
