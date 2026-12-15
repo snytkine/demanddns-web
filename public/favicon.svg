@@ -2,7 +2,7 @@
   <defs>
     <!-- Same top-to-bottom blues as the primary (Download) button. -->
     <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="44">
-      <stop offset="0" stop-color="#4a93ff"/>
+      <stop offset="0" stop-color="#1a66d9"/>
       <stop offset="1" stop-color="#1560e0"/>
     </linearGradient>
     <!-- Cuts a gap out of the first D where the second D passes over it. -->

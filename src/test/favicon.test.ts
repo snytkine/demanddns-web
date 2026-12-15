@@ -21,11 +21,15 @@ describe('favicon.svg', () => {
 
   it('is drawn in the blues of the Download button', () => {
     const css = readFileSync(resolve(root, 'src/styles/global.css'), 'utf8');
-    const button =
-      /\.button--primary \{[^}]*background: linear-gradient\(180deg, (#[0-9a-f]{6}), (#[0-9a-f]{6})\)/i.exec(css);
-    expect(button).not.toBeNull();
+    // The button's gradient runs between two color tokens.
+    expect(css).toMatch(
+      /\.button--primary \{[^}]*linear-gradient\(180deg, var\(--button-top\), var\(--button-bottom\)\)/,
+    );
+    const top = /--button-top: (#[0-9a-f]{6});/i.exec(css)?.[1];
+    const bottom = /--button-bottom: (#[0-9a-f]{6});/i.exec(css)?.[1];
+    expect(top).toBeDefined();
     const stops = [...svg.querySelectorAll('linearGradient stop')].map((stop) => stop.getAttribute('stop-color'));
-    expect(stops).toEqual([button?.[1], button?.[2]]);
+    expect(stops).toEqual([top, bottom]);
   });
 
   it('shows two letters D, the second offset 50% of a letter right and 40% down', () => {
