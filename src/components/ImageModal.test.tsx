@@ -21,7 +21,8 @@ describe('ImageModal', () => {
   it('is shown over the whole page, outside the page content', () => {
     open();
 
-    expect(screen.getByRole('dialog').parentElement).toBe(document.body);
+    // The dialog sits on its backdrop, which is a child of <body>.
+    expect(screen.getByRole('dialog').parentElement?.parentElement).toBe(document.body);
   });
 
   it('puts the focus on the close button, and keeps it there when Tab is pressed', async () => {
@@ -55,6 +56,8 @@ describe('ImageModal', () => {
     await userEvent.click(screen.getByRole('img'));
     expect(onClose).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('dialog'));
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('presentation'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -66,6 +69,35 @@ describe('ImageModal', () => {
     unmount();
     expect(document.body.style.overflow).toBe('auto');
     document.body.style.overflow = '';
+  });
+
+  it('makes the page behind unreachable while it is open, and gives the focus back when it closes', () => {
+    const page = document.createElement('div');
+    const opener = document.createElement('button');
+    page.append(opener);
+    document.body.append(page);
+    opener.focus();
+
+    const { unmount } = render(<ImageModal src="/x.png" alt="x" onClose={vi.fn()} />);
+    expect(page).toHaveAttribute('inert');
+    expect(screen.getByRole('presentation')).not.toHaveAttribute('inert');
+
+    unmount();
+    expect(page).not.toHaveAttribute('inert');
+    expect(opener).toHaveFocus();
+    page.remove();
+  });
+
+  it('leaves alone what was inert before it opened', () => {
+    const hidden = document.createElement('div');
+    hidden.setAttribute('inert', '');
+    document.body.append(hidden);
+
+    const { unmount } = render(<ImageModal src="/x.png" alt="x" onClose={vi.fn()} />);
+    unmount();
+
+    expect(hidden).toHaveAttribute('inert');
+    hidden.remove();
   });
 
   it('stops listening for Escape once it is gone', async () => {

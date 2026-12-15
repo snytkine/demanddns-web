@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { remarkHeadingIds } from '../lib/markdownText';
 import { SCREENSHOT_PREFIX } from '../config/screenshots';
+import { ExternalLink } from './ExternalLink';
 import { Screenshot } from './Screenshot';
+import { ScrollArea } from './ScrollArea';
 
 const components: Components = {
   // `![What it shows](screenshot:name)` is a picture of the app. Any other image is left out: pages only
@@ -15,17 +17,21 @@ const components: Components = {
   // Links that start with "/" are pages of this site; everything else is external.
   a({ href, children }) {
     if (href?.startsWith('/')) return <Link to={href}>{children}</Link>;
-    return (
-      <a href={href} target="_blank" rel="noreferrer noopener">
-        {children}
-      </a>
-    );
+    return <ExternalLink href={href ?? ''}>{children}</ExternalLink>;
   },
   table({ children }) {
     return (
-      <div className="table-scroll">
+      <ScrollArea as="div" className="table-scroll" label="Table, scrolls sideways">
         <table>{children}</table>
-      </div>
+      </ScrollArea>
+    );
+  },
+  // A block of code keeps its lines and scrolls sideways, so it must be reachable from the keyboard too.
+  pre({ children }) {
+    return (
+      <ScrollArea as="pre" label="Code, scrolls sideways">
+        {children}
+      </ScrollArea>
     );
   },
 };

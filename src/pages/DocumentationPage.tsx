@@ -3,9 +3,11 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { DocSearchForm } from '../components/DocSearchForm';
 import { DocSearchResults } from '../components/DocSearchResults';
 import { Markdown } from '../components/Markdown';
-import { docSearchConfig, docTopics } from '../config/documentation';
+import { docSearchConfig, docTopics, resultsHeading } from '../config/documentation';
 import intro from '../content/documentation.md?raw';
 import { useDocSearch } from '../hooks/useDocSearch';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { moveFocusTo } from '../lib/focus';
 
 /** The section a search result asked to open, which it passes in the history state. */
 function sectionFrom(state: unknown): string | undefined {
@@ -30,17 +32,23 @@ export function DocumentationPage() {
   const section = sectionFrom(location.state);
   const article = useRef<HTMLElement>(null);
   const shown = useRef(topic?.id);
+  useDocumentTitle(
+    searching ? `${resultsHeading(query)} — Documentation` : topic ? `${topic.title} — Documentation` : 'Documentation',
+  );
 
-  // Choosing another topic brings its text into view, which on a phone is below the list. A search
-  // result brings its section into view, also when that topic is already shown.
+  // Choosing another topic brings its text into view, which on a phone is below the list, and moves the
+  // focus to its heading, so a screen reader reads the new topic and Tab goes on from there. A search
+  // result does the same with its section, also when that topic is already shown.
   useEffect(() => {
     if (searching || !article.current) return;
     const heading = section
-      ? Array.from(article.current.querySelectorAll('[id]')).find(({ id }) => id === section)
+      ? Array.from(article.current.querySelectorAll<HTMLElement>('[id]')).find(({ id }) => id === section)
       : undefined;
     if (section === undefined && shown.current === topic?.id) return;
     shown.current = topic?.id;
-    (heading ?? article.current).scrollIntoView({ block: 'start' });
+    const target = heading ?? article.current.querySelector<HTMLElement>('h2') ?? article.current;
+    target.scrollIntoView({ block: 'start' });
+    moveFocusTo(target);
   }, [topic?.id, section, searching, key]);
 
   return (

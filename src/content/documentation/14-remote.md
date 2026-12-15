@@ -26,41 +26,12 @@ The remote service uses **http://**, which is not encrypted: anyone on your netw
 
 Below the notice about the unencrypted connection, the Remote admin page has the switch **Enable https:// protocol for remote admin server**. Switching it on encrypts the connection between the browser and this app, so passwords and zone data cannot be read by others on your network. The choice is saved. It is available in the free version and in PRO.
 
-- **Its own certificate authority.** The app makes a certificate authority (CA) for itself the first time you switch https on, and keeps it, with its private key, in the app's data folder. The certificate is named `O=demanddns, OU=demanddns@` followed by the name of this computer, `CN=demanddns (DNS Server App)`, and is valid for 10 years. A name change of this computer does not change the certificate authority.
-- **A certificate for this server.** The app signs a server certificate with its CA. It lists the name this server announces on the local network (for example `demanddns.local`), the IP address the Remote admin page shows, `localhost` and `127.0.0.1`, so https works whichever of them you open. It is valid for 365 days. Each time the web server starts with https the app checks it, and keeps it only when the CA signed it, it is not about to end (a certificate is replaced 30 days before it ends) and the name and address have not changed. Otherwise it makes a new one. A new address or a new name for this server therefore needs no action from you.
+https needs an SSL certificate. Until one has been generated or uploaded the switch stays off and the page says: _In order to enable the https:// protocol an SSL certificate must be generated or added to the app first._ The link under it, **Go to Settings › Certificate Management**, opens the place where the certificate is generated or uploaded. Once there is a certificate, the page shows which one is in use: whether the app's CA signed it or you uploaded it, its subject and issuer, the names it holds and the day it is valid until, with a warning when an uploaded one ends soon or does not hold the name or address of this computer. See the topic **Certificate Management** for how the certificate is made, uploaded, renewed, exported and deleted.
+
 - **Ports.** https uses the standard port 443 and, when 443 cannot be used, 8943. The addresses on the page then end with `:8943`. The plain http port (80, or 8998) keeps running and sends everybody to the same page over https, so old bookmarks still work. The ports are not settings.
 - **When https cannot start** (for example because both ports are used by other programs), a window says _Unable to start secure https server_ and shows the root cause. The copy button next to it copies the error, so you can send it to the developer. The switch goes back to _Disabled_ and the web server keeps serving plain http. The error is also written to **Events**.
-- **When the app starts** with https on and neither port can be used, the app does not fall back to unencrypted http. It switches **Remote admin service** to _Disabled_ and notes it in **Events**. When you switch the service on again, the page shows the reason.
-
-### Trusting the certificate authority on another computer
-
-A browser only accepts the certificate of this server when it trusts the CA that signed it. Once the CA has been made, **Export CA certificate** appears under the switch. Click it, choose a folder in the window that opens, and the app saves a copy there as `demanddnsCA.pem`. Only the certificate is exported; the private key never leaves this computer. Copy the file to each computer that opens the web interface and import it there once, as described below. The CA stays valid after you switch https off and on again, so computers that already trust it keep doing so.
-
-**macOS.** After copying `demanddnsCA.pem` to a folder on the Mac:
-
-1. **Step 1: import the certificate.** Double-click `demanddnsCA.pem` in Finder. Keychain Access opens and asks which keychain to use. Choose **System** (recommended, so all system services and browsers trust it; it needs your administrator password) or **login** (trusted for your own user account only), then click **Add**.
-2. **Step 2: mark it as trusted (required).** macOS imports a new CA as untrusted (a red X). In Keychain Access select the keychain you chose in the sidebar and the **Certificates** category, then double-click the certificate named _demanddns (DNS Server App)_. Expand **Trust** and change _When using this certificate_ from _Use System Defaults_ to **Always Trust**. Close the window and enter your password or use Touch ID to save it. The red X becomes a blue +.
-
-Or do both in Terminal:
-
-```
-sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain /full/path/to/demanddnsCA.pem
-```
-
-**Windows.** After copying `demanddnsCA.pem` to a folder on the PC:
-
-1. Double-click the file, click **Install Certificate…**, choose **Local Machine** (all users; needs administrator rights) or **Current User**, and click **Next**.
-2. Choose **Place all certificates in the following store**, click **Browse…**, select **Trusted Root Certification Authorities** and finish the wizard. Confirm the security warning with **Yes**.
-
-Or in an administrator Command Prompt or PowerShell:
-
-```
-certutil -addstore -f Root C:\full\path\to\demanddnsCA.pem
-```
-
-Close and reopen the browser afterwards. Safari, Chrome and Edge use the system's list of trusted certificate authorities. Firefox keeps its own list: import the file in Settings, Privacy & Security, View Certificates, Authorities, Import, or let Firefox use the system list (`security.enterprise_roots.enabled`).
-
-Anyone who has the private key of a certificate authority that your computer trusts can impersonate websites to that computer. The key of this app's CA stays in the data folder of this computer, readable only by your user account. Import the CA only on computers you control, and never import a CA file you did not export yourself.
+- **When the app starts** with https on and neither port can be used, or the SSL certificate is no longer there, the app does not fall back to unencrypted http. It switches **Remote admin service** to _Disabled_ and notes it in **Events**. When you switch the service on again, the page shows the reason.
+- **Deleting the SSL certificate** in Certificate Management switches https off, and the web server serves plain http again.
 
 ### Access Control
 
@@ -92,13 +63,13 @@ While **Remote admin service** is _Enabled_, this server also announces itself o
 
 ### Using the web interface
 
-On the other computer open the address shown on the **Remote admin** page in a web browser and log in with your account. The web interface looks like the app, with a light/dark toggle, and has seven views: **Zones** (zones and their records), **Upstream DNS** (the upstream servers, including _Test_), **Logs** (the query log with the same filters, sorting and _Clear log_ as in the app), **Events** (the same list of events, with its level filter and sorting, but without the IP and MAC addresses of remote administrators, which only the app shows), **Documentation** (this documentation, the same as in the app), **Statistics** (the same charts and figures as in the app) and **Settings** (the **Caching** box with _Clear cache_, and the color scheme). The color scheme chosen there applies to that browser only. The PRO limits apply here too, and you see the same messages when you reach one.
+On the other computer open the address shown on the **Remote admin** page in a web browser and log in with your account. The web interface looks like the app, with a light/dark toggle, and has eight views: **Zones** (zones and their records), **Upstream DNS** (the upstream servers, including _Test_), **Logs** (the query log with the same filters, sorting and _Clear log_ as in the app), **Events** (the same list of events, with its level filter and sorting, but without the IP and MAC addresses of remote administrators, which only the app shows), **Documentation** (this documentation, the same as in the app), **Statistics** (the same charts and figures as in the app), **Settings** (the **Caching** box with _Clear cache_, and the color scheme) and **About** (the version, edition and system of the app, and _Check for updates_). The color scheme chosen there applies to that browser only. The PRO limits apply here too, and you see the same messages when you reach one.
 
 ![The login page of the remote administration web interface, with the addresses of the DNS server](screenshot:remote_web_based_admin_login)
 
 ![The Zones page in a browser through remote administration](screenshot:remote_admin_functionality)
 
-In the free version the web interface is **read-only**, and every page says so: "Web admin is in read-only mode in Free app". You can look through the zones and their records, the upstream servers and the cache settings, but their fields cannot be edited and the _Add_, _Save_, _Delete_, _Clear cache_ and on/off buttons are disabled. **Logs**, **Events** and **Statistics** work as in PRO, because they change nothing, except that _Clear log_ is disabled. A saved upstream server can still be tested. The server refuses changes made in any other way too. In PRO the web interface can change everything the app can.
+In the free version the web interface is **read-only**, and every page says so: "Web admin is in read-only mode in Free app". You can look through the zones and their records, the upstream servers and the cache settings, but their fields cannot be edited and the _Add_, _Save_, _Delete_, _Clear cache_ and on/off buttons are disabled. **Logs**, **Events** and **Statistics** work as in PRO, because they change nothing, except that _Clear log_ is disabled. A saved upstream server can still be tested, and _Check for updates_ in **About** works. The server refuses changes made in any other way too. In PRO the web interface can change everything the app can.
 
 ### Logging in and what is recorded
 

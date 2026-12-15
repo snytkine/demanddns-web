@@ -1,6 +1,9 @@
+import { ExternalLink } from '../components/ExternalLink';
 import { Markdown } from '../components/Markdown';
+import { Separator } from '../components/Separator';
 import { ALL_RELEASES_URL } from '../config/site';
 import intro from '../content/release-notes.md?raw';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useReleaseNotes } from '../hooks/useReleaseNotes';
 import { formatReleaseDate } from '../lib/releaseNotes';
 
@@ -9,6 +12,7 @@ import { formatReleaseDate } from '../lib/releaseNotes';
  * one, newest first. When GitHub cannot be reached it points to the releases page instead.
  */
 export function ReleaseNotesPage() {
+  useDocumentTitle('Release notes');
   const { loading, releases } = useReleaseNotes();
   return (
     <article className="glass panel prose">
@@ -21,10 +25,7 @@ export function ReleaseNotesPage() {
       {!loading && !releases && (
         <p className="download-note" role="status">
           Could not load the release notes. You can read them on the{' '}
-          <a href={ALL_RELEASES_URL} target="_blank" rel="noreferrer noopener">
-            releases page
-          </a>
-          .
+          <ExternalLink href={ALL_RELEASES_URL}>releases page</ExternalLink>.
         </p>
       )}
       {releases?.length === 0 && <p className="download-note">No version has been released yet.</p>}
@@ -32,10 +33,13 @@ export function ReleaseNotesPage() {
         <section key={release.version} className="release" aria-labelledby={`release-${release.version}`}>
           <h2 id={`release-${release.version}`}>Version {release.version}</h2>
           <p className="release__meta">
-            {release.publishedAt && <>{formatReleaseDate(release.publishedAt)} · </>}
-            <a href={release.url} target="_blank" rel="noreferrer noopener">
-              View on GitHub
-            </a>
+            {release.publishedAt && (
+              <>
+                {formatReleaseDate(release.publishedAt)}
+                <Separator />
+              </>
+            )}
+            <ExternalLink href={release.url}>View on GitHub</ExternalLink>
           </p>
           {release.body.trim() ? (
             <Markdown content={release.body} />
@@ -45,9 +49,7 @@ export function ReleaseNotesPage() {
         </section>
       ))}
       <p className="release-more">
-        <a href={ALL_RELEASES_URL} target="_blank" rel="noreferrer noopener">
-          Older releases
-        </a>
+        <ExternalLink href={ALL_RELEASES_URL}>Older releases</ExternalLink>
       </p>
     </article>
   );

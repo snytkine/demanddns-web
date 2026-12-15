@@ -39,6 +39,30 @@ describe('PageTransition', () => {
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
+  it('moves the focus to the heading of the new page, but not on the first page', async () => {
+    render(
+      <MemoryRouter initialEntries={['/one']}>
+        <Link to="/two">go</Link>
+        <PageTransition>{(location) => <h1>{location.pathname}</h1>}</PageTransition>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('heading')).not.toHaveFocus();
+
+    await userEvent.click(screen.getByRole('link', { name: 'go' }));
+    fireEvent.animationEnd(screen.getByRole('heading').parentElement!);
+
+    const heading = screen.getByRole('heading', { name: '/two' });
+    expect(heading).toHaveFocus();
+    expect(heading).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('leaves the focus alone when the new page has no heading', async () => {
+    const { page } = renderTransition();
+    await userEvent.click(screen.getByRole('link', { name: 'go' }));
+    fireEvent.animationEnd(page());
+    expect(screen.getByRole('link', { name: 'go' })).toHaveFocus();
+  });
+
   it('ignores animations that end inside the page', async () => {
     const { content, page } = renderTransition();
     await userEvent.click(screen.getByRole('link', { name: 'go' }));

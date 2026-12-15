@@ -19,7 +19,10 @@ describe('DownloadPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Latest release' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Before you install' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Release notes' })).toHaveAttribute('href', '/release-notes');
-    expect(screen.getByRole('link', { name: 'Older releases' })).toHaveAttribute('href', ALL_RELEASES_URL);
+    expect(screen.getByRole('link', { name: 'Older releases, opens in a new tab' })).toHaveAttribute(
+      'href',
+      ALL_RELEASES_URL,
+    );
     expect(screen.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/documentation');
   });
 

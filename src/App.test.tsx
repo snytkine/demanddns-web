@@ -36,6 +36,28 @@ describe('App', () => {
     expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   });
 
+  it.each([
+    ['/', 'Demand DNS'],
+    ['/features', 'Features — Demand DNS'],
+    ['/tutorials', 'Tutorials — Demand DNS'],
+    ['/download', 'Download — Demand DNS'],
+    ['/release-notes', 'Release notes — Demand DNS'],
+    ['/no-such-page', 'Page not found — Demand DNS'],
+  ])('names the browser tab after the page %s', (path, title) => {
+    renderApp(path);
+    expect(document.title).toBe(title);
+  });
+
+  it('starts with "Skip to content", which moves the focus to the page', async () => {
+    renderApp('/features');
+
+    await userEvent.tab();
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+
   it('opens a topic of the documentation from its address', () => {
     renderApp('/documentation#blocklists');
     expect(

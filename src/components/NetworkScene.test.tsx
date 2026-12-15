@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { animationConfig } from '../config/animation';
@@ -43,9 +43,10 @@ beforeEach(() => {
 });
 
 describe('NetworkScene', () => {
-  it('creates the simulation in its container with the configured settings and starts it', () => {
+  it('creates the simulation in its picture with the configured settings and starts it', () => {
     render(<NetworkScene theme="dark" />);
-    expect(fake.args[0]).toBe(screen.getByRole('button'));
+    const picture = screen.getByRole('img', { name: /^Network diagram: workstations and servers/ });
+    expect(fake.args[0]).toBe(picture);
     expect(fake.args[1]).toBe(animationConfig);
     expect(fake.args[2]).toBe('dark');
     expect(fake.play).toHaveBeenCalledOnce();
@@ -55,35 +56,40 @@ describe('NetworkScene', () => {
     stubMatchMedia((query) => query.includes('prefers-reduced-motion'));
     render(<NetworkScene theme="light" />);
     expect(fake.play).not.toHaveBeenCalled();
-    expect(screen.getByText('Paused · click to resume')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Play animation' })).toBeInTheDocument();
   });
 
-  it('shows a hint that matches the simulation status', () => {
+  it('has a button named after what it does in each state of the animation', () => {
     render(<NetworkScene theme="light" />);
     act(() => {
       fake.onStatusChange('running');
     });
-    expect(screen.getByText('Click to pause')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pause animation' })).toBeInTheDocument();
     act(() => {
       fake.onStatusChange('finished');
     });
-    expect(screen.getByText('Click to replay')).toBeInTheDocument();
-    expect(screen.getByRole('button')).toHaveAccessibleName(/Click to replay/);
+    expect(screen.getByRole('button', { name: 'Replay animation' })).toBeInTheDocument();
   });
 
-  it('toggles on click', async () => {
+  it('toggles once with the button, from the mouse or the keyboard', async () => {
     render(<NetworkScene theme="light" />);
     await userEvent.click(screen.getByRole('button'));
     expect(fake.toggle).toHaveBeenCalledOnce();
+
+    screen.getByRole('button').focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    expect(fake.toggle).toHaveBeenCalledTimes(3);
   });
 
-  it('toggles with Enter and Space but not other keys', () => {
+  it('also toggles on a click on the picture, which takes no focus itself', async () => {
     render(<NetworkScene theme="light" />);
-    const scene = screen.getByRole('button');
-    fireEvent.keyDown(scene, { key: 'Enter' });
-    fireEvent.keyDown(scene, { key: ' ' });
-    fireEvent.keyDown(scene, { key: 'a' });
-    expect(fake.toggle).toHaveBeenCalledTimes(2);
+    const picture = screen.getByRole('img');
+    expect(picture).not.toHaveAttribute('tabindex');
+
+    await userEvent.click(picture);
+
+    expect(fake.toggle).toHaveBeenCalledOnce();
   });
 
   it('forwards theme changes to the running simulation', () => {

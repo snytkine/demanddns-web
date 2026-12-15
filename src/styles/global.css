@@ -8,7 +8,7 @@
   --glow-b: rgba(190, 204, 222, 0.5);
   --text: #11233f;
   --muted: #586a86;
-  --accent: #1f6feb;
+  --accent: #1863d6;
   --accent-deep: #0b3a8f;
   --accent-soft: rgba(31, 111, 235, 0.1);
   --silver: #c5cfdc;
@@ -19,7 +19,16 @@
   --shadow: 0 1px 1px rgba(20, 50, 100, 0.04), 0 12px 40px rgba(24, 60, 120, 0.12);
   --diagram: #1c4f9e;
   --diagram-opacity: 0.13;
-  --switch-off: #c9d1dc;
+  /* The colors below are checked by contrast.test.ts: 3:1 for edges of controls and the focus ring,
+     4.5:1 for text (WCAG 1.4.11 and 1.4.3). */
+  --switch-off: #6f7d93;
+  --switch-on: #1863d6;
+  --switch-knob: #ffffff;
+  --field-border: #6f7d93;
+  --focus: #1863d6;
+  --button-top: #1a66d9;
+  --button-bottom: #1560e0;
+  --button-text: #ffffff;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
@@ -43,10 +52,26 @@
   --shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 14px 44px rgba(0, 0, 0, 0.4);
   --diagram: #8fb8ff;
   --diagram-opacity: 0.13;
-  --switch-off: #46546b;
+  --switch-off: #6b7a93;
+  --switch-on: #3a82f5;
+  --field-border: #76859d;
+  --focus: #62a6ff;
 }
 
 /* ---------- Base ---------- */
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 *,
 *::before,
 *::after {
@@ -61,11 +86,13 @@ body {
   margin: 0;
   min-height: 100dvh;
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  /* A word longer than the line breaks instead of pushing the page wider (WCAG 1.4.10). */
+  overflow-wrap: break-word;
   transition:
     background-color 0.4s ease,
     color 0.4s ease;
@@ -80,10 +107,52 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links in text are underlined, so they do not stand out by color alone (WCAG 1.4.1). Buttons and
+   the list of documentation topics look like controls already. */
+.prose a:not(.button, .docs__topic) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose a:not(.button, .docs__topic):hover {
+  text-decoration-thickness: 2px;
+}
+
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 8px;
+}
+
+/* Headings and <main> get the focus from code, after a page change or "Skip to content", so a screen
+   reader reads them; they are not controls, so they show no focus ring. */
+/* Single long words, such as "Documentation" with large text on a phone, break inside headings and
+   the brand too, where they would otherwise widen their flex or grid parent. */
+:where(h1, h2, h3, .brand, .docs__topic) {
+  overflow-wrap: anywhere;
+}
+
+:where(main, h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* ---------- Skip to content: off screen until it has the focus ---------- */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 12px;
+  transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 /* ---------- Background ---------- */
@@ -129,7 +198,7 @@ a:hover {
 .background text {
   fill: currentColor;
   stroke: none;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-anchor: middle;
@@ -202,7 +271,7 @@ a:hover {
 }
 
 .brand {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -224,7 +293,7 @@ a:hover {
   gap: 9px;
   padding: 6px 12px 6px 7px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 550;
   color: var(--muted);
   perspective: 320px;
@@ -377,7 +446,7 @@ a:hover {
 }
 
 .switch[aria-checked='true'] {
-  background: var(--accent);
+  background: var(--switch-on);
 }
 
 .switch__knob {
@@ -387,7 +456,7 @@ a:hover {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--switch-knob);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
     0 2px 6px rgba(0, 0, 0, 0.15);
@@ -433,7 +502,7 @@ a:hover {
 .hero__text h1 {
   max-width: 14em;
   margin: 0 0 20px;
-  font-size: clamp(36px, 5.2vw, 60px);
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
   line-height: 1.06;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -446,7 +515,7 @@ a:hover {
 .hero__text p {
   max-width: 34em;
   margin: 0;
-  font-size: clamp(17px, 1.6vw, 20px);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   color: var(--muted);
 }
 
@@ -462,7 +531,7 @@ a:hover {
   align-items: center;
   padding: 10px 22px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   background: var(--glass-strong);
@@ -484,9 +553,9 @@ a:hover {
 }
 
 .button--primary {
-  color: #fff;
+  color: var(--button-text);
   border-color: transparent;
-  background: linear-gradient(180deg, #4a93ff, #1560e0);
+  background: linear-gradient(180deg, var(--button-top), var(--button-bottom));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 4px 14px rgba(21, 96, 224, 0.35);
@@ -583,18 +652,30 @@ a:hover {
   height: 100% !important;
 }
 
-.scene__hint {
+.scene__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pauses, plays or replays the animation; a click on the picture does the same. */
+.scene__control {
   position: absolute;
   left: 50%;
   bottom: 2px;
   transform: translateX(-50%);
-  padding: 3px 12px;
+  min-height: 28px;
+  padding: 4px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font: inherit;
+  font-size: 0.75rem;
   font-weight: 550;
   white-space: nowrap;
   color: var(--muted);
-  pointer-events: none;
+  cursor: pointer;
+}
+
+.scene__control:hover {
+  color: var(--text);
 }
 
 /* ---------- Home: cards ---------- */
@@ -627,19 +708,19 @@ a:hover {
 
 .card__body h2 {
   margin: 20px 0 8px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   letter-spacing: -0.015em;
 }
 
 .card__body p {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 0.9688rem;
   color: var(--muted);
 }
 
 .card__link {
   margin-top: 20px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 
@@ -659,7 +740,7 @@ a:hover {
 
 .panel h1 {
   margin: 0 0 16px;
-  font-size: clamp(32px, 4.5vw, 46px);
+  font-size: clamp(2rem, 4.5vw, 2.875rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
   background: linear-gradient(120deg, var(--accent-deep), var(--accent) 70%);
@@ -672,13 +753,13 @@ a:hover {
   margin: 40px 0 10px;
   padding-top: 28px;
   border-top: 1px solid var(--hairline);
-  font-size: 23px;
+  font-size: 1.4375rem;
   letter-spacing: -0.015em;
 }
 
 .panel h3 {
   margin: 28px 0 8px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .panel p,
@@ -724,6 +805,7 @@ a:hover {
 }
 
 .panel pre {
+  /* A long line scrolls inside the block; while it does, the block is a Tab stop (ScrollArea). */
   overflow-x: auto;
   padding: 16px 18px;
   border-radius: 14px;
@@ -749,7 +831,7 @@ a:hover {
 .panel table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15.5px;
+  font-size: 0.9688rem;
 }
 
 .panel th,
@@ -760,7 +842,7 @@ a:hover {
 }
 
 .panel th {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -772,7 +854,7 @@ a:hover {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-style: normal;
   font-weight: 600;
   color: var(--accent-deep);
@@ -806,7 +888,7 @@ a:hover {
 }
 
 .screenshot__button:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -823,12 +905,12 @@ a:hover {
   display: block;
   max-width: 420px;
   margin-top: 8px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--muted);
 }
 
 .screenshot--missing {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--muted);
 }
 
@@ -861,6 +943,13 @@ a:hover {
   animation: modal-in 0.2s ease;
 }
 
+.modal__dialog {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
 .modal__figure {
   display: flex;
   flex-direction: column;
@@ -883,7 +972,7 @@ a:hover {
 
 .modal__caption {
   max-width: 70ch;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: center;
   color: #e8effb;
 }
@@ -897,7 +986,7 @@ a:hover {
   width: 40px;
   height: 40px;
   padding: 0;
-  font-size: 26px;
+  font-size: 1.625rem;
   line-height: 1;
   color: #fff;
   cursor: pointer;
@@ -959,7 +1048,7 @@ a:hover {
   display: block;
   padding: 8px 12px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text);
   text-decoration: none;
@@ -1019,10 +1108,10 @@ a:hover {
   padding: 10px 14px;
   border-radius: 12px;
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text);
   background: var(--glass-strong);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--field-border);
 }
 
 .docs__search-input::placeholder {
@@ -1033,7 +1122,7 @@ a:hover {
   gap: 8px;
   cursor: pointer;
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1100,6 +1189,8 @@ a:hover {
 
   .docs__search-button {
     justify-content: center;
+    /* On its own line it may wrap, which large text needs. */
+    white-space: normal;
   }
 }
 
@@ -1107,7 +1198,7 @@ a:hover {
 .footer {
   padding: 22px 0 26px;
   text-align: center;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--muted);
   border-top: 1px solid var(--hairline);
 }
@@ -1180,8 +1271,11 @@ a:hover {
     flex-direction: column;
     gap: 3px;
     padding: 6px 2px 4px;
-    font-size: 11px;
+    font-size: 0.75rem;
     min-width: 0;
+    /* With large text a label breaks inside the tab rather than pushing the page wider. */
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .footer {
@@ -1206,18 +1300,6 @@ a:hover {
   }
 }
 
-/* ---------- Phones: swap long tab labels for their short form ---------- */
-@media (max-width: 480px) {
-  .nav__item span[data-short] {
-    font-size: 0;
-  }
-
-  .nav__item span[data-short]::after {
-    content: attr(data-short);
-    font-size: 11px;
-  }
-}
-
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   /* Near-zero rather than "none" so animationend still fires for page swaps. */
@@ -1231,5 +1313,72 @@ a:hover {
   .card,
   .button {
     transition: none;
+  }
+}
+
+/* ---------- More contrast, when the system asks for it ---------- */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme='dark'] {
+    /* Secondary text as dark as body text, solid edges and less see-through glass. */
+    --muted: var(--text);
+    --hairline: var(--field-border);
+    --glass-border: var(--field-border);
+    --glass: var(--glass-strong);
+    --diagram-opacity: 0.06;
+  }
+
+  :focus-visible {
+    outline-width: 4px;
+  }
+
+  .button {
+    border-color: var(--field-border);
+  }
+}
+
+/* ---------- Forced colors (Windows contrast themes) ----------
+   The system replaces colors and drops backgrounds and shadows, so whatever relied on them gets an
+   edge or a system color here. */
+@media (forced-colors: active) {
+  /* Text drawn with a gradient would be invisible. */
+  .hero__text h1,
+  .panel h1 {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .button,
+  .skip-link,
+  .scene__control,
+  .docs__topic {
+    border: 1px solid ButtonText;
+  }
+
+  /* The current page and topic were marked by a background. */
+  .nav__item.active,
+  .docs__topic[aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* The switch is drawn by hand: track and knob in system colors, on and off. */
+  .switch {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .switch__knob {
+    background: CanvasText;
+  }
+
+  .switch[aria-checked='true'] {
+    background: Highlight;
+  }
+
+  .switch[aria-checked='true'] .switch__knob {
+    background: HighlightText;
   }
 }

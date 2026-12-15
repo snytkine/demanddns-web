@@ -13,6 +13,9 @@ export const site = {
   copyrightStartYear: 2026,
 } as const;
 
+/** Screens narrow enough for the short labels of the tab bar. `global.css` uses the same width. */
+export const PHONE_QUERY = '(max-width: 480px)';
+
 export const navItems: readonly NavItem[] = [
   { path: '/', label: 'Home', icon: 'home' },
   { path: '/features', label: 'Features', icon: 'features' },

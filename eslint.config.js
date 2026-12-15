@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import prettier from 'eslint-config-prettier';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
@@ -13,6 +14,8 @@ export default tseslint.config(
       tseslint.configs.strictTypeChecked,
       tseslint.configs.stylisticTypeChecked,
       reactHooks.configs.flat['recommended-latest'],
+      // Accessibility of the JSX: names, roles, keyboard use (WCAG 2.2 AA is the goal of the site).
+      jsxA11y.configs.recommended,
       // Must stay last: turns off rules that would fight Prettier's formatting.
       prettier,
     ],

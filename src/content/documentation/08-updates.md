@@ -8,6 +8,10 @@ Click **Check for updates** in **About** to check at once. The answer, or the re
 
 ![About shows the version, edition and platform, and the Check for updates button](screenshot:check_for_updates)
 
+### In the web interface
+
+**About** in the web interface of remote administration shows the same version, edition and system as the app, and **Check for updates** works there too, in the free version and in PRO. **More info** shows the newer version and what is new in it, like the app, but without the _Get latest version_ and _Skip this version_ buttons. It says instead: "Upgrade to latest version from the Demand DNS App." A version is downloaded or skipped only in the app.
+
 ### Switching automatic checks off
 
 Switch off **Check for updates automatically** in **Settings**. The app then makes no request by itself and the note on the Dashboard goes away.

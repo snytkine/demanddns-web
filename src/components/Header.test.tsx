@@ -1,6 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
+import { PHONE_QUERY } from '../config/site';
+import { stubMatchMedia } from '../test/setup';
 import { describe, expect, it, vi } from 'vitest';
 import { Header } from './Header';
 
@@ -32,11 +34,12 @@ describe('Header', () => {
     for (const link of links) expect(link.querySelector('.glass-icon')).not.toBeNull();
   });
 
-  it('offers a short label for long items without changing their text', () => {
+  it('shows the short label of long items on phones, and it is then the name of the link', () => {
+    stubMatchMedia((query) => query === PHONE_QUERY);
     renderHeader();
-    const label = within(screen.getByRole('link', { name: 'Documentation' })).getByText('Documentation');
-    expect(label).toHaveAttribute('data-short', 'Docs');
-    expect(within(screen.getByRole('link', { name: 'Home' })).getByText('Home')).not.toHaveAttribute('data-short');
+    expect(screen.getByRole('link', { name: 'Docs' })).toHaveTextContent(/^Docs$/);
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
+    expect(screen.queryByText('Documentation')).not.toBeInTheDocument();
   });
 
   it('marks only the current page as active', () => {

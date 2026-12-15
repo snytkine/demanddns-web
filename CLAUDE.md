@@ -18,6 +18,7 @@ All changes and additions to the project must have unit tests. Add or update the
 - Test behavior the user or caller can observe (rendered text, roles, callbacks, returned values), not implementation details.
 - WebGL does not run in the test environment. Keep logic out of rendering code where possible (see `src/three/traffic.ts`) and mock only the renderer (see `src/three/NetworkSimulation.test.ts`).
 - A pre-commit hook (`.husky/pre-commit`) runs `npm run check` (type-check, lint, formatting check, tests with coverage) and `npm run build`, and rejects the commit if anything fails. Never bypass it with `git commit --no-verify`; fix the failure instead. The same checks run in the deploy workflow (`.github/workflows/deploy.yml`, main branch only) and block deployment when they fail. There is no CI workflow for `develop`.
+- The site must meet WCAG 2.2 AA. `npm run test:a11y` runs axe on every page (both themes, desktop and phone width), keyboard-only tests (`src/keyboard.test.tsx`) and the contrast check of the color tokens (`src/styles/contrast.test.ts`); the deploy workflow runs it as its own step and stops on a failure. A new page goes into the `PAGES` list of `src/a11y.test.tsx`; a new color token that is used for text or the edge of a control goes into the contrast test.
 
 ## Coding style
 Style is enforced by ESLint (`eslint.config.js`, typescript-eslint strict type-checked rules plus React Hooks rules) and Prettier (`.prettierrc.json`). Do not hand-format code and do not argue with the tools: run `npm run format` and `npm run lint:fix`, then fix what remains.
@@ -30,5 +31,6 @@ Style is enforced by ESLint (`eslint.config.js`, typescript-eslint strict type-c
 - Declare component props as an `interface` with `readonly` members.
 - Page text belongs in Markdown files under `src/content`, and tunable values belong in `src/config` — do not hard-code either in components.
 - Colors, spacing and theme values come from the CSS custom properties in `src/styles/global.css`; every visual change must work in both light and dark mode and at phone width.
+- Accessibility: every control is a real `<button>` or link with a name that starts with its visible text; links to other sites use `ExternalLink`; a moving or changing part of a page has a way to stop it; nothing relies on color alone; focus is visible and goes somewhere sensible when content changes.
 - No `console` calls in committed code.
 - Comments explain why, not what.

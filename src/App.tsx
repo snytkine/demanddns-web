@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NetworkBackground } from './components/NetworkBackground';
 import { PageTransition } from './components/PageTransition';
+import { SkipLink } from './components/SkipLink';
 import { useTheme } from './hooks/useTheme';
 import { DocumentationPage } from './pages/DocumentationPage';
 import { DownloadPage } from './pages/DownloadPage';
@@ -12,6 +13,9 @@ import { ReleaseNotesPage } from './pages/ReleaseNotesPage';
 import features from './content/features.md?raw';
 import tutorials from './content/tutorials.md?raw';
 
+/** The id of <main>, where "Skip to content" moves the focus. */
+const MAIN_ID = 'main';
+
 export function App() {
   const { theme, toggleTheme } = useTheme();
 
@@ -19,20 +23,26 @@ export function App() {
     <>
       <NetworkBackground />
       <div className="app">
+        <SkipLink target={MAIN_ID} />
         <Header theme={theme} onToggleTheme={toggleTheme} />
-        <main className="main">
+        <main id={MAIN_ID} className="main">
           <PageTransition>
             {(location) => (
               <Routes location={location}>
                 <Route path="/" element={<HomePage theme={theme} />} />
-                <Route path="/features" element={<MarkdownPage content={features} />} />
+                <Route path="/features" element={<MarkdownPage title="Features" content={features} />} />
                 <Route path="/documentation" element={<DocumentationPage />} />
-                <Route path="/tutorials" element={<MarkdownPage content={tutorials} />} />
+                <Route path="/tutorials" element={<MarkdownPage title="Tutorials" content={tutorials} />} />
                 <Route path="/download" element={<DownloadPage />} />
                 <Route path="/release-notes" element={<ReleaseNotesPage />} />
                 <Route
                   path="*"
-                  element={<MarkdownPage content={'# Page not found\n\nGo back to the [home page](/).'} />}
+                  element={
+                    <MarkdownPage
+                      title="Page not found"
+                      content={'# Page not found\n\nGo back to the [home page](/).'}
+                    />
+                  }
                 />
               </Routes>
             )}

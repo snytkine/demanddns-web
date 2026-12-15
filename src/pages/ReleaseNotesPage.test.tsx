@@ -41,7 +41,7 @@ describe('ReleaseNotesPage', () => {
     expect(screen.getByText(/November 19, 2026/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Features' })).toBeInTheDocument();
     expect(screen.getByText('new').tagName).toBe('STRONG');
-    expect(screen.getAllByRole('link', { name: 'View on GitHub' })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'View on GitHub, opens in a new tab' })[0]).toHaveAttribute(
       'href',
       `${ALL_RELEASES_URL}/tag/v1.1.0`,
     );
@@ -51,7 +51,7 @@ describe('ReleaseNotesPage', () => {
   it('leaves out the date when the release has none', async () => {
     answerWith([{ tag_name: 'v1.0.1', body: 'text' }]);
     renderPage();
-    expect(await screen.findByRole('link', { name: 'View on GitHub' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'View on GitHub, opens in a new tab' })).toBeInTheDocument();
     expect(screen.queryByText(/ · /)).toBeNull();
   });
 
@@ -64,12 +64,18 @@ describe('ReleaseNotesPage', () => {
   it('points to the releases page when GitHub cannot be reached', async () => {
     renderPage();
     expect(await screen.findByText(/Could not load the release notes/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'releases page' })).toHaveAttribute('href', ALL_RELEASES_URL);
+    expect(screen.getByRole('link', { name: 'releases page, opens in a new tab' })).toHaveAttribute(
+      'href',
+      ALL_RELEASES_URL,
+    );
   });
 
   it('always links to the older releases on GitHub', async () => {
     answerWith([]);
     renderPage();
-    expect(await screen.findByRole('link', { name: 'Older releases' })).toHaveAttribute('href', ALL_RELEASES_URL);
+    expect(await screen.findByRole('link', { name: 'Older releases, opens in a new tab' })).toHaveAttribute(
+      'href',
+      ALL_RELEASES_URL,
+    );
   });
 });
