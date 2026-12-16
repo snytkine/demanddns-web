@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { site } from '../config/site';
 
 export function Footer() {
@@ -10,6 +11,10 @@ export function Footer() {
   return (
     <footer className="footer">
       Copyright © {years} {site.name}
+      <span aria-hidden="true"> · </span>
+      <Link to="/privacy" className="footer__link">
+        Privacy
+      </Link>
     </footer>
   );
 }

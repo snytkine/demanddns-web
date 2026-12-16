@@ -23,6 +23,7 @@ const PAGES = [
   '/tutorials',
   '/download',
   '/release-notes',
+  '/privacy',
   '/no-such-page',
 ] as const;
 

@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { initAnalytics } from '../lib/analytics';
 import { PageTransition } from './PageTransition';
 
 function renderTransition() {
@@ -93,5 +95,60 @@ describe('PageTransition', () => {
     expect(screen.getByTestId('content')).toHaveTextContent('/one#topic');
     expect(screen.getByTestId('content').parentElement).toHaveClass('page--enter');
     expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  describe('page views', () => {
+    function Page({ path }: { readonly path: string }) {
+      useDocumentTitle(path === '/one' ? 'One' : 'Two');
+      return <p data-testid="content">{path}</p>;
+    }
+
+    /** Starts analytics and records the paths and titles of the page views sent. */
+    function recordPageViews() {
+      initAnalytics('G-TEST');
+      const gtag = vi.fn();
+      window.gtag = gtag;
+      return () =>
+        gtag.mock.calls
+          .filter(([command]) => command === 'event')
+          .map(([, , params]) => {
+            const { page_path, page_title } = params as { page_path: string; page_title: string };
+            return [page_path, page_title];
+          });
+    }
+
+    function renderPages() {
+      render(
+        <MemoryRouter initialEntries={['/one']}>
+          <Link to="/two">go</Link>
+          <Link to="/one#topic">topic</Link>
+          <Link to="/one?q=words">search</Link>
+          <PageTransition>{(location) => <Page path={location.pathname} />}</PageTransition>
+        </MemoryRouter>,
+      );
+    }
+
+    it('counts the first page, and the next one only once it is on screen, with its own title', async () => {
+      const views = recordPageViews();
+      renderPages();
+      expect(views()).toEqual([['/one', 'One — Demand DNS']]);
+
+      await userEvent.click(screen.getByRole('link', { name: 'go' }));
+      expect(views()).toHaveLength(1);
+
+      fireEvent.animationEnd(screen.getByTestId('content').parentElement!);
+      expect(views()).toEqual([
+        ['/one', 'One — Demand DNS'],
+        ['/two', 'Two — Demand DNS'],
+      ]);
+    });
+
+    it('does not count a change of the part after the # or of the query', async () => {
+      const views = recordPageViews();
+      renderPages();
+      await userEvent.click(screen.getByRole('link', { name: 'topic' }));
+      await userEvent.click(screen.getByRole('link', { name: 'search' }));
+      expect(views()).toHaveLength(1);
+    });
   });
 });

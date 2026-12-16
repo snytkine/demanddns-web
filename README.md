@@ -77,3 +77,20 @@ Pages only serves files that exist, so two things make direct links work:
   Locally it defaults to `/`.
 
 `public/.nojekyll` stops Pages from running Jekyll over the build.
+
+### Google Analytics
+
+The site reports page views and visitors to Google Analytics 4. The deploy workflow passes the
+repository variable `GA_MEASUREMENT_ID` (Settings → Secrets and variables → Actions → **Variables**;
+the `G-…` ID, which is public) to the build as `VITE_GA_MEASUREMENT_ID`.
+
+- Analytics only runs in a production build with a valid ID. The dev server, the tests and a build
+  without the variable send nothing to Google. Visitors whose browser sends Global Privacy Control
+  never load it (`src/config/analytics.ts`).
+- The site is a single-page app, so `usePageViews` (called from `PageTransition`) sends a `page_view`
+  once a new page is on screen. Only the path is sent: a documentation topic (`#…`) or a search
+  (`?q=…`) is not a new page view and never reaches Google.
+- In the GA admin, under the web stream's _Enhanced measurement → Page views → Advanced_, turn
+  **off** "Page changes based on browser history events", or every page is counted twice. Turn
+  _Site search_ off too: the docs search sends nothing for it.
+- What is collected and how to opt out is on the Privacy page (`src/content/privacy.md`).

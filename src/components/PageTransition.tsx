@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type AnimationEvent, type ReactNode } from 'react';
 import { useLocation, type Location } from 'react-router-dom';
+import { usePageViews } from '../hooks/usePageViews';
 import { moveFocusTo } from '../lib/focus';
 
 interface PageTransitionProps {
@@ -24,6 +25,8 @@ export function PageTransition({ children }: PageTransitionProps) {
   const page = useRef<HTMLDivElement>(null);
   // The page whose heading had the focus last; starting with the first page leaves its focus alone.
   const focusedPath = useRef(displayed.pathname);
+  // Counted once the page is on screen, so the view carries the new page's title, not the leaving one's.
+  usePageViews(displayed.pathname);
 
   useEffect(() => {
     if (focusedPath.current === displayed.pathname) return;

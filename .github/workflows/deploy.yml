@@ -46,6 +46,9 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Google Analytics 4 measurement ID (G-…), a repository variable, not a secret: every visitor's
+          # browser sees it. Without it the site is built with no analytics.
+          VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
       # GitHub Pages has no SPA fallback: serving index.html as 404.html makes deep links work.
       - run: cp dist/index.html dist/404.html
       - name: Verify the Pages fallback files are in the build
