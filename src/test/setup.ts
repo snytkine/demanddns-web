@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
+import { resetAnalytics } from '../lib/analytics';
 import { resetLatestReleaseCache } from '../lib/release';
 import { resetReleaseNotesCache } from '../lib/releaseNotes';
 
@@ -36,4 +37,6 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  // Tests that start analytics get a clean page; none may leave Google's script behind.
+  resetAnalytics();
 });

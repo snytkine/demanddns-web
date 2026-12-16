@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage';
 import { MarkdownPage } from './pages/MarkdownPage';
 import { ReleaseNotesPage } from './pages/ReleaseNotesPage';
 import features from './content/features.md?raw';
+import privacy from './content/privacy.md?raw';
 import tutorials from './content/tutorials.md?raw';
 
 /** The id of <main>, where "Skip to content" moves the focus. */
@@ -35,6 +36,7 @@ export function App() {
                 <Route path="/tutorials" element={<MarkdownPage title="Tutorials" content={tutorials} />} />
                 <Route path="/download" element={<DownloadPage />} />
                 <Route path="/release-notes" element={<ReleaseNotesPage />} />
+                <Route path="/privacy" element={<MarkdownPage title="Privacy" content={privacy} />} />
                 <Route
                   path="*"
                   element={

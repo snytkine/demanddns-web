@@ -1203,6 +1203,17 @@ a:hover {
   border-top: 1px solid var(--hairline);
 }
 
+/* Underlined, so the link does not stand out by color alone (WCAG 1.4.1). */
+.footer__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.footer__link:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .nav__item {

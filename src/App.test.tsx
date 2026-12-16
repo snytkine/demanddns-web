@@ -31,6 +31,7 @@ describe('App', () => {
     ['/tutorials', 'Tutorials'],
     ['/download', 'Download'],
     ['/release-notes', 'Release notes'],
+    ['/privacy', 'Privacy'],
   ])('shows the %s page', (path, title) => {
     renderApp(path);
     expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
