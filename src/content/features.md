@@ -10,6 +10,19 @@ Manage everything from a native-looking app: zones and records, upstream servers
 
 ![The Dashboard: server status, the DNS server address, traffic of the last hour and the limits of your version](screenshot:dashboard)
 
+## Accessible by Design
+
+_Free and PRO_
+
+Demand DNS follows accessibility guidelines, in the app and in the remote web interface.
+
+- **Keyboard only.** Everything can be done without a mouse. Keyboard shortcuts cover the common tasks, such as adding a zone, finding a log entry or going to the sidebar, and one shortcut lists them all.
+- **Made for screen readers.** VoiceOver on macOS and NVDA and Narrator on Windows read every view, button and field. The focus moves to the title of each view you open, and notifications and errors are read out.
+- **Easy to resize.** Make everything in the window larger, up to 300%, or smaller, with one key, or use the zoom and text size of your browser in the remote web interface.
+- **Readable colors.** Text, borders and the focus outline follow the contrast guidelines in both light and dark, and the app follows Increase contrast on macOS and the contrast themes of Windows.
+
+See [Accessibility and keyboard shortcuts](/documentation#accessibility) for every shortcut.
+
 ## Menu bar control
 
 _Free and PRO_

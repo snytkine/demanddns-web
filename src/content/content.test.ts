@@ -64,6 +64,17 @@ describe('the content of the pages', () => {
     }
   });
 
+  it('presents accessibility right after graphical administration, with a link to its documentation topic', () => {
+    const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    const section = features.split(/^## /m).find((part) => part.startsWith('Accessible by Design\n')) ?? '';
+    const topic = /\]\(\/documentation#([^)]+)\)/.exec(section)?.[1];
+
+    expect(titles.slice(0, 2)).toEqual(['Graphical administration', 'Accessible by Design']);
+    expect(section).toMatch(/keyboard shortcuts/i);
+    expect(section).toMatch(/screen readers/i);
+    expect(docTopics.map((doc) => doc.id)).toContain(topic);
+  });
+
   it('describes every feature as in the downloadable version, not the next one', () => {
     expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
     expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
