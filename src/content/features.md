@@ -109,6 +109,12 @@ _Free and PRO_
 
 The server listens on port 53 over UDP and TCP, on IPv4 and IPv6. Point other computers, phones or your router's DHCP settings at the address the Dashboard shows, and every device on the network gets your local names, the cache and more privacy.
 
+## Local mode
+
+_Free and PRO_
+
+In Local mode the DNS server answers only this computer. You keep everything the app does, your own zones, the cache, block lists and DNSSEC, but no other device can use the server or even reach it. Use it when you travel and join other Wi-Fi networks, or whenever you do not want to offer DNS to the network you are on.
+
 ## Remote administration
 
 _Free: read-only. PRO: full read and write._

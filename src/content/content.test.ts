@@ -75,6 +75,16 @@ describe('the content of the pages', () => {
     expect(docTopics.map((doc) => doc.id)).toContain(topic);
   });
 
+  it('presents Local mode right after using it from any device', () => {
+    const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    const index = titles.indexOf('Local mode');
+
+    expect(titles[index - 1]).toBe('Use it from any device');
+    expect(features).toMatch(
+      /## Local mode\n\n_Free and PRO_\n\nIn Local mode the DNS server answers only this computer\./,
+    );
+  });
+
   it('describes every feature as in the downloadable version, not the next one', () => {
     expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
     expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
