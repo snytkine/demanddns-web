@@ -16,6 +16,7 @@ The choice is kept when the app quits. Local mode cannot be switched from the re
 - The DNS server answers only queries from this computer itself, sent to **127.0.0.1** or **::1** on port 53. Queries from other devices get no answer. On Windows the server listens on those two addresses only. macOS lets an app use port 53 without administrator rights only on every address at once, so there the port stays open on all addresses and the server ignores what other devices send to it. The Dashboard shows 127.0.0.1 as the DNS Server IP address and says _DNS Server is running in Local mode_.
 - Remote administration stops: its web server and the name it announces on the network (demanddns.local). It cannot be switched on while Local mode is on. When remote administration was switched on before, it starts again when you switch Local mode off.
 - Other computers and phones that used this server stop getting answers from it.
+- The computer sleeps as usual. Outside Local mode it is kept awake while it serves the network, since other devices depend on it (see _Using it from other devices_).
 
 ### Use it on this computer
 

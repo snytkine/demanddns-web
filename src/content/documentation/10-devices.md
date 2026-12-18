@@ -15,6 +15,12 @@ The server listens on port 53 on every network address of this computer, over UD
 
 Some devices ask for two DNS servers. You can enter this address twice, or enter it as the first server and your Internet provider's DNS server as the second. Then, when this computer is off or the server is paused or stopped, the devices still resolve names through the second server. If you do not know your provider's DNS server, use a public one such as `1.1.1.1` or `8.8.8.8`. Note that a device may also use the second server while this one is running, and it does not know your own zones.
 
+### Sleep
+
+> This feature is available since version 1.7.0
+
+While the server serves the network, this computer does not go to sleep on its own: a sleeping computer cannot answer the devices that use it. The display still turns off as set in your energy settings. The computer still sleeps when you choose Sleep, when you close the lid of a laptop (unless it is connected to power and an external display), and when its battery is almost empty; devices that use it then get no answers until it wakes. In _Local mode_, and while the server is not running, the computer sleeps as usual. **Events** notes when the computer starts and stops being kept awake. On macOS, `pmset -g assertions` in Terminal lists it as _Demand DNS is serving DNS to devices on the network_.
+
 ### Check that it works
 
 Check it from a terminal with `dig @<this computer's address> chat.mymeeting.com` or `nslookup chat.mymeeting.com <address>`.
