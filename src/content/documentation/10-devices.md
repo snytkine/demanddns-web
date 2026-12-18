@@ -1,6 +1,6 @@
 ## Using it from other devices
 
-The server listens on port 53 on every network address of this computer, over UDP and TCP, IPv4 and IPv6. Other computers and phones on the same network segment can use it for your own zones, for cached and faster lookups, and for more privacy. The **Dashboard** shows this computer's address under _DNS Server IP address_; use the copy button next to it.
+The server listens on port 53 on every network address of this computer, over UDP and TCP, IPv4 and IPv6, unless it runs in _Local mode_, which serves only this computer. Other computers and phones on the same network segment can use it for your own zones, for cached and faster lookups, and for more privacy. The **Dashboard** shows this computer's address under _DNS Server IP address_; use the copy button next to it.
 
 ### Set it on another device
 

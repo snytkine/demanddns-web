@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 16 topics of the app in its order', () => {
+  it('has the 17 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -48,6 +48,7 @@ describe('the documentation of the app', () => {
       'blocklists',
       'updates',
       'devices',
+      'local-mode',
       'pause',
       'tiers',
       'trouble',
@@ -62,6 +63,12 @@ describe('the documentation of the app', () => {
       expect(topic.title, topic.id).not.toBe(topic.id);
       expect(topic.content.startsWith(`## ${topic.title}\n`), topic.id).toBe(true);
     }
+  });
+
+  it('says from which version Local mode is available', () => {
+    const topic = docTopics.find((entry) => entry.id === 'local-mode');
+    expect(topic?.title).toBe('Local mode');
+    expect(topic?.content).toContain('\n\n> This feature is available since version 1.7.0\n');
   });
 
   it('says from which version the accessibility features are available', () => {
