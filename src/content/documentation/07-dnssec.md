@@ -6,7 +6,7 @@ With **DNSSEC**, the owner of a domain signs its DNS records. A resolver that va
 
 ### What it protects against
 
-DNSSEC detects answers that were forged or changed on the way: cache poisoning, an attacker on the network, or an upstream server that is compromised or dishonest. It helps most on networks you do not trust. Devices that understand the _AD_ ("authentic data") bit can also tell a verified answer from an unverified one. DNSSEC does not hide your queries; that is what DoH and DoT are for, and the two work well together.
+DNSSEC detects answers that were forged or changed on the way: cache poisoning, an attacker on the network, or an upstream server that is compromised or dishonest. It helps most on networks you do not trust. Devices that understand the _AD_ ("authentic data") bit can also tell a verified answer from an unverified one. DNSSEC does not hide your queries; that is what DoH, DoT and DoQ are for, and they work well together.
 
 ### Off, Log only and Enforce
 
@@ -22,7 +22,7 @@ The first lookup in a domain the app has not seen before costs a few extra round
 
 - **A domain with broken DNSSEC**, such as expired signatures or a failed key change. It works on resolvers that do not validate, but not here. Add the domain as an exception until its owner fixes it.
 - **A wrong system clock.** Signatures are valid only between two dates, so every signed domain fails. An event in **Events** suggests checking the date and time when this looks likely.
-- **An upstream server or network that strips DNSSEC records**, as some ISP resolvers, hotel Wi-Fi and company firewalls do. Every signed domain then fails. _Test_ under **Upstream DNS** tells whether a server passes signatures on; choose one that does, or use DoH or DoT.
+- **An upstream server or network that strips DNSSEC records**, as some ISP resolvers, hotel Wi-Fi and company firewalls do. Every signed domain then fails. _Test_ under **Upstream DNS** tells whether a server passes signatures on; choose one that does, or use DoH, DoT or DoQ.
 - **Internal company names** that differ from the public, signed version of the domain. Add them as exceptions.
 - **Old or unknown signing algorithms** are treated as unsigned: they are not blocked, but they are not protected either.
 

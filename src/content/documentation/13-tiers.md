@@ -7,8 +7,8 @@
 | Own records kept in memory     | All 3 records                | 100 most recently used                     |
 | Wildcard records               | No                           | Yes                                        |
 | Forwarding and caching         | Yes                          | Yes                                        |
-| Upstream DNS servers           | 1, of any type               | Up to 4, mixing DNS, DoH and DoT           |
-| DoH and DoT providers          | Cloudflare, Google and Quad9 | Also AdGuard, NextDNS and your own servers |
+| Upstream DNS servers           | 1, of any type               | Up to 4, mixing DNS, DoH, DoT and DoQ      |
+| Encrypted DNS providers        | Cloudflare, Google and Quad9 | Also AdGuard, NextDNS and your own servers |
 | DNS block lists                | No                           | Up to 4 lists                              |
 | DNSSEC validation              | Off or Log only              | Off, Log only or Enforce                   |
 | Remote administration accounts | 1                            | Up to 10                                   |

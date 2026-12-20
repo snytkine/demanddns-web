@@ -71,7 +71,7 @@ Names that Demand DNS does not know are forwarded to the upstream servers you ch
 
 _Free: Cloudflare, Google and Quad9. PRO: also AdGuard, NextDNS and servers of your own choice._
 
-Talk to your upstream servers over DNS over HTTPS (DoH) or DNS over TLS (DoT), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
+Talk to your upstream servers over DNS over HTTPS (DoH), DNS over TLS (DoT) or DNS over QUIC (DoQ), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
 
 ![Adding an upstream server: standard DNS, DNS over HTTPS or DNS over TLS, and a provider from the list](screenshot:upstream_dns_server_configuration)
 

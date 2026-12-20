@@ -1,6 +1,6 @@
-## Encrypted DNS (DoH and DoT)
+## Encrypted DNS (DoH, DoT and DoQ)
 
-Standard DNS sends every question and answer as plain text. Anyone between this computer and the upstream server, such as the operator of a public Wi-Fi network or your Internet provider, can read which names you look up and can even change the answers. DNS over HTTPS (DoH) and DNS over TLS (DoT) encrypt the conversation with the upstream server.
+Standard DNS sends every question and answer as plain text. Anyone between this computer and the upstream server, such as the operator of a public Wi-Fi network or your Internet provider, can read which names you look up and can even change the answers. DNS over HTTPS (DoH), DNS over TLS (DoT) and DNS over QUIC (DoQ) encrypt the conversation with the upstream server.
 
 ### How they protect you
 
@@ -8,9 +8,18 @@ Standard DNS sends every question and answer as plain text. Anyone between this 
 - **Integrity:** answers cannot be changed on the way back, so nobody in between can send you to a fake website by forging an answer.
 - **Authenticity:** the server's certificate is checked against its name, the same way a browser checks a website, so you know you are talking to the server you chose.
 
-### DoH or DoT?
+### DoH, DoT or DoQ?
 
-**DNS over HTTPS** (RFC 8484) sends DNS messages as HTTPS requests to a URL such as `https://dns.google/dns-query`, normally on port 443. It looks like any other web traffic, so it works on networks that block other ports. **DNS over TLS** (RFC 7858) wraps DNS in TLS on its own port, normally 853, and the server is named by its host name, such as `dns.google`. Both protect your queries equally well; use whichever your provider offers or your network allows.
+**DNS over HTTPS** (RFC 8484) sends DNS messages as HTTPS requests to a URL such as `https://dns.google/dns-query`, normally on port 443. It looks like any other web traffic, so it works on networks that block other ports. **DNS over TLS** (RFC 7858) wraps DNS in TLS on its own port, normally 853, and the server is named by its host name, such as `dns.google`. **DNS over QUIC** (RFC 9250) sends DNS over QUIC, the encrypted transport that HTTP/3 also uses, on UDP port 853. As with DoT, the server is named by its host name. All three protect your queries equally well; use whichever your provider offers or your network allows.
+
+### Why DoQ
+
+- **Faster to connect:** QUIC sets up the connection and its encryption in one round trip instead of the two or more that TCP and TLS need, so the first answer arrives sooner.
+- **No waiting in line:** each question travels on a stream of its own, so a slow or lost answer does not hold up the others, as it can on a single TCP connection.
+- **Handles network changes and loss well:** QUIC runs over UDP and recovers lost packets per stream, which suits Wi-Fi and mobile connections.
+- **Always encrypted:** encryption is built into QUIC itself, with TLS 1.3 and the same certificate check as DoH and DoT.
+
+Not every provider offers DoQ, and some networks block UDP port 853. If a DoQ server cannot be reached, use DoH or DoT instead.
 
 ### What they do not do
 
@@ -19,19 +28,19 @@ Standard DNS sends every question and answer as plain text. Anyone between this 
 
 ### Adding an encrypted server
 
-On the **Upstream DNS** page click **Add server** and choose _DNS over HTTPS_ or _DNS over TLS_, then pick a **Provider** from the list. The free version offers Cloudflare, Google and Quad9; PRO adds AdGuard and NextDNS. The app fills in the provider's URL or host name, its IP address and the standard port (443 for DoH, 853 for DoT) for you.
+On the **Upstream DNS** page click **Add server** and choose _DNS over HTTPS_, _DNS over TLS_ or _DNS over QUIC_, then pick a **Provider** from the list. The free version offers Cloudflare, Google and Quad9; PRO adds AdGuard and NextDNS. For DNS over QUIC the list shows only the providers that offer it: Quad9, and in PRO also AdGuard and NextDNS. The app fills in the provider's URL or host name, its IP address and the standard port (443 for DoH, 853 for DoT and DoQ) for you.
 
 ![The Add upstream server window: choose Standard DNS, DNS over HTTPS or DNS over TLS, then a provider](screenshot:upstream_dns_server_configuration)
 
-In PRO you can also choose **Custom server** to use any other DoH or DoT server. It starts with the details of the provider chosen before, so a small change needs little typing. For DoH enter the URL, which must start with `https://`; for DoT enter only the host name, without `tls://` or `https://`. Also enter the **Server IP**, the IP address the server's name stands for. The app connects to that address directly, so reaching your upstream server never depends on another DNS lookup, which could otherwise end up asking this app itself. The certificate is still checked against the server's name. A custom server kept after switching from PRO to the free version keeps working, but changing it means choosing one of the free providers. Click _Test_ to check that the server answers.
+In PRO you can also choose **Custom server** to use any other DoH, DoT or DoQ server. It starts with the details of the provider chosen before, so a small change needs little typing. For DoH enter the URL, which must start with `https://`; for DoT and DoQ enter only the host name, without `tls://`, `quic://` or `https://`. Also enter the **Server IP**, the IP address the server's name stands for. The app connects to that address directly, so reaching your upstream server never depends on another DNS lookup, which could otherwise end up asking this app itself. The certificate is still checked against the server's name. A custom server kept after switching from PRO to the free version keeps working, but changing it means choosing one of the free providers. Click _Test_ to check that the server answers.
 
 ![Custom server in PRO: the URL of the DoH server, its IP address and its port](screenshot:adding_custom_doh_server)
 
-For every answer the upstream server gave, **Logs** show which kind of server answered in the **Resolver** column (DNS, DoH or DoT). Answers from the cache (Cache and Cache+) and from your own zones leave it empty, as no upstream server was asked. In PRO, where kinds can be mixed, the log can be sorted and filtered by it.
+For every answer the upstream server gave, **Logs** show which kind of server answered in the **Resolver** column (DNS, DoH, DoT or DoQ). Answers from the cache (Cache and Cache+) and from your own zones leave it empty, as no upstream server was asked. In PRO, where kinds can be mixed, the log can be sorted and filtered by it.
 
 ### Popular public resolvers
 
-For information only: these well-known public resolvers support encrypted DNS. Search the Internet for other secure DNS servers that support DoH or DoT, and check a provider's own page for its current addresses.
+For information only: these well-known public resolvers support encrypted DNS. Search the Internet for other secure DNS servers that support DoH, DoT or DoQ, and check a provider's own page for its current addresses. Quad9 and AdGuard also answer DNS over QUIC at their DoT host name; Cloudflare and Google do not offer DoQ.
 
 | Provider                                                                             | DoH URL                                   | DoT host name                                    | Server IP                       |
 | ------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------ | ------------------------------- |
