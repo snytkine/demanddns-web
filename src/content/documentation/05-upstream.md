@@ -1,6 +1,6 @@
 ## Upstream servers and caching
 
-The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. When a server does not answer within two seconds, or refuses, the next one is asked. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS or DNS over TLS; see **Encrypted DNS (DoH and DoT)**.
+The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. When a server does not answer within two seconds, or refuses, the next one is asked. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
 
 ![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
 

@@ -71,7 +71,7 @@ Names that Demand DNS does not know are forwarded to the upstream servers you ch
 
 _Free: Cloudflare, Google and Quad9. PRO: also AdGuard, NextDNS and servers of your own choice._
 
-Talk to your upstream servers over DNS over HTTPS (DoH) or DNS over TLS (DoT), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
+Talk to your upstream servers over DNS over HTTPS (DoH), DNS over TLS (DoT) or DNS over QUIC (DoQ), so others on the network cannot read the names you look up or change the answers. Certificates are checked against the server's name. In PRO the types can be mixed, for example one DoH server with a standard one as a fallback.
 
 ![Adding an upstream server: standard DNS, DNS over HTTPS or DNS over TLS, and a provider from the list](screenshot:upstream_dns_server_configuration)
 
@@ -108,6 +108,12 @@ See which devices ask for which names. **Logs** lists every query of the last se
 _Free and PRO_
 
 The server listens on port 53 over UDP and TCP, on IPv4 and IPv6. Point other computers, phones or your router's DHCP settings at the address the Dashboard shows, and every device on the network gets your local names, the cache and more privacy.
+
+## Local mode
+
+_Free and PRO_
+
+In Local mode the DNS server answers only this computer. You keep everything the app does, your own zones, the cache, block lists and DNSSEC, but no other device can use the server or even reach it. Use it when you travel and join other Wi-Fi networks, or whenever you do not want to offer DNS to the network you are on.
 
 ## Remote administration
 
