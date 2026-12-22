@@ -1,8 +1,16 @@
 ## Upstream servers and caching
 
-The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. When a server does not answer within two seconds, or refuses, the next one is asked. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
+The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. Each server has an **ID**, shown in the first column, that never changes and is never given to another server; **Logs** names the server asked by it. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
 
 ![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
+
+### Timeouts and retries
+
+Each server has a **Timeout**, 500 milliseconds by default and at most 3,000, set when you add or edit it. With **Retry on failure** on, the default, a server that does not answer in time or cannot be reached is asked once more after 100 milliseconds; then the next server is asked. A server that answers with an error, such as SERVFAIL or REFUSED, is not asked again: the next server is asked at once.
+
+The **Maximum DNS Lookup timeout** under **Settings** > **Upstream lookups**, 8 seconds by default (1 to 30), limits how long one question may take in all, every server, retry and DNSSEC check together. When it is up, no further server is asked and the client gets SERVFAIL. Most clients give up after 5 to 10 seconds, so a longer limit rarely helps.
+
+Every attempt that got no answer in time is listed in **Logs** with the result **TIMEOUT**, the server asked and how long the app waited, before the row of the answer the client got. TIMEOUT rows are not counted in **Statistics**, which count the questions clients asked.
 
 Answers are cached for as long as their TTL allows, at most one day. Negative answers (names that do not exist) are cached for the time the domain asks for. The cache holds 1,000 answers by default; change it under **Settings** > **Caching** (1 to 5,000). Restarting the server empties it.
 
