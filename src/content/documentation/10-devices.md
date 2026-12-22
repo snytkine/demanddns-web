@@ -9,7 +9,7 @@ The server listens on port 53 on every network address of this computer, over UD
 - **Linux:** in the network settings of the connection, switch automatic DNS off and enter the address, or run `nmcli connection modify <connection> ipv4.dns <address>`.
 - **iPhone and iPad:** Settings → Wi-Fi → the _i_ next to the network → Configure DNS → Manual, then add the address.
 - **Android:** the Wi-Fi network's settings → IP settings: Static, then enter the address as DNS 1.
-- **The whole network:** enter the address as the DNS server in your router's DHCP settings. Every device that joins the network then uses it.
+- **The whole network:** enter the address as the DNS server in your router's DHCP settings. Every device that joins the network then uses it. If your network has IPv6, set the IPv6 address in the router too, or devices may use another IPv6 DNS server: see **IPv6 support**.
 
 ### When a second DNS server is required
 
