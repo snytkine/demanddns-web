@@ -23,7 +23,7 @@ The suggested name is `demanddns-export-YYYY-MM-DD.json`, with the date of the e
 The file is JSON, which any text editor can open. It holds only values you entered in the app:
 
 - Every zone you added: its name, whether it is enabled and its default TTL, with each of its records: the name, whether it is enabled, and its values with their TTLs.
-- With **Include settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time and the appearance (light, dark or system).
+- With **Include settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time, how names are looked up and the appearance (light, dark or system).
 - The time of the export and the version of the file layout, so the app can recognise the file.
 
 ### What is never saved to the file
@@ -33,7 +33,7 @@ No accounts, passwords or other private information are written to the file. In 
 - Remote administration accounts, usernames or passwords, in any form.
 - Whether remote administration is on, and which computers may use it.
 - The query log, events, statistics or the cache of answers from upstream servers.
-- The upstream DNS servers.
+- The upstream DNS servers, and the domains that are always forwarded to them.
 
 The file is not encrypted. It holds the names and addresses of your zones, so keep it as you would any other file that describes your network.
 

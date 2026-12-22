@@ -36,13 +36,14 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 19 topics of the app in its order', () => {
+  it('has the 20 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
       'zones',
       'export',
       'upstream',
+      'recursive-lookups',
       'secure',
       'dnssec',
       'blocklists',
@@ -109,9 +110,40 @@ describe('the documentation of the app', () => {
     const upstream = docTopics.find((entry) => entry.id === 'upstream');
     expect(upstream?.content).toContain('\n### Identical queries at the same time (Shared)\n');
     const logs = docTopics.find((entry) => entry.id === 'logs');
-    for (const source of ['Own zone', 'Upstream', 'Shared', 'Cache', 'Cache+', 'Local', 'Block list match']) {
-      expect(logs?.content).toContain(`\n- **${source}**: `);
+    for (const source of [
+      'Own zone',
+      'Upstream',
+      'Shared',
+      'Recursive',
+      'Cache',
+      'Cache+',
+      'Local',
+      'Block list match',
+    ]) {
+      expect(logs?.content).toContain(`\n- **${source}**`);
     }
+  });
+
+  it('explains recursive lookups, what they do not protect and every response of a step', () => {
+    const topic = docTopics.find((entry) => entry.id === 'recursive-lookups');
+    expect(topic?.title).toBe('Recursive lookups');
+    for (const heading of [
+      'An example',
+      'Recursive or upstream servers?',
+      'Switching it on',
+      'Always forward these domains',
+      'If recursive lookup fails, ask the upstream servers',
+      'Port 53 blocked or intercepted',
+      'The steps of a lookup',
+      'How long the steps are kept',
+      'When something does not work',
+    ]) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const response of ['Known already', 'Referral', 'Answer', 'Timed out', 'Not responsible', 'Network changed']) {
+      expect(topic?.content).toContain(`\n- **${response}**: `);
+    }
+    expect(topic?.content).toContain('**not encrypted**');
   });
 
   it('says from which version Local mode is available', () => {

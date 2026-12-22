@@ -2,6 +2,8 @@
 
 The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. Each server has an **ID**, shown in the first column, that never changes and is never given to another server; **Logs** names the server asked by it. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
 
+In PRO the app can also look names up itself, without these servers. It then asks them only for the domains you choose, and, if you like, when it cannot find a name itself. See **Recursive lookups**.
+
 ![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
 
 ### Timeouts and retries
@@ -18,7 +20,7 @@ Answers are cached for as long as their TTL allows, at most one day. Negative an
 
 ### Identical queries at the same time (Shared)
 
-When several devices, or several programs on one computer, ask for the same name and type at the same moment and the answer is not in the cache, Demand DNS asks the upstream servers only once. The first query is sent; the others wait for its answer and get it as soon as it arrives. This happens on its own in the free and the PRO version, with every type of upstream server; there is nothing to set up.
+When several devices, or several programs on one computer, ask for the same name and type at the same moment and the answer is not in the cache, Demand DNS asks the upstream servers only once. The first query is sent; the others wait for its answer and get it as soon as it arrives. This happens on its own in the free and the PRO version, with every type of upstream server and with recursive lookups; there is nothing to set up.
 
 A query answered this way is listed as **Shared** (magenta) in **Logs** and **Statistics**. Its **Server** column is empty, because it was not sent to an upstream server itself; the row of the query that was sent, with the source **Upstream**, names the server. Shared answers are not counted as cache hits in the **Cache hit rate**.
 

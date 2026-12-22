@@ -10,7 +10,7 @@ The **Result** column shows the DNS response code the client got. **NOERROR** is
 
 - **NOERROR**: the query was answered successfully. It does not always mean that an address was found: when the name exists but has no record of the type asked for, the result is NOERROR with an empty answer. This is common for AAAA (IPv6) and HTTPS queries. Names blocked by a block list are NOERROR too, with **Block list match** as the source.
 - **NXDOMAIN**: the name does not exist. Common causes are a typing mistake, a domain that is no longer registered, or a program that looks for a name that was never there.
-- **SERVFAIL**: the lookup failed. No upstream server gave a usable answer, the lookup took too long, or DNSSEC validation set to _Enforce_ blocked the answer. If you see many, use _Test_ under **Upstream DNS** and look at the DNSSEC column.
+- **SERVFAIL**: the lookup failed. No upstream server or name server gave a usable answer, the lookup took too long, or DNSSEC validation set to _Enforce_ blocked the answer. If you see many, use _Test_ under **Upstream DNS** and look at the DNSSEC column.
 - **REFUSED**: the upstream server declined to answer, usually because its rules do not allow the query or this network.
 - **FORMERR**: the upstream server could not understand the query (format error). This is rare.
 - **NOTIMP**: the upstream server does not support this kind of query (not implemented). This is rare.
@@ -24,7 +24,8 @@ The **Source** column, and the filter of the same name, tell where the answer ca
 
 - **Own zone**: the answer came from your own zones.
 - **Upstream**: an upstream server was asked; the Server column names it.
-- **Shared**: another query for the same name and type was already waiting for an upstream server, and this one got the same answer without being sent. See **Upstream servers and caching**.
+- **Shared**: another query for the same name and type was already waiting for an answer, and this one got the same answer without being sent. See **Upstream servers and caching**.
+- **Recursive** (PRO): Demand DNS asked the name servers of the domain itself. Click the word to see every step of the lookup. See **Recursive lookups**.
 - **Cache**: the answer was in the cache and still within its TTL.
 - **Cache+**: the answer was in the cache and kept longer than its TTL.
 - **Local**: a private or reserved name that Demand DNS answered itself.
@@ -42,7 +43,7 @@ The **Server** column names the upstream server that was asked, by its ID and it
 
 Place the mouse over the value to see the server's host name, its URL for a DoH server, or its IP address and port for a standard DNS server. It is the address the server had when the query was logged, even if you changed or deleted the server since.
 
-The column is empty when no upstream server was asked for this query, for example for answers from the cache or from your own zones, and for **Shared** answers.
+The column is empty when no upstream server was asked for this query, for example for answers from the cache or from your own zones, and for **Shared** and **Recursive** answers.
 
 ### DNSSEC results
 
