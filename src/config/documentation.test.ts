@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 17 topics of the app in its order', () => {
+  it('has the 19 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -48,8 +48,10 @@ describe('the documentation of the app', () => {
       'blocklists',
       'updates',
       'devices',
+      'ipv6',
       'local-mode',
       'pause',
+      'logs',
       'tiers',
       'trouble',
       'certificates',
@@ -63,6 +65,43 @@ describe('the documentation of the app', () => {
       expect(topic.title, topic.id).not.toBe(topic.id);
       expect(topic.content.startsWith(`## ${topic.title}\n`), topic.id).toBe(true);
     }
+  });
+
+  it('explains why devices should get the IPv6 address, and how to set it in the router', () => {
+    const topic = docTopics.find((entry) => entry.id === 'ipv6');
+    expect(topic?.title).toBe('IPv6 support');
+    expect(topic?.content).toContain("devices can't route around Demand DNS");
+    expect(topic?.content).toContain('### Set it in your router');
+  });
+
+  it('explains how long an upstream server gets to answer and when it is asked again', () => {
+    const topic = docTopics.find((entry) => entry.id === 'upstream');
+    expect(topic?.content).toContain('\n### Timeouts and retries\n');
+    expect(topic?.content).toContain('500 milliseconds by default and at most 3,000');
+    expect(topic?.content).not.toContain('two seconds');
+  });
+
+  it('explains the log viewer: results, columns, filters, pages and refreshing', () => {
+    const topic = docTopics.find((entry) => entry.id === 'logs');
+    expect(topic?.title).toBe('Log viewer');
+    for (const heading of [
+      'Results',
+      'Client',
+      'Server',
+      'DNSSEC results',
+      'Searching and filtering',
+      'Pages and sorting',
+      'Refreshing the log',
+    ]) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const result of ['NOERROR', 'NXDOMAIN', 'SERVFAIL', 'REFUSED', 'FORMERR', 'NOTIMP', 'TIMEOUT']) {
+      expect(topic?.content).toContain(`\n- **${result}**: `);
+    }
+    for (const outcome of ['Secure', 'Unsigned', 'Bogus', 'Indeterminate']) {
+      expect(topic?.content).toContain(`\n- **${outcome}**: `);
+    }
+    expect(topic?.content).toContain('**Live is not exactly real time.**');
   });
 
   it('says from which version Local mode is available', () => {
