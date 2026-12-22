@@ -55,7 +55,7 @@ Save your zones, and optionally your settings, to a plain text file as a backup,
 
 _Free and PRO_
 
-Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
+Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. When several devices ask for the same name at the same moment, the upstream server is asked only once and everyone gets the answer. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
 
 ![Settings: the cache size, Cache+, block lists and the appearance](screenshot:settings)
 

@@ -16,6 +16,14 @@ Answers are cached for as long as their TTL allows, at most one day. Negative an
 
 ![Settings: the cache size, Cache+ and clearing the cache, with the block lists and the appearance below](screenshot:settings)
 
+### Identical queries at the same time (Shared)
+
+When several devices, or several programs on one computer, ask for the same name and type at the same moment and the answer is not in the cache, Demand DNS asks the upstream servers only once. The first query is sent; the others wait for its answer and get it as soon as it arrives. This happens on its own in the free and the PRO version, with every type of upstream server; there is nothing to set up.
+
+A query answered this way is listed as **Shared** (magenta) in **Logs** and **Statistics**. Its **Server** column is empty, because it was not sent to an upstream server itself; the row of the query that was sent, with the source **Upstream**, names the server. Shared answers are not counted as cache hits in the **Cache hit rate**.
+
+Only queries for exactly the same name and type share an answer, and only while the first one is still waiting; after that the answer comes from the cache. If the lookup fails, every waiting query gets the same failure, nothing is kept, and the next query asks the upstream servers again.
+
 ### Clearing the cache
 
 Click **Clear cache** at the bottom of the **Caching** box in **Settings** and answer _Yes_ to _Remove all resolved DNS records from cache?_ Every answer from the upstream servers is forgotten at once, so the next lookup of each name asks an upstream server again. Use it after a domain changed its address and you do not want to wait for the old answer to expire. Your own zones are not affected, and the change is noted under **Events**.

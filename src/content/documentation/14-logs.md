@@ -18,6 +18,18 @@ The **Result** column shows the DNS response code the client got. **NOERROR** is
 
 Any other response code from an upstream server is shown by its number, such as RCODE9.
 
+### Source
+
+The **Source** column, and the filter of the same name, tell where the answer came from. The colors are the same as in **Statistics**.
+
+- **Own zone**: the answer came from your own zones.
+- **Upstream**: an upstream server was asked; the Server column names it.
+- **Shared**: another query for the same name and type was already waiting for an upstream server, and this one got the same answer without being sent. See **Upstream servers and caching**.
+- **Cache**: the answer was in the cache and still within its TTL.
+- **Cache+**: the answer was in the cache and kept longer than its TTL.
+- **Local**: a private or reserved name that Demand DNS answered itself.
+- **Block list match**: a block list blocked the name.
+
 ### Client
 
 The **Client** column shows the IP address of the device on your network that sent the query. A device that connects to Demand DNS over IPv4 is shown with its IPv4 address, such as `192.168.1.20`. A device that connects to the IPv6 address of Demand DNS is shown with its IPv6 address, such as `2001:db8:4f2a:1c07:9d3e:52ff:fe81:6ab4`.
@@ -30,7 +42,7 @@ The **Server** column names the upstream server that was asked, by its ID and it
 
 Place the mouse over the value to see the server's host name, its URL for a DoH server, or its IP address and port for a standard DNS server. It is the address the server had when the query was logged, even if you changed or deleted the server since.
 
-The column is empty when no upstream server was asked, for example for answers from the cache or from your own zones.
+The column is empty when no upstream server was asked for this query, for example for answers from the cache or from your own zones, and for **Shared** answers.
 
 ### DNSSEC results
 

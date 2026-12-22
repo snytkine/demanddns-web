@@ -86,6 +86,7 @@ describe('the documentation of the app', () => {
     expect(topic?.title).toBe('Log viewer');
     for (const heading of [
       'Results',
+      'Source',
       'Client',
       'Server',
       'DNSSEC results',
@@ -102,6 +103,15 @@ describe('the documentation of the app', () => {
       expect(topic?.content).toContain(`\n- **${outcome}**: `);
     }
     expect(topic?.content).toContain('**Live is not exactly real time.**');
+  });
+
+  it('explains that identical queries at the same time share one answer', () => {
+    const upstream = docTopics.find((entry) => entry.id === 'upstream');
+    expect(upstream?.content).toContain('\n### Identical queries at the same time (Shared)\n');
+    const logs = docTopics.find((entry) => entry.id === 'logs');
+    for (const source of ['Own zone', 'Upstream', 'Shared', 'Cache', 'Cache+', 'Local', 'Block list match']) {
+      expect(logs?.content).toContain(`\n- **${source}**: `);
+    }
   });
 
   it('says from which version Local mode is available', () => {
