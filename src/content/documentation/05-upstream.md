@@ -1,14 +1,30 @@
 ## Upstream servers and caching
 
-The upstream servers are asked in the order shown on the **Upstream DNS** page: one server in the free version, up to four in PRO. Each server has an **ID**, shown in the first column, that never changes and is never given to another server; **Logs** names the server asked by it. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
+The upstream servers are listed on the **Upstream DNS** page: one server in the free version, up to four in PRO. They are asked in the order of the list, unless you choose another **Lookup strategy**. Each server has an **ID**, shown in the first column, that never changes and is never given to another server; **Logs** names the server asked by it. Use _Test_ to check that a server answers: the result opens in a window, and a test that gets no result within 15 seconds is stopped and reported as timed out. A server can be a standard DNS server or an encrypted one using DNS over HTTPS, DNS over TLS or DNS over QUIC; see **Encrypted DNS (DoH, DoT and DoQ)**.
 
 In PRO the app can also look names up itself, without these servers. It then asks them only for the domains you choose, and, if you like, when it cannot find a name itself. See **Recursive lookups**.
 
 ![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
 
+### Lookup strategy
+
+When several upstream servers are enabled, the **Lookup strategy** on the **Upstream DNS** page decides which of them are asked for a name. Choosing one is part of PRO: the free version has one upstream server, and with one enabled server every strategy does the same. A choice is saved as soon as you pick it and applies from the next query on, without a restart.
+
+- **Sequential**, the default, asks one server at a time, in the order of the list. The next server is asked only when the one before it fails. The first server therefore sees every query, and the others only those it could not answer. Choose it when you prefer one server and keep the others as a backup.
+- **Parallel** sends every query to all enabled servers at the same time. The first answer is used at once and the other servers are no longer waited for, so a slow or broken server does not hold anything up. This gives the fastest answers, but it uses more network traffic, and every provider sees every query. Choose it when speed matters more than privacy.
+- **Round robin** begins each query at the next server in turn, so the queries are spread evenly over all servers and each provider normally sees only a part of them. When that server fails, the others are asked in the order of the list. With the servers A, B, C and D, for example, a query that begins at C goes to C, A, B and then D. Choose it to share the load between servers you trust equally.
+
+A server **fails** when it does not answer within its timeout, cannot be reached, or answers with SERVFAIL or REFUSED. In Parallel such an error does not win either: the app waits for the other servers. That a name does not exist (NXDOMAIN) is an answer like any other, so no further server is asked.
+
+Use Parallel and Round robin only with servers that know the same names. When only one of them knows some names, such as the internal names of a company, another server may be the first to answer that they do not exist. Choose Sequential then, with that server first.
+
+Names answered by your own zones, a block list or the cache are not sent to any server, and do not use up a turn of Round robin. In Recursive mode the strategy applies when a query goes to all upstream servers: for forwarded domains set to _All servers_, and when a recursive lookup fails.
+
+With every strategy the **Server** column in **Logs** names the server that answered. In Parallel, the servers that were still being asked when the answer came have no row; a **TIMEOUT** row appears only for a server that really did not answer in time.
+
 ### Timeouts and retries
 
-Each server has a **Timeout**, 500 milliseconds by default and at most 3,000, set when you add or edit it. With **Retry on failure** on, the default, a server that does not answer in time or cannot be reached is asked once more after 100 milliseconds; then the next server is asked. A server that answers with an error, such as SERVFAIL or REFUSED, is not asked again: the next server is asked at once.
+Each server has a **Timeout**, 500 milliseconds by default and at most 3,000, set when you add or edit it. With **Retry on failure** on, the default, a server that does not answer in time or cannot be reached is asked once more after 100 milliseconds; only then has it failed, and with Sequential and Round robin the next server is asked. A server that answers with an error, such as SERVFAIL or REFUSED, is not asked again: it has failed at once. In Parallel each server is timed and retried on its own while the others are being asked.
 
 The **Maximum DNS Lookup timeout** under **Settings** > **Upstream lookups**, 8 seconds by default (1 to 30), limits how long one question may take in all, every server, retry and DNSSEC check together. When it is up, no further server is asked and the client gets SERVFAIL. Most clients give up after 5 to 10 seconds, so a longer limit rarely helps.
 

@@ -23,7 +23,7 @@ The suggested name is `demanddns-export-YYYY-MM-DD.json`, with the date of the e
 The file is JSON, which any text editor can open. It holds only values you entered in the app:
 
 - Every zone you added: its name, whether it is enabled and its default TTL, with each of its records: the name, whether it is enabled, and its values with their TTLs.
-- With **Include settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time, how names are looked up and the appearance (light, dark or system).
+- With **Include settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time, how names are looked up, the lookup strategy and the appearance (light, dark or system).
 - The time of the export and the version of the file layout, so the app can recognise the file.
 
 ### What is never saved to the file

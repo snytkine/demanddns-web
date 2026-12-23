@@ -65,6 +65,14 @@ _Free: one upstream server. PRO: up to four._
 
 Names that Demand DNS does not know are forwarded to the upstream servers you choose, and only those queries leave your network. When a server does not answer, the next one is asked.
 
+In PRO you choose how several servers are used:
+
+- **Sequential** asks them one at a time, in your order, and keeps the others as a backup.
+- **Parallel** asks all of them at once and uses the first answer, for the fastest lookups.
+- **Round robin** takes turns, so the queries are spread over all servers.
+
+See [Lookup strategy](/documentation#upstream) for the details of each one.
+
 ![Upstream DNS: the servers in the order they are asked, each with a Test button and an on/off switch](screenshot:upstream_dns_servers)
 
 ## Recursive lookups

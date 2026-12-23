@@ -117,6 +117,17 @@ describe('the documentation of the app', () => {
     expect(topic?.content).toContain('**Live is not exactly real time.**');
   });
 
+  it('explains every lookup strategy, what Parallel reveals and what counts as a failure', () => {
+    const topic = docTopics.find((entry) => entry.id === 'upstream');
+    expect(topic?.content).toContain('\n### Lookup strategy\n');
+    for (const strategy of ['Sequential', 'Parallel', 'Round robin']) {
+      expect(topic?.content).toContain(`\n- **${strategy}**`);
+    }
+    expect(topic?.content).toContain('every provider sees every query');
+    expect(topic?.content).toContain('A server **fails** when');
+    expect(docTopics.find((entry) => entry.id === 'tiers')?.content).toContain('| Lookup strategy ');
+  });
+
   it('explains that identical queries at the same time share one answer', () => {
     const upstream = docTopics.find((entry) => entry.id === 'upstream');
     expect(upstream?.content).toContain('\n### Identical queries at the same time (Shared)\n');

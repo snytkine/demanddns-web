@@ -41,7 +41,7 @@ Some names are known only to a particular DNS server, such as the internal names
 
 For each domain choose the server:
 
-- **All, in order** asks your upstream servers as in Upstream mode. If a public server comes first it may answer that a company name does not exist, and then the company's server is never asked.
+- **All servers** asks your upstream servers as in Upstream mode, with the lookup strategy you chose. If a public server answers first, it may say that a company name does not exist, and then the answer of the company's server is never used.
 - **One server** asks only that server. This is the right choice for company names: add the company's DNS server to your upstream list, then choose it here.
 
 A server you chose is the only one ever asked. When it does not answer, is switched off or was deleted, the names are **not** sent to another server, because that would reveal internal names; the client gets SERVFAIL. The list shows a warning until you switch the server on or choose another. Before you remove or switch off a server that the list uses, the app tells you which domains would lose it.
