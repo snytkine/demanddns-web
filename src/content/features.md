@@ -55,7 +55,7 @@ Save your zones, and optionally your settings, to a plain text file as a backup,
 
 _Free and PRO_
 
-Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
+Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. When several devices ask for the same name at the same moment, the upstream server is asked only once and everyone gets the answer. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
 
 ![Settings: the cache size, Cache+, block lists and the appearance](screenshot:settings)
 
@@ -65,7 +65,25 @@ _Free: one upstream server. PRO: up to four._
 
 Names that Demand DNS does not know are forwarded to the upstream servers you choose, and only those queries leave your network. When a server does not answer, the next one is asked.
 
+In PRO you choose how several servers are used:
+
+- **Sequential** asks them one at a time, in your order, and keeps the others as a backup.
+- **Parallel** asks all of them at once and uses the first answer, for the fastest lookups.
+- **Round robin** takes turns, so the queries are spread over all servers.
+
+See [Lookup strategy](/documentation#upstream) for the details of each one.
+
 ![Upstream DNS: the servers in the order they are asked, each with a Test button and an on/off switch](screenshot:upstream_dns_servers)
+
+## Recursive lookups
+
+_PRO_
+
+Do without an upstream provider: Demand DNS can ask the name servers in charge of each domain itself, beginning at the root, so no single DNS company sees every name you look up. Each server is told only as much of a name as it needs. These questions are not encrypted, so choose encrypted upstream servers instead when you do not trust the network you are on.
+
+Open any lookup in **Logs** to see every step it took, with the server, the question, the response and the time. Domains that only a particular server knows, such as company names behind a VPN, can always go to that server. The app warns you when a network blocks or intercepts port 53, and can ask your upstream servers instead if you allow it.
+
+See [Recursive lookups](/documentation#recursive-lookups) for the details.
 
 ## Encrypted upstream DNS
 
@@ -86,6 +104,14 @@ Keep advertising, tracking and malware names from resolving. Add up to four bloc
 ![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
 
 ![Choosing a block list file to add](screenshot:adding_blocklist)
+
+## Protection against DNS rebinding
+
+_Free and PRO. PRO adds a list of allowed domains._
+
+Some websites try to use DNS to reach the router, cameras and other devices inside your network. Demand DNS blocks names on the Internet that lead to local addresses, for every device that uses it, and shows each one in **Logs** as **REBIND**. The protection is on from the start. You can switch it off for a single upstream server, such as that of your company, and in PRO allow single domains, such as the one Plex uses.
+
+See [Rebinding protection](/documentation#rebinding) for how it works.
 
 ## Query visibility
 

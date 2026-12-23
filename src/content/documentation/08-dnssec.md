@@ -10,7 +10,7 @@ DNSSEC detects answers that were forged or changed on the way: cache poisoning, 
 
 ### Off, Log only and Enforce
 
-Choose the mode under **Settings** > **DNSSEC validation**. Only answers from upstream servers are checked; answers from your own zones and block lists are not.
+Choose the mode under **Settings** > **DNSSEC validation**. Only answers from upstream servers and recursive lookups are checked; answers from your own zones and block lists are not.
 
 - **Off**: nothing is checked.
 - **Log only** (the default): every answer is checked and the outcome is shown in **Logs** and **Statistics**, but nothing is blocked. It is safe to leave on, and it shows which domains would fail before you enforce.
@@ -23,7 +23,7 @@ The first lookup in a domain the app has not seen before costs a few extra round
 - **A domain with broken DNSSEC**, such as expired signatures or a failed key change. It works on resolvers that do not validate, but not here. Add the domain as an exception until its owner fixes it.
 - **A wrong system clock.** Signatures are valid only between two dates, so every signed domain fails. An event in **Events** suggests checking the date and time when this looks likely.
 - **An upstream server or network that strips DNSSEC records**, as some ISP resolvers, hotel Wi-Fi and company firewalls do. Every signed domain then fails. _Test_ under **Upstream DNS** tells whether a server passes signatures on; choose one that does, or use DoH, DoT or DoQ.
-- **Internal company names** that differ from the public, signed version of the domain. Add them as exceptions.
+- **Internal company names** that differ from the public, signed version of the domain, also when you listed the domain under **Always forward these domains**. Add them as exceptions.
 - **Old or unknown signing algorithms** are treated as unsigned: they are not blocked, but they are not protected either.
 
 If many lookups fail and you are not sure why, switch to Log only and look at the DNSSEC column in Logs.

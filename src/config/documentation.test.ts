@@ -36,15 +36,17 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 19 topics of the app in its order', () => {
+  it('has the 21 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
       'zones',
       'export',
       'upstream',
+      'recursive-lookups',
       'secure',
       'dnssec',
+      'rebinding',
       'blocklists',
       'updates',
       'devices',
@@ -81,11 +83,23 @@ describe('the documentation of the app', () => {
     expect(topic?.content).not.toContain('two seconds');
   });
 
+  it('explains what Restart does, which caches it empties and when to use it', () => {
+    const topic = docTopics.find((entry) => entry.id === 'pause');
+    expect(topic?.title).toBe('Pause and restart');
+    for (const heading of ['Pause', 'What Restart does', 'Caches that Restart empties', 'When to use Restart']) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const cache of ['DNS cache', 'Recursive lookups', 'DNSSEC', 'Your own data kept in memory']) {
+      expect(topic?.content).toContain(`\n- **${cache}**: `);
+    }
+  });
+
   it('explains the log viewer: results, columns, filters, pages and refreshing', () => {
     const topic = docTopics.find((entry) => entry.id === 'logs');
     expect(topic?.title).toBe('Log viewer');
     for (const heading of [
       'Results',
+      'Source',
       'Client',
       'Server',
       'DNSSEC results',
@@ -102,6 +116,78 @@ describe('the documentation of the app', () => {
       expect(topic?.content).toContain(`\n- **${outcome}**: `);
     }
     expect(topic?.content).toContain('**Live is not exactly real time.**');
+  });
+
+  it('explains every lookup strategy, what Parallel reveals and what counts as a failure', () => {
+    const topic = docTopics.find((entry) => entry.id === 'upstream');
+    expect(topic?.content).toContain('\n### Lookup strategy\n');
+    for (const strategy of ['Sequential', 'Parallel', 'Round robin']) {
+      expect(topic?.content).toContain(`\n- **${strategy}**`);
+    }
+    expect(topic?.content).toContain('every provider sees every query');
+    expect(topic?.content).toContain('A server **fails** when');
+    expect(docTopics.find((entry) => entry.id === 'tiers')?.content).toContain('| Lookup strategy ');
+  });
+
+  it('explains that identical queries at the same time share one answer', () => {
+    const upstream = docTopics.find((entry) => entry.id === 'upstream');
+    expect(upstream?.content).toContain('\n### Identical queries at the same time (Shared)\n');
+    const logs = docTopics.find((entry) => entry.id === 'logs');
+    for (const source of [
+      'Own zone',
+      'Upstream',
+      'Shared',
+      'Recursive',
+      'Cache',
+      'Cache+',
+      'Local',
+      'Block list match',
+    ]) {
+      expect(logs?.content).toContain(`\n- **${source}**`);
+    }
+  });
+
+  it('explains the rebinding protection, its labels and how to allow a service', () => {
+    const topic = docTopics.find((entry) => entry.id === 'rebinding');
+    expect(topic?.title).toBe('Rebinding protection');
+    for (const heading of [
+      'What DNS rebinding is',
+      'What is blocked',
+      'In the logs and events',
+      'Services that need local addresses',
+      'Allowing a domain (PRO)',
+      'Switching it off for one server',
+      'Switching it off completely',
+      'What it does not protect against',
+    ]) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const label of ['REBIND', 'CNAMERISK', 'NULL ADDRESS', 'Rebind risk', 'LOW TTL']) {
+      expect(topic?.content).toContain(`\n- **${label}**`);
+    }
+    expect(topic?.content).toContain('(https://www.paloaltonetworks.com/cyberpedia/what-is-dns-rebinding)');
+  });
+
+  it('explains recursive lookups, what they do not protect and every response of a step', () => {
+    const topic = docTopics.find((entry) => entry.id === 'recursive-lookups');
+    expect(topic?.title).toBe('Recursive lookups');
+    for (const heading of [
+      'An example',
+      'Recursive or upstream servers?',
+      'Switching it on',
+      'Always forward these domains',
+      'If recursive lookup fails, ask the upstream servers',
+      'Port 53 blocked or intercepted',
+      'The steps of a lookup',
+      'How long the steps are kept',
+      'When something does not work',
+    ]) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const response of ['Known already', 'Referral', 'Answer', 'Timed out', 'Not responsible', 'Network changed']) {
+      expect(topic?.content).toContain(`\n- **${response}**: `);
+    }
+    expect(topic?.content).toContain('**not encrypted**');
   });
 
   it('says from which version Local mode is available', () => {
