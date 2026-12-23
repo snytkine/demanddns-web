@@ -18,6 +18,8 @@ The **Result** column shows the DNS response code the client got. **NOERROR** is
 
 Any other response code from an upstream server is shown by its number, such as RCODE9.
 
+In place of **NOERROR** the column shows a label when the rebinding protection found something: **REBIND**, **CNAMERISK**, **NULL ADDRESS**, **Rebind risk** or **LOW TTL**. Click the label to see the reason. See **Rebinding protection**.
+
 ### Source
 
 The **Source** column, and the filter of the same name, tell where the answer came from. The colors are the same as in **Statistics**.
@@ -65,6 +67,7 @@ The filters are above the list. Fill in one or more and click **Apply**, or pres
 - **Client**: the complete IP address of a device, IPv4 or IPv6, written as the Client column shows it.
 - **Type**: the record type asked for, such as A, AAAA or MX.
 - **Result**: one of the results above, including TIMEOUT.
+- **Security**: one of the labels of the rebinding protection, such as REBIND.
 - **Source**: where the answer came from, such as Cache, Upstream or Own zone.
 - **Server type** (PRO): DNS, DoH, DoT or DoQ.
 - **Server ID**: the ID of one upstream server.

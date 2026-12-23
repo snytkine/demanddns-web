@@ -33,6 +33,7 @@ No accounts, passwords or other private information are written to the file. In 
 - Remote administration accounts, usernames or passwords, in any form.
 - Whether remote administration is on, and which computers may use it.
 - The query log, events, statistics or the cache of answers from upstream servers.
+- The switches and allowed domains of the rebinding protection.
 - The upstream DNS servers, and the domains that are always forwarded to them.
 
 The file is not encrypted. It holds the names and addresses of your zones, so keep it as you would any other file that describes your network.

@@ -22,7 +22,7 @@ A paused server stays paused after a restart.
 - **DNS cache**: every answer from upstream servers and recursive lookups, including the answers kept longer by **Cache+** and the "name does not exist" answers.
 - **Recursive lookups**: which name servers are in charge of each domain, their addresses, how fast they answered, and which lookups failed a moment ago.
 - **DNSSEC**: the keys of domains that were already checked.
-- **Your own data kept in memory**: zones, records, upstream servers, domains that are always forwarded and DNSSEC exceptions. They are read again from the app's database when they are next needed; nothing is lost.
+- **Your own data kept in memory**: zones, records, upstream servers, domains that are always forwarded, DNSSEC exceptions and domains allowed by the rebinding protection. They are read again from the app's database when they are next needed; nothing is lost.
 
 The first lookup of each name after a restart is therefore slower, until the caches fill again.
 

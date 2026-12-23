@@ -105,6 +105,14 @@ Keep advertising, tracking and malware names from resolving. Add up to four bloc
 
 ![Choosing a block list file to add](screenshot:adding_blocklist)
 
+## Protection against DNS rebinding
+
+_Free and PRO. PRO adds a list of allowed domains._
+
+Some websites try to use DNS to reach the router, cameras and other devices inside your network. Demand DNS blocks names on the Internet that lead to local addresses, for every device that uses it, and shows each one in **Logs** as **REBIND**. The protection is on from the start. You can switch it off for a single upstream server, such as that of your company, and in PRO allow single domains, such as the one Plex uses.
+
+See [Rebinding protection](/documentation#rebinding) for how it works.
+
 ## Query visibility
 
 _Free and PRO_

@@ -6,6 +6,8 @@ In PRO the app can also look names up itself, without these servers. It then ask
 
 ![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
 
+The **Rebind protection** switch of each server decides whether its answers may lead to addresses in your own network. Keep it on for public DNS servers; see **Rebinding protection**.
+
 ### Lookup strategy
 
 When several upstream servers are enabled, the **Lookup strategy** on the **Upstream DNS** page decides which of them are asked for a name. Choosing one is part of PRO: the free version has one upstream server, and with one enabled server every strategy does the same. A choice is saved as soon as you pick it and applies from the next query on, without a restart.

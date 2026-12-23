@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 20 topics of the app in its order', () => {
+  it('has the 21 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -46,6 +46,7 @@ describe('the documentation of the app', () => {
       'recursive-lookups',
       'secure',
       'dnssec',
+      'rebinding',
       'blocklists',
       'updates',
       'devices',
@@ -144,6 +145,27 @@ describe('the documentation of the app', () => {
     ]) {
       expect(logs?.content).toContain(`\n- **${source}**`);
     }
+  });
+
+  it('explains the rebinding protection, its labels and how to allow a service', () => {
+    const topic = docTopics.find((entry) => entry.id === 'rebinding');
+    expect(topic?.title).toBe('Rebinding protection');
+    for (const heading of [
+      'What DNS rebinding is',
+      'What is blocked',
+      'In the logs and events',
+      'Services that need local addresses',
+      'Allowing a domain (PRO)',
+      'Switching it off for one server',
+      'Switching it off completely',
+      'What it does not protect against',
+    ]) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const label of ['REBIND', 'CNAMERISK', 'NULL ADDRESS', 'Rebind risk', 'LOW TTL']) {
+      expect(topic?.content).toContain(`\n- **${label}**`);
+    }
+    expect(topic?.content).toContain('(https://www.paloaltonetworks.com/cyberpedia/what-is-dns-rebinding)');
   });
 
   it('explains recursive lookups, what they do not protect and every response of a step', () => {
