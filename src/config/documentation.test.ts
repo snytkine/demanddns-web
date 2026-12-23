@@ -82,6 +82,17 @@ describe('the documentation of the app', () => {
     expect(topic?.content).not.toContain('two seconds');
   });
 
+  it('explains what Restart does, which caches it empties and when to use it', () => {
+    const topic = docTopics.find((entry) => entry.id === 'pause');
+    expect(topic?.title).toBe('Pause and restart');
+    for (const heading of ['Pause', 'What Restart does', 'Caches that Restart empties', 'When to use Restart']) {
+      expect(topic?.content).toContain(`\n### ${heading}\n`);
+    }
+    for (const cache of ['DNS cache', 'Recursive lookups', 'DNSSEC', 'Your own data kept in memory']) {
+      expect(topic?.content).toContain(`\n- **${cache}**: `);
+    }
+  });
+
   it('explains the log viewer: results, columns, filters, pages and refreshing', () => {
     const topic = docTopics.find((entry) => entry.id === 'logs');
     expect(topic?.title).toBe('Log viewer');
