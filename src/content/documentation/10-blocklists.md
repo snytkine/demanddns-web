@@ -19,7 +19,7 @@ In the remote administration web interface the same box is in **Settings**. Ther
 
 ### The order of the lists
 
-A query is checked against your own zones first, then the block lists, then the cache, and only then the upstream servers. Your own records therefore always win over a block list, and a blocked name is never sent to an upstream server. The lists are checked from the top of the table down, and **the first list that contains the name decides**: the lists below it are not checked. The order matters when you use lists for different purposes. Click the small up arrow of a list to move it up. A list that is switched off keeps its place and can be moved too. Switching a list on or off, or changing the order, takes effect at once, also for names that are already cached.
+A query is checked against your own zones first, then your [Allow Lists](/documentation#allow-lists), then the block lists, then the cache, and only then the upstream servers. A name in an Allow List skips the block lists. Your own records therefore always win over a block list, and a blocked name is never sent to an upstream server. The lists are checked from the top of the table down, and **the first list that contains the name decides**: the lists below it are not checked. The order matters when you use lists for different purposes. Click the small up arrow of a list to move it up. A list that is switched off keeps its place and can be moved too. Switching a list on or off, or changing the order, takes effect at once, also for names that are already cached.
 
 ### What a blocked name gets
 
@@ -32,7 +32,7 @@ A query is checked against your own zones first, then the block lists, then the 
 
 - **Hosts files:** `0.0.0.0 ads.example.com`, `127.0.0.1 ads.example.com` or `:: ads.example.com`. Blocks that name only.
 - **Plain domains,** one per line. Blocks that name only.
-- **Adblock rules:** `||example.com^`. Blocks the name and all its subdomains. Rules with a path or modifiers are skipped, and exception rules (`@@`) are ignored, as the app has no allowlist.
+- **Adblock rules:** `||example.com^`. Blocks the name and all its subdomains. Rules with a path or modifiers are skipped, and exception rules (`@@`) are ignored: add the domains that should never be blocked to an [Allow List](/documentation#allow-lists) instead.
 - **Wildcards:** `*.example.com`. Blocks the name and all its subdomains.
 - **dnsmasq:** `address=/example.com/0.0.0.0`. Blocks the name and all its subdomains.
 

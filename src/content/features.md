@@ -101,6 +101,10 @@ _PRO_
 
 Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
 
+Does a list block something you need? Add the domain to an **Allow List**, and the block lists ignore it. Allow a single name, such as `www.sometracker.com`, or a whole domain with `*.sometracker.com`. You can keep up to ten Allow Lists, each with its own name and on/off switch.
+
+See [Allow Lists](/documentation#allow-lists) for how they work.
+
 ![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
 
 ![Choosing a block list file to add](screenshot:adding_blocklist)

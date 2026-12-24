@@ -87,6 +87,8 @@ describe('the content of the pages', () => {
 
   it('describes every feature as in the downloadable version, not the next one', () => {
     expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
+    expect(features).toMatch(/Add the domain to an \*\*Allow List\*\*, and the block lists ignore it/);
+    expect(features).toContain('(/documentation#allow-lists)');
     expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
     expect(features).not.toMatch(/next version/i);
   });

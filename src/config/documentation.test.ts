@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 21 topics of the app in its order', () => {
+  it('has the 22 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -48,6 +48,7 @@ describe('the documentation of the app', () => {
       'dnssec',
       'rebinding',
       'blocklists',
+      'allow-lists',
       'updates',
       'devices',
       'ipv6',
@@ -67,6 +68,15 @@ describe('the documentation of the app', () => {
       expect(topic.title, topic.id).not.toBe(topic.id);
       expect(topic.content.startsWith(`## ${topic.title}\n`), topic.id).toBe(true);
     }
+  });
+
+  it('explains Allow Lists: what an entry matches and that the first match ends the search', () => {
+    const topic = docTopics.find((entry) => entry.id === 'allow-lists');
+    expect(topic?.title).toBe('Allow Lists');
+    expect(topic?.content).toContain('`www.sometracker.com` allows that name only');
+    expect(topic?.content).toContain('`*.sometracker.com` allows `sometracker.com` and every name below it');
+    expect(topic?.content).toContain('**The first match ends the search**');
+    expect(docTopics.find((entry) => entry.id === 'blocklists')?.content).not.toContain('no allowlist');
   });
 
   it('explains why devices should get the IPv6 address, and how to set it in the router', () => {

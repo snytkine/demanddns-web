@@ -26,7 +26,7 @@ A paused server stays paused after a restart.
 
 The first lookup of each name after a restart is therefore slower, until the caches fill again.
 
-Restart does not delete or change your zones, settings, block lists or **Statistics**. It cannot empty the caches of your devices and browsers either: they may keep an old address until its TTL runs out.
+Restart does not delete or change your zones, settings, block lists, Allow Lists or **Statistics**. It cannot empty the caches of your devices and browsers either: they may keep an old address until its TTL runs out.
 
 ### When to use Restart
 
@@ -34,4 +34,4 @@ Restart does not delete or change your zones, settings, block lists or **Statist
 - **The Dashboard warns that some addresses could not be opened.** Remove the cause, then restart to try all of them again.
 - **A domain still gives old or failing answers after Clear cache.** **Clear cache** in **Settings** empties the DNS cache and what recursive lookups learned, without interrupting the server, so try it first. Restart also forgets the DNSSEC keys, which helps when a domain has just changed its keys.
 
-You do not need to restart after changing zones, records, upstream servers, block lists or settings, or after joining another network: the app applies those changes on its own.
+You do not need to restart after changing zones, records, upstream servers, block lists, Allow Lists or settings, or after joining another network: the app applies those changes on its own.

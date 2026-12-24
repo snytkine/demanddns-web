@@ -18,6 +18,7 @@ const PAGES = [
   '/features',
   '/documentation',
   '/documentation#blocklists',
+  '/documentation#allow-lists',
   '/documentation?q=zone',
   '/documentation?q=nothing-matches-this',
   '/tutorials',
