@@ -6,7 +6,7 @@ A **zone** is a domain you answer for. A **record** is one name inside it with a
 - A name in your zone that has no record is **not** answered as missing: it is forwarded to the upstream servers, so the public parts of a domain keep working.
 - A name that has a record but no value of the asked type, for example an IPv6 lookup for a host with only an IPv4 address, gets an empty answer.
 - A record holds up to 6 values of each type, for example six IPv4 addresses and six IPv6 addresses. CNAME and PTR take a single value.
-- A CNAME must be the only value of its record. Aliases to names in your zones are followed; aliases to other names are resolved through the upstream servers.
+- A CNAME must be the only value of its record. Aliases to names in your zones are followed; aliases to other names are resolved through the upstream servers. To add a CNAME to a name that has other values, delete those values first; to add other values to a name with a CNAME, delete the CNAME first. DNS does not allow a CNAME on the zone name itself (`@`): the app answers it, but warns you, because other DNS software may not accept it.
 - A **wildcard** record `*.example.com` (PRO) answers every name below the zone that has no record of its own, at any depth.
 - Disabling a zone or record makes its names go to the upstream servers instead. Nothing is deleted.
 - Zones can be saved to a file and imported again, here or on another computer. See the topic **Export and import**.
