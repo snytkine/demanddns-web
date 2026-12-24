@@ -47,7 +47,7 @@ Add your own zones and give workstations, servers, printers and services memorab
 
 _Free and PRO_
 
-Save your zones, and optionally your settings, to a plain text file as a backup, or to move them to Demand DNS on another computer. The file never holds accounts, passwords or any private information.
+Save your zones, settings and Allow Lists (PRO) to a plain text file as a backup, or to move them to Demand DNS on another computer. You choose what the file holds. The file never holds accounts, passwords or any private information.
 
 ![The Export zones window, with the option to include settings](screenshot:export_zones)
 

@@ -29,4 +29,4 @@ A change applies to the next query, but a device may remember a blocked answer f
 
 ### After a switch to the free version
 
-Allow Lists are kept but not used while the free version is active. They work again when PRO is active again.
+Allow Lists are kept but not used while the free version is active. They work again when PRO is active again. To save them to a file or move them to another computer, see the topic **Export and import**.
