@@ -87,6 +87,9 @@ HTML files above and `/sitemap.xml`. **Add a new page to that list as well as to
 `src/App.tsx`**; a test fails when they differ. `public/robots.txt` lets every search engine in and points
 to the sitemap.
 
+A page marked `comingSoon` in that list stays out of the sitemap. When its text no longer says "coming
+soon", a test fails until the mark is removed.
+
 The date of a page in the sitemap is the last commit of its text, so the deploy workflow checks out the
 whole history. Release notes have no date, because their text comes from GitHub.
 

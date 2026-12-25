@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
-import { canonicalUrl, pages, type SitePage } from '../src/config/pages.ts';
+import { canonicalUrl, pages, sitemapPages, type SitePage } from '../src/config/pages.ts';
 import { site } from '../src/config/site.ts';
 
 function escapeXml(text: string): string {
@@ -15,7 +15,7 @@ function replaceOnce(html: string, pattern: RegExp, replacement: string): string
 }
 
 function withTitle(html: string, title?: string): string {
-  const full = title ? `${title} — ${site.name}` : site.name;
+  const full = title ? `${title} — ${site.name}` : site.homeTitle;
   return replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeXml(full)}</title>`);
 }
 
@@ -35,11 +35,11 @@ export function pageFile(path: string): string {
 }
 
 /**
- * sitemap.xml: the full address of every page, and when its text last changed if that is known. It has
+ * sitemap.xml: the full address of every page that has content, and when its text last changed if that is known. It has
  * no `priority` or `changefreq`, which search engines ignore.
  */
 export function sitemapXml(lastModified: (page: SitePage) => string | undefined): string {
-  const urls = pages.map((page) => {
+  const urls = sitemapPages.map((page) => {
     const date = lastModified(page);
     const lastmod = date ? `\n    <lastmod>${escapeXml(date)}</lastmod>` : '';
     return `  <url>\n    <loc>${escapeXml(canonicalUrl(page.path))}</loc>${lastmod}\n  </url>\n`;

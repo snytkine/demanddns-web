@@ -1,7 +1,7 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import app from '../App.tsx?raw';
-import { canonicalUrl, findPage, pages } from './pages';
+import { canonicalUrl, findPage, pages, sitemapPages } from './pages';
 import { footerLinks, navItems } from './site';
 
 describe('pages', () => {
@@ -27,6 +27,14 @@ describe('pages', () => {
 
   it('only names sources that exist', () => {
     for (const source of pages.flatMap((page) => page.sources)) expect(existsSync(source), source).toBe(true);
+  });
+
+  it('leaves a page out of the sitemap exactly as long as its text says "coming soon"', () => {
+    for (const page of pages) {
+      const texts = page.sources.filter((source) => /\.(md|txt)$/.test(source));
+      const empty = texts.some((source) => /coming soon/i.test(readFileSync(source, 'utf8')));
+      expect(sitemapPages.includes(page), page.path).toBe(!empty);
+    }
   });
 
   it('gives full addresses', () => {

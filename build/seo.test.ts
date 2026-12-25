@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { canonicalUrl, pages, type SitePage } from '../src/config/pages';
+import { canonicalUrl, pages, sitemapPages, type SitePage } from '../src/config/pages';
 import { documentTitle } from '../src/hooks/useDocumentTitle';
 import { lastCommit, pageFile, pageHtml, seoFiles, sitemapXml } from './seo';
 
@@ -90,11 +90,11 @@ describe('the built site', () => {
     expect(read('404.html')).not.toContain('canonical');
   });
 
-  it('has a sitemap with exactly the pages, and a robots.txt that points to it', () => {
+  it('has a sitemap with the pages that have content, and a robots.txt that points to it', () => {
     const addresses = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
 
     expect(read('sitemap.xml')).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset /);
-    expect(addresses).toEqual(pages.map(({ path }) => canonicalUrl(path)));
+    expect(addresses).toEqual(sitemapPages.map(({ path }) => canonicalUrl(path)));
     expect(read('robots.txt').split(/\r?\n/)).toEqual(
       expect.arrayContaining(['User-agent: *', 'Allow: /', `Sitemap: ${canonicalUrl('/sitemap.xml')}`]),
     );

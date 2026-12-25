@@ -3,7 +3,7 @@ export const SITE_URL = 'https://demanddns.com';
 
 export interface SitePage {
   readonly path: string;
-  /** The name of the page in the title of the browser tab; the home page only has the name of the site. */
+  /** The name of the page in the title of the browser tab; the home page has `site.homeTitle`. */
   readonly title?: string;
   /** What search engines show under the title: one or two sentences, different for every page. */
   readonly description: string;
@@ -12,10 +12,12 @@ export interface SitePage {
    * None for a page whose text comes from elsewhere, because a wrong date is worse than no date.
    */
   readonly sources: readonly string[];
+  /** The page has no content yet, so the sitemap leaves it out. */
+  readonly comingSoon?: true;
 }
 
 /**
- * Every page of the site. The build makes an HTML file and a line of sitemap.xml for each, so a page
+ * Every page of the site. The build makes an HTML file and an entry of sitemap.xml for each, so a page
  * that is missing here is not found by search engines. A test compares this list with the routes.
  */
 export const pages: readonly SitePage[] = [
@@ -44,6 +46,7 @@ export const pages: readonly SitePage[] = [
     title: 'Tutorials',
     description: 'Tutorials for Demand DNS, the DNS server for your own network with a graphical interface.',
     sources: ['src/content/tutorials.md'],
+    comingSoon: true,
   },
   {
     path: '/download',
@@ -78,6 +81,9 @@ export const pages: readonly SitePage[] = [
     sources: ['src/content/app-privacy.md'],
   },
 ];
+
+/** The pages search engines are told about. */
+export const sitemapPages: readonly SitePage[] = pages.filter((page) => !page.comingSoon);
 
 export function findPage(path: string): SitePage | undefined {
   return pages.find((page) => page.path === path);

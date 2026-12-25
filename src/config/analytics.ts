@@ -1,5 +1,6 @@
 import { documentTitle } from '../hooks/useDocumentTitle';
 import { pages } from './pages';
+import { site } from './site';
 
 /** The Google tag (gtag.js); the measurement ID is added as the `id` query parameter. */
 export const GA_SCRIPT_URL = 'https://www.googletagmanager.com/gtag/js';
@@ -38,5 +39,8 @@ const PAGE_NAMES: ReadonlyMap<string, string | undefined> = new Map(pages.map((p
 
 /** The title analytics reports for a page: its fixed name, or the tab title for a path it does not know. */
 export function analyticsPageTitle(pathname: string, tabTitle: string): string {
-  return PAGE_NAMES.has(pathname) ? documentTitle(PAGE_NAMES.get(pathname)) : tabTitle;
+  if (!PAGE_NAMES.has(pathname)) return tabTitle;
+  const page = PAGE_NAMES.get(pathname);
+  // The home page keeps its short name, so its numbers stay under one name in the reports.
+  return page ? documentTitle(page) : site.name;
 }

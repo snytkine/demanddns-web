@@ -10,6 +10,8 @@ export interface NavItem {
 
 export const site = {
   name: 'Demand DNS',
+  /** The title of the home page, which search engines show for the site. */
+  homeTitle: 'Demand DNS — DNS server for macOS and Windows',
   copyrightStartYear: 2026,
 } as const;
 
