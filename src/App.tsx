@@ -10,6 +10,7 @@ import { DocumentationPage } from './pages/DocumentationPage';
 import { DownloadPage } from './pages/DownloadPage';
 import { HomePage } from './pages/HomePage';
 import { MarkdownPage } from './pages/MarkdownPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { ReleaseNotesPage } from './pages/ReleaseNotesPage';
 import appLicense from './content/app-license.txt?raw';
 import appPrivacy from './content/app-privacy.md?raw';
@@ -39,22 +40,14 @@ export function App() {
               <Routes location={location}>
                 <Route path="/" element={<HomePage theme={theme} />} />
                 <Route path="/features" element={<MarkdownPage title="Features" content={features} />} />
-                <Route path="/documentation" element={<DocumentationPage />} />
+                <Route path="/documentation/:topic?" element={<DocumentationPage />} />
                 <Route path="/tutorials" element={<MarkdownPage title="Tutorials" content={tutorials} />} />
                 <Route path="/download" element={<DownloadPage />} />
                 <Route path="/release-notes" element={<ReleaseNotesPage />} />
                 <Route path="/privacy" element={<MarkdownPage title="Privacy" content={privacy} />} />
                 <Route path="/app-license" element={<MarkdownPage title="App license" content={appLicensePage} />} />
                 <Route path="/app-privacy" element={<MarkdownPage title="App privacy" content={appPrivacy} />} />
-                <Route
-                  path="*"
-                  element={
-                    <MarkdownPage
-                      title="Page not found"
-                      content={'# Page not found\n\nGo back to the [home page](/).'}
-                    />
-                  }
-                />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             )}
           </PageTransition>

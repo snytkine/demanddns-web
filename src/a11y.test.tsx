@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { pages } from './config/pages';
 import { PHONE_QUERY } from './config/site';
 import { expectNoA11yViolations } from './test/a11y';
 import { stubMatchMedia } from './test/setup';
@@ -14,21 +15,11 @@ vi.mock('./components/NetworkScene', () => ({
 
 /** Every page of the site, and the states of a page that show other markup. */
 const PAGES = [
-  '/',
-  '/features',
-  '/documentation',
-  '/documentation#blocklists',
-  '/documentation#allow-lists',
+  ...pages.map((page) => page.path),
   '/documentation?q=zone',
   '/documentation?q=nothing-matches-this',
-  '/tutorials',
-  '/download',
-  '/release-notes',
-  '/privacy',
-  '/app-license',
-  '/app-privacy',
   '/no-such-page',
-] as const;
+];
 
 function renderSite(path: string): void {
   render(

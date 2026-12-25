@@ -35,7 +35,7 @@ npm run test           # unit tests (npm run test:watch while developing)
 npm run test:coverage  # unit tests with the coverage gate
 ```
 
-A pre-commit hook (Husky, `.husky/pre-commit`) runs `npm run check` and `npm run build`
+A pre-commit hook (Husky, `.husky/pre-commit`) runs `npm run check` and `npm run build:static`
 and rejects the commit if anything fails. It is installed automatically by `npm install`.
 
 Every change must come with unit tests. Coverage must stay at or above 90% for
@@ -69,8 +69,8 @@ One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub
 Pages have plain URLs such as `/features` (React Router's `BrowserRouter`, no `#`). GitHub
 Pages only serves files that exist, so these things make direct links work:
 
-- The build writes an HTML file for every page, such as `features.html`, which Pages serves for
-  `/features` with status 200. Each has its own title, description and canonical address.
+- `npm run prerender` writes an HTML file for every page, such as `features.html`, which Pages serves for
+  `/features` with status 200. A folder with the same name, such as `documentation/`, does not get in the way.
 - For any other address Pages serves `404.html`, with status 404. The app starts and shows its own
   "Page not found" screen.
 - Assets are loaded from absolute URLs, which a deep link needs. The deploy workflow gets
@@ -80,18 +80,45 @@ Pages only serves files that exist, so these things make direct links work:
 
 `public/.nojekyll` stops Pages from running Jekyll over the build.
 
+### Static pages
+
+The deploy workflow builds the app (`npm run build`) and then writes the static pages (`npm run prerender`):
+every page as an HTML file with its full text, so search engines and visitors without JavaScript can read it.
+In the browser React takes the HTML over ("hydration") and the site works as a single-page app from then on.
+
+To make and look at the same files on your computer:
+
+```bash
+npm run build:static   # npm run build, then npm run prerender; the files are in dist/
+npm run preview        # serves dist/, at http://localhost:4173
+```
+
+`npm run preview` shows the home page for an unknown address where GitHub Pages answers with `404.html`. The
+pre-commit hook makes the static pages too, so a page that cannot be made stops the commit.
+
+- `build/prerender.ts` builds `src/entry-server.tsx` for Node and renders each page with it; `build/seo.ts`
+  adds the title, description, canonical address and link preview.
+- `src/config/pages.ts` lists every page. **Add a new page to that list as well as to the routes in
+  `src/App.tsx`**; a test fails when they differ.
+- A new documentation topic is a file in `src/content/documentation` and a line in `descriptions` in
+  `src/config/documentation.ts`. Its page, `/documentation/<id>`, and its sitemap entry follow from that.
+  Old addresses, `/documentation#<id>`, open the new page (`src/lib/startup.ts`).
+- The first render in the browser must equal the static HTML. Show what only the browser knows, such as the
+  size of the window, with CSS or once `useHydrated()` is true. `src/entry-server.test.tsx` checks every page.
+- Release notes come from GitHub when the page is opened, so a new release needs no deployment.
+
 ### Search engines
 
-`src/config/pages.ts` lists every page with its title and description. From it `build/seo.ts` makes the
-HTML files above and `/sitemap.xml`. **Add a new page to that list as well as to the routes in
-`src/App.tsx`**; a test fails when they differ. `public/robots.txt` lets every search engine in and points
-to the sitemap.
+`/sitemap.xml` lists the pages of `src/config/pages.ts`, and `public/robots.txt` lets every search engine in
+and points to it. The date of a page is the last commit of its text, so the deploy workflow checks out the
+whole history. Release notes have no date, because their text comes from GitHub. A page marked `comingSoon`
+stays out of the sitemap; when its text no longer says "coming soon", a test fails until the mark is removed.
 
-The date of a page in the sitemap is the last commit of its text, so the deploy workflow checks out the
-whole history. Release notes have no date, because their text comes from GitHub.
+Submit `https://demanddns.com/sitemap.xml` once in Google Search Console and in Bing Webmaster Tools.
 
-After the first deployment, submit `https://demanddns.com/sitemap.xml` once in Google Search Console and in
-Bing Webmaster Tools.
+Links to the site show `public/og-image.png` (1200 × 630) in chat apps and social networks. It is made from
+`build/og-image.svg`: open that file in a browser at its own size, take a screenshot and save it under the
+same name. Those services keep a copy, so a new picture can take days to appear.
 
 ### Google Analytics
 
@@ -103,7 +130,7 @@ the `G-…` ID, which is public) to the build as `VITE_GA_MEASUREMENT_ID`.
   without the variable send nothing to Google. Visitors whose browser sends Global Privacy Control
   never load it (`src/config/analytics.ts`).
 - The site is a single-page app, so `usePageViews` (called from `PageTransition`) sends a `page_view`
-  once a new page is on screen. Only the path is sent: a documentation topic (`#…`) or a search
+  once a new page or documentation topic is on screen. Only the path is sent: a search
   (`?q=…`) is not a new page view and never reaches Google.
 - In the GA admin, under the web stream's _Enhanced measurement → Page views → Advanced_, turn
   **off** "Page changes based on browser history events", or every page is counted twice. Turn

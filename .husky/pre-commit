@@ -1,4 +1,4 @@
 # Blocks the commit unless everything passes:
-# type-check, lint, formatting, unit tests with the 90% coverage gate, and the production build.
+# type-check, lint, formatting, unit tests with the 90% coverage gate, and the production build with its static pages.
 npm run check
-npm run build
+npm run build:static

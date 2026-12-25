@@ -1,4 +1,5 @@
 import { DOWNLOADS } from '../config/site';
+import { useHydrated } from '../hooks/useHydrated';
 import { useLatestRelease } from '../hooks/useLatestRelease';
 import { detectPlatform } from '../lib/platform';
 import { formatSize } from '../lib/release';
@@ -19,7 +20,9 @@ interface DownloadButtonsProps {
  * SHA-256 checksum.
  */
 export function DownloadButtons({ showStatus = false }: DownloadButtonsProps) {
-  const detected = detectPlatform(typeof navigator === 'undefined' ? '' : navigator.userAgent);
+  // Until React took over the static HTML, index.html and the style sheet put the visitor's platform first.
+  const hydrated = useHydrated();
+  const detected = hydrated ? detectPlatform(navigator.userAgent) : null;
   const { loading, release } = useLatestRelease();
   const ordered = [...DOWNLOADS].sort((a, b) => Number(b.platform === detected) - Number(a.platform === detected));
   return (
@@ -32,7 +35,7 @@ export function DownloadButtons({ showStatus = false }: DownloadButtonsProps) {
           const versionId = `download-${option.platform}-version`;
           const shown = release && asset;
           return (
-            <li key={option.platform} className="download-card">
+            <li key={option.platform} className={`download-card download-card--${option.platform}`}>
               <a
                 className="button button--primary download-card__button"
                 href={asset?.url ?? option.url}

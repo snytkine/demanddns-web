@@ -52,9 +52,14 @@ jobs:
           # Google Analytics 4 measurement ID (G-…), a repository variable, not a secret: every visitor's
           # browser sees it. Without it the site is built with no analytics.
           VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
-      # Without their own files the pages are served with status 404 and search engines leave them out.
-      - name: Verify the pages, the 404 page and the files for search engines are in the build
-        run: for file in features.html 404.html .nojekyll robots.txt sitemap.xml; do test -f "dist/$file" || exit 1; done
+      # Writes an HTML file with the full text of every page, 404.html and sitemap.xml. Without their own
+      # files the pages are served with status 404 and search engines leave them out.
+      - name: Generate the static HTML pages
+        run: npm run prerender
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Verify the static pages and the files for search engines are in the build
+        run: for file in features.html documentation/blocklists.html 404.html .nojekyll robots.txt sitemap.xml og-image.png; do test -f "dist/$file" || exit 1; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

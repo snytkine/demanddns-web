@@ -1,5 +1,5 @@
 import MiniSearch from 'minisearch';
-import { docSearchConfig, docTopics, type DocTopic } from '../config/documentation';
+import { docSearchConfig, docTopics, type DocText } from '../config/documentation';
 import { sectionsOf, type DocSection } from './docSections';
 import { excerpt, type ExcerptPart } from './excerpt';
 
@@ -17,7 +17,7 @@ export interface DocSearch {
  * An index of the documentation, built in the browser. A section matches only when it contains
  * every word, and a word also finds the longer words it starts (`cert` finds "certificate").
  */
-export function createDocSearch(topics: readonly DocTopic[]): DocSearch {
+export function createDocSearch(topics: readonly DocText[]): DocSearch {
   const sections = new Map(topics.flatMap(sectionsOf).map((section, index) => [String(index), section]));
   const index = new MiniSearch<DocSection & { readonly id: string }>({
     fields: ['topicTitle', 'heading', 'text'],

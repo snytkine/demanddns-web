@@ -1,15 +1,16 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { documentTitle, useDocumentTitle } from './useDocumentTitle';
+import { documentTitle } from '../config/site';
+import { useDocumentTitle } from './useDocumentTitle';
 
 describe('documentTitle', () => {
   it('puts the page before the site', () => {
     expect(documentTitle('Features')).toBe('Features — Demand DNS');
   });
 
-  it('is the name of the site alone without a page', () => {
-    expect(documentTitle()).toBe('Demand DNS');
-    expect(documentTitle('')).toBe('Demand DNS');
+  it('is the title of the home page without a page', () => {
+    expect(documentTitle()).toBe('Demand DNS — DNS server for macOS and Windows');
+    expect(documentTitle('')).toBe('Demand DNS — DNS server for macOS and Windows');
   });
 });
 
@@ -30,6 +31,6 @@ describe('useDocumentTitle', () => {
     expect(document.title).toBe('Download — Demand DNS');
 
     rerender({ page: undefined });
-    expect(document.title).toBe('Demand DNS');
+    expect(document.title).toBe('Demand DNS — DNS server for macOS and Windows');
   });
 });

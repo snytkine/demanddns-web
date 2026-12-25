@@ -4,6 +4,7 @@ import { Separator } from '../components/Separator';
 import { ALL_RELEASES_URL } from '../config/site';
 import intro from '../content/release-notes.md?raw';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useHydrated } from '../hooks/useHydrated';
 import { useReleaseNotes } from '../hooks/useReleaseNotes';
 import { formatReleaseDate } from '../lib/releaseNotes';
 
@@ -14,10 +15,12 @@ import { formatReleaseDate } from '../lib/releaseNotes';
 export function ReleaseNotesPage() {
   useDocumentTitle('Release notes');
   const { loading, releases } = useReleaseNotes();
+  // Without JavaScript nothing is loading; the page then only links to the releases on GitHub.
+  const hydrated = useHydrated();
   return (
     <article className="glass panel prose">
       <Markdown content={intro} />
-      {loading && (
+      {loading && hydrated && (
         <p className="download-note" role="status">
           Loading the release notes…
         </p>

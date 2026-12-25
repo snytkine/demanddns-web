@@ -7,3 +7,6 @@ coverage
 
 # Original full-size screenshots; the site uses the resized copies in src/assets/screenshots
 src/images/
+
+# The app built for Node while `npm run prerender` runs
+.prerender-*/

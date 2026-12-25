@@ -42,7 +42,7 @@ describe('DocSearchResults', () => {
     expect(screen.getByRole('status')).toHaveTextContent('2 sections found');
     const links = within(region).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual(['Remote administration › Enable HTTPS', 'Getting started']);
-    expect(links[0]).toHaveAttribute('href', '/documentation#remote');
+    expect(links[0]).toHaveAttribute('href', '/documentation/remote');
     expect([...container.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['HTTPS']);
   });
 

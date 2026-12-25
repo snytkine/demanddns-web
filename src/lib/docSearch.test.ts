@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { docTopics, type DocTopic } from '../config/documentation';
+import { docTopics, type DocText } from '../config/documentation';
 import { createDocSearch, docSearch, type DocHit } from './docSearch';
 
 function where(hit: DocHit): string {
   return `${hit.topicId}#${hit.anchor}`;
 }
 
-const topics: DocTopic[] = [
+const topics: DocText[] = [
   {
     id: 'notes',
     title: 'Notes',

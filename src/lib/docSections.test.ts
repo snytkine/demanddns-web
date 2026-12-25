@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { docTopics, type DocTopic } from '../config/documentation';
+import { docTopics, type DocText } from '../config/documentation';
 import { sectionsOf } from './docSections';
 
-const topic: DocTopic = {
+const topic: DocText = {
   id: 'remote',
   title: 'Remote administration',
   content: [

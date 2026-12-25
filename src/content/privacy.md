@@ -8,7 +8,7 @@ This website uses Google Analytics 4 to count how many people visit it and which
 
 When you open a page, your browser sends Google:
 
-- the address and title of the page, but not the part after `#` or `?`, so the documentation topic you read and the words you search for stay in your browser,
+- the address and title of the page, such as the documentation topic you read, but not the part after `#` or `?`, so the words you search for stay in your browser,
 - the address of the page that linked here, if your browser shares it,
 - your browser, operating system, device type, screen size and language,
 - your approximate location (country and city), which Google works out from your IP address. Google Analytics 4 does not log or store IP addresses.

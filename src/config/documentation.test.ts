@@ -27,10 +27,10 @@ describe('buildTopics', () => {
       '/d/01-first.md': '## First',
     });
 
-    expect(topics.map((topic) => [topic.id, topic.title])).toEqual([
-      ['first', 'First'],
-      ['second', 'Second'],
-      ['last', 'Last'],
+    expect(topics.map((topic) => [topic.id, topic.title, topic.file])).toEqual([
+      ['first', 'First', '01-first.md'],
+      ['second', 'Second', '02-second.md'],
+      ['last', 'Last', '10-last.md'],
     ]);
   });
 });

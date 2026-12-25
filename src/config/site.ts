@@ -10,8 +10,23 @@ export interface NavItem {
 
 export const site = {
   name: 'Demand DNS',
+  /** The title of the home page, which search engines show for the site. */
+  homeTitle: 'Demand DNS — DNS server for macOS and Windows',
   copyrightStartYear: 2026,
 } as const;
+
+/** The address of the site, without a slash at the end. Search engines need full addresses. */
+export const SITE_URL = 'https://demanddns.com';
+
+/** The one address search engines should list for a page. */
+export function canonicalUrl(path: string): string {
+  return `${SITE_URL}${path}`;
+}
+
+/** The title of the browser tab: the page, then the site, as in "Features — Demand DNS". */
+export function documentTitle(page?: string): string {
+  return page ? `${page} — ${site.name}` : site.homeTitle;
+}
 
 /** Screens narrow enough for the short labels of the tab bar. `global.css` uses the same width. */
 export const PHONE_QUERY = '(max-width: 480px)';

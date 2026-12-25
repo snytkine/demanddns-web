@@ -9,7 +9,7 @@
     />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Demand DNS</title>
+    <title>Demand DNS — DNS server for macOS and Windows</title>
     <script>
       // Apply the saved or system theme before first paint to avoid a flash.
       (function () {
@@ -25,6 +25,8 @@
         } catch (e) {
           document.documentElement.dataset.theme = 'light';
         }
+        // The Download page shows the buttons of this platform first.
+        if (/windows/i.test(navigator.userAgent)) document.documentElement.dataset.platform = 'windows';
       })();
     </script>
   </head>

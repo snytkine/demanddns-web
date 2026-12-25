@@ -1,34 +1,44 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { build } from 'vite';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { canonicalUrl, pages, type SitePage } from '../src/config/pages';
-import { documentTitle } from '../src/hooks/useDocumentTitle';
-import { lastCommit, pageFile, pageHtml, seoFiles, sitemapXml } from './seo';
+import { describe, expect, it } from 'vitest';
+import type { SitePage } from '../src/config/pages';
+import { lastCommit, notFoundHtml, pageFile, pageHtml, sitemapXml } from './seo';
 
 const page: SitePage = { path: '/a', title: 'A', description: 'Zones & "records"', sources: ['a.md'] };
+const html = '<title>x</title><meta name="description" content="x"><div id="root"></div>';
 
 describe('pageHtml', () => {
-  it('escapes the description', () => {
-    const html = pageHtml('<meta name="description" content="x"><title>x</title>', page);
+  it('puts the text of the page in, and escapes its description', () => {
+    const made = pageHtml(html, page, '<h1>$& A</h1>');
 
-    expect(html).toContain('content="Zones &amp; &quot;records&quot;"');
+    expect(made).toContain('<div id="root" data-page="/a"><h1>$& A</h1></div>');
+    expect(made).toContain('<meta name="description" content="Zones &amp; &quot;records&quot;" />');
+    expect(made).toContain('<title>A — Demand DNS</title>');
   });
 
-  it('stops the build when index.html has no description to replace', () => {
-    expect(() => pageHtml('<title>x</title>', page)).toThrow('index.html has nothing that matches');
+  it('stops the build when index.html has nothing to replace', () => {
+    expect(() => pageHtml('<title>x</title><div id="root"></div>', page, '')).toThrow('nothing that matches');
+    expect(() => notFoundHtml('<title>x</title>', '')).toThrow('nothing that matches');
+  });
+});
+
+describe('pageFile', () => {
+  it('is the file GitHub Pages serves for the path', () => {
+    expect(['/', '/features', '/documentation/zones'].map(pageFile)).toEqual([
+      'index.html',
+      'features.html',
+      'documentation/zones.html',
+    ]);
   });
 });
 
 describe('sitemapXml', () => {
   it('gives a date only to the pages that have one', () => {
-    const xml = sitemapXml((entry) => (entry.path === '/features' ? '2026-12-25T06:00:00-05:00' : undefined));
-
-    expect(xml.match(/<lastmod>/g)).toHaveLength(1);
-    expect(xml).toContain(
-      '<loc>https://demanddns.com/features</loc>\n    <lastmod>2026-12-25T06:00:00-05:00</lastmod>',
+    const xml = sitemapXml([page, { ...page, path: '/b' }], ({ path }) =>
+      path === '/a' ? '2026-12-25T06:00:00-05:00' : undefined,
     );
+
+    expect(xml).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset /);
+    expect(xml.match(/<lastmod>/g)).toHaveLength(1);
+    expect(xml).toContain('<loc>https://demanddns.com/a</loc>\n    <lastmod>2026-12-25T06:00:00-05:00</lastmod>');
   });
 });
 
@@ -51,53 +61,5 @@ describe('lastCommit', () => {
         throw new Error('no git');
       }),
     ).toBeUndefined();
-  });
-});
-
-describe('the built site', () => {
-  let dir = '';
-  const read = (file: string) => readFileSync(join(dir, file), 'utf8');
-
-  beforeAll(async () => {
-    dir = mkdtempSync(join(tmpdir(), 'site-'));
-    await build({
-      configFile: false,
-      logLevel: 'silent',
-      plugins: [
-        // The app itself does not matter here.
-        { name: 'no-app', enforce: 'pre', load: (id) => (id.endsWith('main.tsx') ? 'export {}' : null) },
-        seoFiles(() => undefined),
-      ],
-      build: { outDir: dir, emptyOutDir: true },
-    });
-  }, 30_000);
-  afterAll(() => {
-    rmSync(dir, { recursive: true, force: true });
-  });
-
-  it('has a file for every page, with its own title, description and address', () => {
-    for (const { path, title, description } of pages) {
-      const html = read(pageFile(path));
-      expect(html, path).toContain(`<title>${documentTitle(title)}</title>`);
-      expect(html, path).toContain(`<meta name="description" content="${description}" />`);
-      expect(/rel="canonical" href="([^"]*)"/.exec(html)?.[1], path).toBe(canonicalUrl(path));
-      expect(html, path).toContain('<div id="root"></div>');
-    }
-  });
-
-  it('has a 404 page without an address of its own', () => {
-    expect(read('404.html')).toContain('<title>Page not found — Demand DNS</title>');
-    expect(read('404.html')).not.toContain('canonical');
-  });
-
-  it('has a sitemap with exactly the pages, and a robots.txt that points to it', () => {
-    const addresses = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
-
-    expect(read('sitemap.xml')).toMatch(/^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset /);
-    expect(addresses).toEqual(pages.map(({ path }) => canonicalUrl(path)));
-    expect(read('robots.txt').split(/\r?\n/)).toEqual(
-      expect.arrayContaining(['User-agent: *', 'Allow: /', `Sitemap: ${canonicalUrl('/sitemap.xml')}`]),
-    );
-    expect(existsSync(join(dir, '.nojekyll'))).toBe(true);
   });
 });

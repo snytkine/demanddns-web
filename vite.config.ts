@@ -1,13 +1,12 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { resolveBase } from './build/base.ts';
-import { seoFiles } from './build/seo.ts';
 
 // Routes are plain paths (/features), so asset URLs must be absolute. The deploy workflow
 // sets BASE_PATH to where GitHub Pages serves the site: /<repository> or empty on a custom domain.
 export default defineConfig({
   base: resolveBase(process.env.BASE_PATH),
-  plugins: [react(), seoFiles()],
+  plugins: [react()],
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/polyfills.ts', './src/test/setup.ts'],

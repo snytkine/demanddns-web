@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { docSearchConfig, resultCount, resultsHeading } from '../config/documentation';
+import { docSearchConfig, resultCount, resultsHeading, topicPath } from '../config/documentation';
 import type { DocHit } from '../lib/docSearch';
 
 interface DocSearchResultsProps {
@@ -22,7 +22,7 @@ export function DocSearchResults({ query, hits }: DocSearchResultsProps) {
         <ol className="docs__results-list">
           {hits.map((hit) => (
             <li key={`${hit.topicId}#${hit.anchor}`} className="docs__result">
-              <Link to={`/documentation#${hit.topicId}`} state={{ section: hit.anchor }} className="docs__result-link">
+              <Link to={topicPath(hit.topicId)} state={{ section: hit.anchor }} className="docs__result-link">
                 {hit.topicTitle}
                 {hit.heading && ` › ${hit.heading}`}
               </Link>
