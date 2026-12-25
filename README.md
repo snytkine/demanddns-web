@@ -59,8 +59,9 @@ GitHub Pages on every push to `main` (direct commits and merges). It can also be
 re-run from the Actions tab, but both jobs are guarded to run only on `main`. A failing
 check blocks the deployment. Day-to-day work happens on `develop`.
 
-This is the only workflow. Nothing runs on GitHub for `develop` or for pull requests; the
-pre-commit hook is what checks work on `develop`.
+`.github/workflows/release-published.yml` starts that workflow when a release of the app is published, edited,
+unpublished or deleted in this repository; see _Release notes and downloads_ below. Nothing runs on GitHub for
+`develop` or for pull requests; the pre-commit hook is what checks work on `develop`.
 
 One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub Actions**.
 
@@ -105,13 +106,25 @@ pre-commit hook makes the static pages too, so a page that cannot be made stops 
   Old addresses, `/documentation#<id>`, open the new page (`src/lib/startup.ts`).
 - The first render in the browser must equal the static HTML. Show what only the browser knows, such as the
   size of the window, with CSS or once `useHydrated()` is true. `src/entry-server.test.tsx` checks every page.
-- Release notes come from GitHub when the page is opened, so a new release needs no deployment.
+
+### Release notes and downloads
+
+`npm run prerender` asks GitHub for the published releases of this repository and writes them into the pages:
+the notes of the newest 10 on `/release-notes`, and links straight to the newest installers on `/download`.
+
+- A deployment stops when GitHub does not answer, and the site stays as it was. On your computer the pages are
+  then made without the releases, with a warning.
+- In the browser the pages ask GitHub once more and show a newer release if there is one, for the minutes a
+  deployment takes or when one failed.
+- **To rebuild by hand:** Actions → _Deploy to GitHub Pages_ → _Run workflow_ on `main`, or
+  `gh workflow run deploy.yml --repo snytkine/demanddns-web --ref main`. That is needed after adding a file to
+  a release that is already published, which GitHub does not count as a change of the release.
 
 ### Search engines
 
 `/sitemap.xml` lists the pages of `src/config/pages.ts`, and `public/robots.txt` lets every search engine in
 and points to it. The date of a page is the last commit of its text, so the deploy workflow checks out the
-whole history. Release notes have no date, because their text comes from GitHub. A page marked `comingSoon`
+whole history. Download and Release notes have the date of the newest release if that is later. A page marked `comingSoon`
 stays out of the sitemap; when its text no longer says "coming soon", a test fails until the mark is removed.
 
 Submit `https://demanddns.com/sitemap.xml` once in Google Search Console and in Bing Webmaster Tools.

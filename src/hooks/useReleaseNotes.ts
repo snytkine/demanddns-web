@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
+import { ReleaseDataContext } from '../lib/releaseData';
 import { loadReleaseNotes, type ReleaseNotes } from '../lib/releaseNotes';
 
 /** What {@link useReleaseNotes} reports. */
@@ -10,18 +11,19 @@ export interface ReleaseNotesState {
 }
 
 /**
- * Looks up the release notes once the component is shown. Components that render before the
- * answer arrives should show a loading note; they re-render when it does.
+ * The release notes: at first those the static page was made with, then what GitHub answers, so a
+ * release that is newer than the page is found too. Without either, components show a note.
  *
  * @returns the loading flag and the releases, if any
  */
 export function useReleaseNotes(): ReleaseNotesState {
-  const [state, setState] = useState<ReleaseNotesState>({ loading: true, releases: null });
+  const built = use(ReleaseDataContext)?.notes ?? null;
+  const [state, setState] = useState<ReleaseNotesState>({ loading: !built, releases: built });
 
   useEffect(() => {
     let active = true;
     void loadReleaseNotes().then((releases) => {
-      if (active) setState({ loading: false, releases });
+      if (active) setState((shown) => ({ loading: false, releases: releases ?? shown.releases }));
     });
     return () => {
       active = false;

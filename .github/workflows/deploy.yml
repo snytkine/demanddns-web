@@ -5,7 +5,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Manual re-runs from the Actions tab; the `if` guards below still restrict them to main.
+  # Manual re-runs from the Actions tab, and release-published.yml after a release of the app; the `if` guards below still restrict them to main.
   workflow_dispatch:
 
 permissions:
@@ -52,11 +52,13 @@ jobs:
           # Google Analytics 4 measurement ID (G-…), a repository variable, not a secret: every visitor's
           # browser sees it. Without it the site is built with no analytics.
           VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
-      # Writes an HTML file with the full text of every page, 404.html and sitemap.xml. Without their own
+      # Writes an HTML file with the full text of every page, 404.html and sitemap.xml, with the notes and
+      # the installers of the releases on GitHub; it fails when GitHub does not answer. Without their own
       # files the pages are served with status 404 and search engines leave them out.
       - name: Generate the static HTML pages
         run: npm run prerender
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Verify the static pages and the files for search engines are in the build
         run: for file in features.html documentation/blocklists.html 404.html .nojekyll robots.txt sitemap.xml og-image.png; do test -f "dist/$file" || exit 1; done
