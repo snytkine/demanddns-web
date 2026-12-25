@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { canonicalUrl, findPage } from '../config/pages';
+import { findPage } from '../config/pages';
+import { canonicalUrl } from '../config/site';
 
 /**
  * Keeps the description and the canonical address in the head right while the visitor moves between

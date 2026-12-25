@@ -18,7 +18,7 @@ A lookup can take more steps than this. The address of a name server may have to
 
 Neither is better for everyone. Recursive mode means that no single company sees every name you look up. It does **not** hide your lookups from the network you are on: name servers can only be asked without encryption, so your Internet provider, or the operator of a Wi-Fi network, can read the questions and answers.
 
-|                           | Recursive                                                        | Upstream servers with DoH, DoT or DoQ                |
+| Compared                  | Recursive                                                        | Upstream servers with DoH, DoT or DoQ                |
 | ------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
 | Who sees all your lookups | No single DNS company                                            | The upstream provider                                |
 | Your Internet provider    | Can read them: they are **not encrypted**                        | Cannot read them                                     |

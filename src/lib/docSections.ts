@@ -1,4 +1,4 @@
-import type { DocTopic } from '../config/documentation';
+import type { DocText } from '../config/documentation';
 import { headingAnchors, parseMarkdown, plainText } from './markdownText';
 
 /**
@@ -15,7 +15,7 @@ export interface DocSection {
 }
 
 /** A topic split at its `###` headings. The `##` title is not part of any section's text. */
-export function sectionsOf(topic: DocTopic): DocSection[] {
+export function sectionsOf(topic: DocText): DocSection[] {
   const tree = parseMarkdown(topic.content);
   const anchors = headingAnchors(tree);
   const parts: { heading: string; anchor: string; texts: string[] }[] = [{ heading: '', anchor: '', texts: [] }];

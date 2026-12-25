@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { docTopics } from '../config/documentation';
+import { findPage } from '../config/pages';
 import { SCREENSHOT_PREFIX, findScreenshot, screenshotNames } from '../config/screenshots';
 import appPrivacy from './app-privacy.md?raw';
 import features from './features.md?raw';
@@ -32,6 +33,14 @@ describe('the content of the pages', () => {
       // Tabs and line breaks are fine; the other control characters never belong in text.
       // eslint-disable-next-line no-control-regex -- finding control characters is the point of this test
       expect(text, page).not.toMatch(/[\x00-\x08\x0b\x0c\x0e-\x1f]/);
+    }
+  });
+
+  it('only links to pages of the site that exist', () => {
+    for (const [page, text] of Object.entries(pages)) {
+      for (const [, address = ''] of text.matchAll(/\]\((\/[^)\s]*)\)/g)) {
+        expect(findPage(address), `${page}: ${address}`).toBeDefined();
+      }
     }
   });
 
@@ -69,7 +78,7 @@ describe('the content of the pages', () => {
   it('presents accessibility right after graphical administration, with a link to its documentation topic', () => {
     const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
     const section = features.split(/^## /m).find((part) => part.startsWith('Accessible by Design\n')) ?? '';
-    const topic = /\]\(\/documentation#([^)]+)\)/.exec(section)?.[1];
+    const topic = /\]\(\/documentation\/([^)]+)\)/.exec(section)?.[1];
 
     expect(titles.slice(0, 2)).toEqual(['Graphical administration', 'Accessible by Design']);
     expect(section).toMatch(/keyboard shortcuts/i);
@@ -90,7 +99,7 @@ describe('the content of the pages', () => {
   it('describes every feature as in the downloadable version, not the next one', () => {
     expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
     expect(features).toMatch(/Add the domain to an \*\*Allow List\*\*, and the block lists ignore it/);
-    expect(features).toContain('(/documentation#allow-lists)');
+    expect(features).toContain('(/documentation/allow-lists)');
     expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
     expect(features).not.toMatch(/next version/i);
   });

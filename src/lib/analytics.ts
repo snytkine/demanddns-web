@@ -56,7 +56,7 @@ export function analyticsStarted(): boolean {
 
 /**
  * Reports one page view. `pathname` is the router's path, without the site's base path; only the path is
- * sent, never the part after the # or the query, so documentation topics and search words stay here.
+ * sent, never the part after the # or the query, so search words stay here.
  */
 export function trackPageView(pathname: string, title: string): void {
   if (measurementId === undefined || !window.gtag) return;

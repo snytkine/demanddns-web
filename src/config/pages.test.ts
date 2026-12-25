@@ -1,14 +1,18 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import app from '../App.tsx?raw';
-import { canonicalUrl, findPage, pages, sitemapPages } from './pages';
-import { footerLinks, navItems } from './site';
+import { docTopics, topicPath } from './documentation';
+import { findPage, pages, sitemapPages } from './pages';
+import { canonicalUrl, footerLinks, navItems } from './site';
 
 describe('pages', () => {
   it('has every route of the site, and nothing else', () => {
     const routes = [...app.matchAll(/<Route\s+path="([^"*]+)"/g)].map((match) => match[1] ?? '');
+    const expected = routes.flatMap((route) =>
+      route === '/documentation/:topic?' ? ['/documentation', ...docTopics.map(({ id }) => topicPath(id))] : [route],
+    );
 
-    expect(pages.map((page) => page.path).sort()).toEqual(routes.sort());
+    expect(pages.map((page) => page.path).sort()).toEqual(expected.sort());
   });
 
   it('names the pages as the links to them do', () => {

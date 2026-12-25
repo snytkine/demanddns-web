@@ -1,5 +1,4 @@
-/** The address of the site, without a slash at the end. Search engines need full addresses. */
-export const SITE_URL = 'https://demanddns.com';
+import { DOCS_PATH, docTopics, topicPath } from './documentation';
 
 export interface SitePage {
   readonly path: string;
@@ -35,12 +34,18 @@ export const pages: readonly SitePage[] = [
     sources: ['src/content/features.md'],
   },
   {
-    path: '/documentation',
+    path: DOCS_PATH,
     title: 'Documentation',
     description:
       'How to set up and use Demand DNS: zones and records, upstream servers, DNSSEC, block lists, logs, remote administration and troubleshooting.',
-    sources: ['src/content/documentation.md', 'src/content/documentation'],
+    sources: ['src/content/documentation.md', 'src/config/documentation.ts'],
   },
+  ...docTopics.map((topic) => ({
+    path: topicPath(topic.id),
+    title: `${topic.title} — Documentation`,
+    description: topic.description,
+    sources: [`src/content/documentation/${topic.file}`],
+  })),
   {
     path: '/tutorials',
     title: 'Tutorials',
@@ -87,9 +92,4 @@ export const sitemapPages: readonly SitePage[] = pages.filter((page) => !page.co
 
 export function findPage(path: string): SitePage | undefined {
   return pages.find((page) => page.path === path);
-}
-
-/** The one address search engines should list for a page. */
-export function canonicalUrl(path: string): string {
-  return `${SITE_URL}${path}`;
 }

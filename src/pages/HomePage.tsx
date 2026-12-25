@@ -4,6 +4,7 @@ import { GlassIcon } from '../components/GlassIcon';
 import { Markdown } from '../components/Markdown';
 import type { IconName } from '../config/site';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useHydrated } from '../hooks/useHydrated';
 import type { Theme } from '../hooks/useTheme';
 import home from '../content/home.md?raw';
 import homePreview from '../content/home-preview.md?raw';
@@ -34,6 +35,8 @@ interface HomePageProps {
 export function HomePage({ theme }: HomePageProps) {
   // The home page is named after the site alone.
   useDocumentTitle();
+  const hydrated = useHydrated();
+  const loading = <div className="scene scene--loading" />;
   return (
     <>
       <section className="hero">
@@ -49,9 +52,14 @@ export function HomePage({ theme }: HomePageProps) {
           </div>
         </div>
         <div className="hero__scene">
-          <Suspense fallback={<div className="scene scene--loading" />}>
-            <NetworkScene theme={theme} />
-          </Suspense>
+          {/* The animation needs a browser, so the static HTML only has its place. */}
+          {hydrated ? (
+            <Suspense fallback={loading}>
+              <NetworkScene theme={theme} />
+            </Suspense>
+          ) : (
+            loading
+          )}
         </div>
       </section>
 

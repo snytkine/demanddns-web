@@ -21,7 +21,7 @@ Demand DNS follows accessibility guidelines, in the app and in the remote web in
 - **Easy to resize.** Make everything in the window larger, up to 300%, or smaller, with one key, or use the zoom and text size of your browser in the remote web interface.
 - **Readable colors.** Text, borders and the focus outline follow the contrast guidelines in both light and dark, and the app follows Increase contrast on macOS and the contrast themes of Windows.
 
-See [Accessibility and keyboard shortcuts](/documentation#accessibility) for every shortcut.
+See [Accessibility and keyboard shortcuts](/documentation/accessibility) for every shortcut.
 
 ## Menu bar control
 
@@ -71,7 +71,7 @@ In PRO you choose how several servers are used:
 - **Parallel** asks all of them at once and uses the first answer, for the fastest lookups.
 - **Round robin** takes turns, so the queries are spread over all servers.
 
-See [Lookup strategy](/documentation#upstream) for the details of each one.
+See [Lookup strategy](/documentation/upstream) for the details of each one.
 
 ![Upstream DNS: the servers in the order they are asked, each with a Test button and an on/off switch](screenshot:upstream_dns_servers)
 
@@ -83,7 +83,7 @@ Do without an upstream provider: Demand DNS can ask the name servers in charge o
 
 Open any lookup in **Logs** to see every step it took, with the server, the question, the response and the time. Domains that only a particular server knows, such as company names behind a VPN, can always go to that server. The app warns you when a network blocks or intercepts port 53, and can ask your upstream servers instead if you allow it.
 
-See [Recursive lookups](/documentation#recursive-lookups) for the details.
+See [Recursive lookups](/documentation/recursive-lookups) for the details.
 
 ## Encrypted upstream DNS
 
@@ -103,7 +103,7 @@ Keep advertising, tracking and malware names from resolving. Add up to four bloc
 
 Does a list block something you need? Add the domain to an **Allow List**, and the block lists ignore it. Allow a single name, such as `www.sometracker.com`, or a whole domain with `*.sometracker.com`. You can keep up to ten Allow Lists, each with its own name and on/off switch.
 
-See [Allow Lists](/documentation#allow-lists) for how they work.
+See [Allow Lists](/documentation/allow-lists) for how they work.
 
 ![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
 
@@ -115,7 +115,7 @@ _Free and PRO. PRO adds a list of allowed domains._
 
 Some websites try to use DNS to reach the router, cameras and other devices inside your network. Demand DNS blocks names on the Internet that lead to local addresses, for every device that uses it, and shows each one in **Logs** as **REBIND**. The protection is on from the start. You can switch it off for a single upstream server, such as that of your company, and in PRO allow single domains, such as the one Plex uses.
 
-See [Rebinding protection](/documentation#rebinding) for how it works.
+See [Rebinding protection](/documentation/rebinding) for how it works.
 
 ## Query visibility
 

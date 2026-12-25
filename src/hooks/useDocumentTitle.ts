@@ -1,10 +1,5 @@
 import { useEffect } from 'react';
-import { site } from '../config/site';
-
-/** The title of the browser tab: the page, then the site, as in "Features — Demand DNS". */
-export function documentTitle(page?: string): string {
-  return page ? `${page} — ${site.name}` : site.homeTitle;
-}
+import { documentTitle } from '../config/site';
 
 /**
  * Names the browser tab after the page shown (WCAG 2.4.2). Screen readers read the title when a page

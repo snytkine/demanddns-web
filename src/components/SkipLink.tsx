@@ -11,8 +11,7 @@ interface SkipLinkProps {
  * screen-reader users pass the header and its navigation (WCAG 2.4.1).
  */
 export function SkipLink({ target }: SkipLinkProps) {
-  // Following "#main" would change the address, and the Documentation page reads the part after the #
-  // as its topic; so the focus is moved here instead.
+  // Following "#main" would change the address and add a step to Back, so the focus is moved here instead.
   const skip = (event: MouseEvent<HTMLAnchorElement>) => {
     const content = document.getElementById(target);
     if (!content) return;

@@ -1,6 +1,5 @@
-import { documentTitle } from '../hooks/useDocumentTitle';
 import { pages } from './pages';
-import { site } from './site';
+import { documentTitle, site } from './site';
 
 /** The Google tag (gtag.js); the measurement ID is added as the `id` query parameter. */
 export const GA_SCRIPT_URL = 'https://www.googletagmanager.com/gtag/js';
@@ -32,8 +31,8 @@ export function analyticsMeasurementId(env: AnalyticsEnv, nav: Navigator): strin
 }
 
 /**
- * The page names analytics reports, by path. The tab title of some pages changes with what they show
- * (the documentation names its topic), but every view of one page belongs under one name.
+ * The page names analytics reports, by path. The tab title of the documentation
+ * changes with a search, but every view of one page belongs under one name.
  */
 const PAGE_NAMES: ReadonlyMap<string, string | undefined> = new Map(pages.map((page) => [page.path, page.title]));
 

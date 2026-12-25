@@ -11,5 +11,7 @@ export function useMediaQuery(query: string): boolean {
       };
     },
     () => window.matchMedia(query).matches,
+    // The width of the window is not known while the static HTML is made.
+    () => false,
   );
 }

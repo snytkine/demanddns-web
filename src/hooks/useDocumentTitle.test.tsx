@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { documentTitle, useDocumentTitle } from './useDocumentTitle';
+import { documentTitle } from '../config/site';
+import { useDocumentTitle } from './useDocumentTitle';
 
 describe('documentTitle', () => {
   it('puts the page before the site', () => {

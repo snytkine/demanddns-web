@@ -80,6 +80,31 @@ describe('PageTransition', () => {
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
+  it('shows another documentation topic at once, and counts it as a page view', async () => {
+    initAnalytics('G-TEST');
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    render(
+      <MemoryRouter initialEntries={['/documentation']}>
+        <Link to="/documentation/zones">zones</Link>
+        <PageTransition>{(location) => <p data-testid="content">{location.pathname}</p>}</PageTransition>
+      </MemoryRouter>,
+    );
+
+    await userEvent.click(screen.getByRole('link', { name: 'zones' }));
+
+    expect(screen.getByTestId('content')).toHaveTextContent('/documentation/zones');
+    expect(screen.getByTestId('content').parentElement).toHaveClass('page--enter');
+    expect(gtag).toHaveBeenLastCalledWith(
+      'event',
+      'page_view',
+      expect.objectContaining({
+        page_path: '/documentation/zones',
+        page_title: 'Zones and records — Documentation — Demand DNS',
+      }),
+    );
+  });
+
   it('follows a change of the part after the # at once, without animating the page out', async () => {
     render(
       <MemoryRouter initialEntries={['/one']}>

@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { docTopics } from '../config/documentation';
 import { DocumentationPage } from './DocumentationPage';
@@ -26,7 +26,9 @@ function Where() {
 function renderDocs(path = '/documentation') {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <DocumentationPage />
+      <Routes>
+        <Route path="/documentation/:topic?" element={<DocumentationPage />} />
+      </Routes>
       <Where />
     </MemoryRouter>,
   );
@@ -44,19 +46,23 @@ describe('DocumentationPage', () => {
     const links = within(topicList()).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual(docTopics.map((topic) => topic.title));
     expect(links).toHaveLength(22);
-    expect(links.map((link) => link.getAttribute('href'))).toContain('/documentation#blocklists');
+    expect(links.map((link) => link.getAttribute('href'))).toContain('/documentation/blocklists');
   });
 
-  it('shows the first topic when none is chosen', () => {
+  it('starts with what every topic is about, and a link to it', () => {
     renderDocs();
 
-    expect(screen.getByRole('region', { name: 'Getting started' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Getting started' })).toBeInTheDocument();
-    expect(within(topicList()).getByRole('link', { name: 'Getting started' })).toHaveAttribute('aria-current', 'page');
+    const overview = within(screen.getByRole('region', { name: 'All topics' }));
+    expect(overview.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
+      docTopics.map((topic) => `/documentation/${topic.id}`),
+    );
+    for (const topic of docTopics) expect(overview.getByText(topic.description)).toBeInTheDocument();
+    expect(within(topicList()).queryByRole('link', { current: 'page' })).not.toBeInTheDocument();
+    expect(document.title).toBe('Documentation — Demand DNS');
   });
 
   it('shows the topic named in the address', () => {
-    renderDocs('/documentation#blocklists');
+    renderDocs('/documentation/blocklists');
 
     expect(screen.getByRole('heading', { level: 2, name: 'Block lists' })).toBeInTheDocument();
     expect(screen.getByText(/the first list that contains the name decides/)).toBeInTheDocument();
@@ -64,10 +70,11 @@ describe('DocumentationPage', () => {
     expect(within(topicList()).getByRole('link', { name: 'Getting started' })).not.toHaveAttribute('aria-current');
   });
 
-  it('shows the first topic for an address that names no topic', () => {
-    renderDocs('/documentation#nothing');
+  it('says that the page does not exist for a topic that does not', () => {
+    renderDocs('/documentation/nothing');
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Getting started' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+    expect(document.title).toBe('Page not found — Demand DNS');
   });
 
   it('changes the topic and the address when a topic is chosen', async () => {
@@ -76,8 +83,8 @@ describe('DocumentationPage', () => {
     await userEvent.click(within(topicList()).getByRole('link', { name: 'Zones and records' }));
 
     expect(screen.getByRole('heading', { level: 2, name: 'Zones and records' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { level: 2, name: 'Getting started' })).not.toBeInTheDocument();
-    expect(screen.getByTestId('where')).toHaveTextContent('/documentation#zones');
+    expect(screen.queryByRole('heading', { level: 2, name: 'All topics' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('where')).toHaveTextContent('/documentation/zones');
   });
 
   it('brings the chosen topic into view, but not when the page opens', async () => {
@@ -100,7 +107,7 @@ describe('DocumentationPage', () => {
   });
 
   it('names the browser tab after the topic, or the search', async () => {
-    renderDocs('/documentation#zones');
+    renderDocs('/documentation/zones');
     expect(document.title).toBe('Zones and records — Documentation — Demand DNS');
 
     await userEvent.type(screen.getByRole('searchbox'), 'zones{Enter}');
@@ -109,7 +116,7 @@ describe('DocumentationPage', () => {
   });
 
   it('shows the text of the app: sections, tables and commands', () => {
-    renderDocs('/documentation#secure');
+    renderDocs('/documentation/secure');
 
     expect(screen.getByRole('heading', { level: 3, name: 'Popular public resolvers' })).toBeInTheDocument();
     const table = screen.getByRole('table');
@@ -118,14 +125,14 @@ describe('DocumentationPage', () => {
   });
 
   it('shows the commands as code', () => {
-    renderDocs('/documentation#certificates');
+    renderDocs('/documentation/certificates');
 
     expect(screen.getByText(/sudo security add-trusted-cert/)).toBeInTheDocument();
     expect(screen.getByText(/certutil -addstore -f Root/)).toBeInTheDocument();
   });
 
   it('shows the free and PRO table', () => {
-    renderDocs('/documentation#tiers');
+    renderDocs('/documentation/tiers');
 
     const table = screen.getByRole('table');
     expect(within(table).getByRole('columnheader', { name: 'PRO' })).toBeInTheDocument();
@@ -135,7 +142,7 @@ describe('DocumentationPage', () => {
   it.each(docTopics.map((topic) => [topic.title, topic.id] as const))(
     'shows the topic %s as text, with no emphasis marks left in it',
     (title, id) => {
-      const { container } = renderDocs(`/documentation#${id}`);
+      const { container } = renderDocs(`/documentation/${id}`);
 
       expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
       const text = container.querySelector('.docs__article')?.textContent ?? '';
@@ -146,7 +153,7 @@ describe('DocumentationPage', () => {
   );
 
   it('has screenshots in the topics they belong to, which open at full size', async () => {
-    renderDocs('/documentation#start');
+    renderDocs('/documentation/start');
 
     expect(screen.getAllByRole('button', { name: /Enlarge the screenshot/ })).toHaveLength(2);
     await userEvent.click(screen.getByRole('button', { name: /Enlarge the screenshot: The Dashboard shows/ }));
@@ -171,7 +178,7 @@ describe('DocumentationPage', () => {
     });
 
     it('shows the results in place of the topic and puts the search in the address', async () => {
-      renderDocs('/documentation#zones');
+      renderDocs('/documentation/zones');
 
       await userEvent.type(searchField(), 'enable https{Enter}');
 
@@ -204,7 +211,7 @@ describe('DocumentationPage', () => {
 
       await userEvent.click(within(results()).getByRole('link', { name: 'Remote administration › Enable HTTPS' }));
 
-      expect(screen.getByTestId('where')).toHaveTextContent(/^\/documentation#remote$/);
+      expect(screen.getByTestId('where')).toHaveTextContent(/^\/documentation\/remote$/);
       const heading = screen.getByRole('heading', { level: 3, name: 'Enable HTTPS' });
       expect(heading).toHaveAttribute('id', 'enable-https');
       expect(scroll.mock.contexts.at(-1)).toBe(heading);
@@ -233,7 +240,8 @@ describe('DocumentationPage', () => {
 
       await userEvent.clear(searchField());
       expect(screen.getByTestId('where')).toHaveTextContent(/^\/documentation$/);
-      expect(screen.getByRole('region', { name: 'Getting started' })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: 'All topics' })).toBeInTheDocument();
+      expect(searchField()).toHaveFocus();
 
       await userEvent.type(searchField(), 'zones{Enter}');
       expect(results()).toBeInTheDocument();
