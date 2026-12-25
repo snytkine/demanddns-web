@@ -48,22 +48,30 @@ function headTags(page: SitePage): string {
   ].join('\n    ');
 }
 
+/** What the app rendered for a page, and the releases it used as JSON (see src/lib/releaseData.ts). */
+export interface PageContent {
+  readonly markup: string;
+  readonly releases?: string | undefined;
+}
+
 const DESCRIPTION = /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/;
 
-function withContent(html: string, title: string, id: string, markup: string): string {
+function withContent(html: string, title: string, id: string, { markup, releases }: PageContent): string {
   const titled = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeXml(title)}</title>`);
   // The app compares `data-page` with the address before it takes the HTML over (src/lib/startup.ts).
-  return replaceOnce(titled, /<div id="root"><\/div>/, `<div id="root" data-page="${escapeXml(id)}">${markup}</div>`);
+  const root = `<div id="root" data-page="${escapeXml(id)}">${markup}</div>`;
+  const data = releases ? `\n    <script type="application/json" id="release-data">${releases}</script>` : '';
+  return replaceOnce(titled, /<div id="root"><\/div>/, root + data);
 }
 
 /** index.html with the text of one page, its title and the tags that describe it. */
-export function pageHtml(html: string, page: SitePage, markup: string): string {
-  return replaceOnce(withContent(html, documentTitle(page.title), page.path, markup), DESCRIPTION, headTags(page));
+export function pageHtml(html: string, page: SitePage, content: PageContent): string {
+  return replaceOnce(withContent(html, documentTitle(page.title), page.path, content), DESCRIPTION, headTags(page));
 }
 
 /** The page for addresses that do not exist. It stands in for any address, so it names none. */
-export function notFoundHtml(html: string, markup: string): string {
-  return withContent(html, documentTitle('Page not found'), '404', markup);
+export function notFoundHtml(html: string, content: PageContent): string {
+  return withContent(html, documentTitle('Page not found'), '404', content);
 }
 
 /** The file GitHub Pages serves for a path: `/features` is `features.html`, without a redirect. */
@@ -103,4 +111,10 @@ export function lastCommit(page: SitePage, git: Git = runGit): string | undefine
   } catch {
     return undefined;
   }
+}
+
+/** The later of two ISO 8601 dates, of which each may be unknown. */
+export function latestDate(first: string | undefined, second: string | undefined): string | undefined {
+  if (!first || !second) return first ?? second;
+  return Date.parse(first) > Date.parse(second) ? first : second;
 }

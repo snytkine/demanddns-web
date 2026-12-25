@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { loadLatestRelease, type LatestRelease } from '../lib/release';
+import { ReleaseDataContext } from '../lib/releaseData';
 
 /** What {@link useLatestRelease} reports. */
 export interface LatestReleaseState {
@@ -10,18 +11,19 @@ export interface LatestReleaseState {
 }
 
 /**
- * Looks up the latest release once the component is shown. Components that render before the
- * answer arrives should show the fallback links; they re-render when it does.
+ * The latest release: at first the one the static page was made with, then what GitHub answers, so a
+ * release that is newer than the page is found too. Without either, components show the fallback links.
  *
  * @returns the loading flag and the release, if any
  */
 export function useLatestRelease(): LatestReleaseState {
-  const [state, setState] = useState<LatestReleaseState>({ loading: true, release: null });
+  const built = use(ReleaseDataContext)?.latest ?? null;
+  const [state, setState] = useState<LatestReleaseState>({ loading: !built, release: built });
 
   useEffect(() => {
     let active = true;
     void loadLatestRelease().then((release) => {
-      if (active) setState({ loading: false, release });
+      if (active) setState((shown) => ({ loading: false, release: release ?? shown.release }));
     });
     return () => {
       active = false;

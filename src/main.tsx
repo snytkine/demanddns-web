@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { analyticsMeasurementId } from './config/analytics';
 import { initAnalytics } from './lib/analytics';
+import { readReleaseData, ReleaseDataContext } from './lib/releaseData';
 import { hasStaticPage, movedTopic } from './lib/startup';
 import './styles/global.css';
 
@@ -20,7 +21,9 @@ if (measurementId) initAnalytics(measurementId);
 const app = (
   <StrictMode>
     <BrowserRouter basename={base}>
-      <App />
+      <ReleaseDataContext value={readReleaseData(document)}>
+        <App />
+      </ReleaseDataContext>
     </BrowserRouter>
   </StrictMode>
 );

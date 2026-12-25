@@ -8,9 +8,10 @@ export interface SitePage {
   readonly description: string;
   /**
    * The files and folders with the text of the page; their last commit dates the page in the sitemap.
-   * None for a page whose text comes from elsewhere, because a wrong date is worse than no date.
    */
   readonly sources: readonly string[];
+  /** The page shows releases of the app, so a new release changes it too. */
+  readonly showsReleases?: true;
   /** The page has no content yet, so the sitemap leaves it out. */
   readonly comingSoon?: true;
 }
@@ -59,12 +60,14 @@ export const pages: readonly SitePage[] = [
     description:
       'Download Demand DNS for macOS (Apple Silicon and Intel) or for Windows 10 or later, and run a DNS server on your own computer.',
     sources: ['src/content/download.md', 'src/content/download-notes.md'],
+    showsReleases: true,
   },
   {
     path: '/release-notes',
     title: 'Release notes',
     description: 'What is new in each version of Demand DNS: new features, improvements and fixes, newest first.',
-    sources: [],
+    sources: ['src/content/release-notes.md'],
+    showsReleases: true,
   },
   {
     path: '/privacy',

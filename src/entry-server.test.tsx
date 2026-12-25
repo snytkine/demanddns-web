@@ -5,7 +5,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { PHONE_QUERY } from './config/site';
-import { pages, render } from './entry-server';
+import { fetchReleaseData, pages, render } from './entry-server';
+import { ReleaseDataContext, type ReleaseData } from './lib/releaseData';
+import { githubWith, sampleReleases } from './test/releases';
 import { stubMatchMedia } from './test/setup';
 
 vi.mock('./components/NetworkScene', () => ({
@@ -21,9 +23,12 @@ afterEach(() => {
 });
 
 /** Opens a static page as a browser does, and gives what React had to repair while it took the page over. */
-async function hydrate(path: string): Promise<{ box: HTMLElement; problems: unknown[] }> {
+async function hydrate(
+  path: string,
+  releases: ReleaseData | null = null,
+): Promise<{ box: HTMLElement; problems: unknown[] }> {
   const box = document.createElement('div');
-  box.innerHTML = render(path);
+  box.innerHTML = render(path, releases);
   document.body.append(box);
   const problems: unknown[] = [];
   await act(async () => {
@@ -31,7 +36,9 @@ async function hydrate(path: string): Promise<{ box: HTMLElement; problems: unkn
       box,
       <StrictMode>
         <MemoryRouter initialEntries={[path]}>
-          <App />
+          <ReleaseDataContext value={releases}>
+            <App />
+          </ReleaseDataContext>
         </MemoryRouter>
       </StrictMode>,
       { onRecoverableError: (error) => problems.push(error) },
@@ -71,6 +78,33 @@ describe('the static HTML', () => {
     const { box } = await hydrate('/');
 
     expect(box.querySelector('[data-testid="scene"]')).not.toBeNull();
+  });
+
+  it('shows the releases it was made with, also when GitHub cannot be asked again', async () => {
+    const releases = await fetchReleaseData(githubWith(sampleReleases));
+
+    const notes = await hydrate('/release-notes', releases);
+    expect(notes.problems).toEqual([]);
+    expect(notes.box).toHaveTextContent('a sample feature of the newest version');
+    act(() => root?.unmount());
+
+    const download = await hydrate('/download', releases);
+    expect(download.problems).toEqual([]);
+    expect(download.box).toHaveTextContent('Version 9.8.7');
+    expect(download.box).not.toHaveTextContent('Could not check for the latest version');
+  });
+
+  it('shows a release that is newer than the static page once GitHub answers', async () => {
+    const releases = await fetchReleaseData(githubWith(sampleReleases));
+    const newer = { ...sampleReleases[2]!, tag_name: 'v9.9.9' };
+    vi.stubGlobal('fetch', githubWith([newer]));
+
+    const { box, problems } = await hydrate('/release-notes', releases);
+
+    expect(problems).toEqual([]);
+    await vi.waitFor(() => {
+      expect(box).toHaveTextContent('Version 9.9.9');
+    });
   });
 
   it('links to the releases instead of waiting for release notes that need JavaScript', () => {

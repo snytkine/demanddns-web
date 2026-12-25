@@ -9,8 +9,8 @@ import { useReleaseNotes } from '../hooks/useReleaseNotes';
 import { formatReleaseDate } from '../lib/releaseNotes';
 
 /**
- * Release notes page. It asks GitHub for the newest published releases and shows the notes of each
- * one, newest first. When GitHub cannot be reached it points to the releases page instead.
+ * Release notes page: the notes of the newest published releases, newest first. They are in the static
+ * HTML; without them, and when GitHub cannot be reached, the page points to the releases page.
  */
 export function ReleaseNotesPage() {
   useDocumentTitle('Release notes');

@@ -1,0 +1,24 @@
+# Rebuilds the website when a release changes, so its static release notes and download links are those
+# of the newest version.
+#
+# It does not matter who publishes: scripts/release-mac.sh of the app or somebody on GitHub. Drafts do not
+# start it. The site is deployed from main only, but the tags of the releases are on develop, so this
+# starts the deploy workflow on main and does not build anything itself.
+name: Rebuild the site after a release
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+
+permissions:
+  # Starting a workflow. A run started with the built-in token starts no further workflow, except this way.
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the deployment
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

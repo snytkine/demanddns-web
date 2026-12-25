@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { build } from 'vite';
@@ -6,6 +6,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { docTopics } from '../src/config/documentation';
 import { pages, sitemapPages } from '../src/config/pages';
 import { canonicalUrl, documentTitle } from '../src/config/site';
+import { RELEASES_DOWNLOAD_PREFIX, RELEASES_PAGE_URL } from '../src/config/site';
+import { RELEASE_DATA_ID } from '../src/lib/releaseData';
+import { githubWith, sampleReleases } from '../src/test/releases';
 import { prerender } from './prerender';
 import { pageFile, previewImage } from './seo';
 
@@ -14,7 +17,8 @@ const root = resolve(import.meta.dirname, '..');
 /** The real build of the site, as the deploy workflow makes it. */
 describe('the static site', () => {
   let folder = '';
-  let count = 0;
+  let empty = '';
+  let made: Awaited<ReturnType<typeof prerender>>;
   const read = (file: string) => readFileSync(join(folder, file), 'utf8');
   const open = (file: string) => new DOMParser().parseFromString(read(file), 'text/html');
   const content = (page: Document, key: string) =>
@@ -28,14 +32,15 @@ describe('the static site', () => {
       logLevel: 'silent',
       build: { outDir: folder, emptyOutDir: true },
     });
-    count = await prerender(folder);
+    empty = read('index.html');
+    made = await prerender(folder, { fetchImpl: githubWith(sampleReleases), needsReleases: true });
   }, 60_000);
   afterAll(() => {
     rmSync(folder, { recursive: true, force: true });
   });
 
   it('has a file for every page, with its text, title, description and address', () => {
-    expect(count).toBe(pages.length);
+    expect(made).toEqual({ count: pages.length, version: '9.8.7' });
     for (const { path, title, description } of pages) {
       const page = open(pageFile(path));
       expect(page.title, path).toBe(documentTitle(title));
@@ -54,6 +59,41 @@ describe('the static site', () => {
     }
     // The start page is not a copy of the first topic.
     expect(open('documentation.html').querySelector('.docs__article h2')?.textContent).toBe('All topics');
+  });
+
+  it('has the notes of every published release on the Release notes page', () => {
+    const page = open('release-notes.html');
+
+    expect([...page.querySelectorAll('.release h2')].map((heading) => heading.textContent)).toEqual([
+      'Version 9.8.7',
+      'Version 9.8.0',
+    ]);
+    expect(page.querySelector('.release')?.textContent).toContain('a sample feature of the newest version');
+    expect(page.querySelector('.release')?.textContent).toContain('February 3, 2030');
+    expect(read('release-notes.html')).not.toContain('secret draft');
+    // The text of a release stays text.
+    expect(page.querySelector('img[onerror]')).toBeNull();
+  });
+
+  it('has download buttons that link straight to the installers of the newest release', () => {
+    const buttons = [...open('download.html').querySelectorAll('.download-card__button')];
+
+    expect(buttons.map((button) => [button.textContent, button.getAttribute('href')])).toEqual([
+      ['Download for macOS', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_universal.dmg`],
+      ['Download for Windows', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_x64-setup.exe`],
+    ]);
+  });
+
+  it('has the releases on every page, so the links are right wherever a visit starts', () => {
+    for (const { path } of pages) {
+      expect(open(pageFile(path)).getElementById(RELEASE_DATA_ID)?.textContent, path).toContain('"version":"9.8.7"');
+    }
+  });
+
+  it('dates the pages that show releases by the newest one', () => {
+    const dated = [...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>\n\s*<lastmod>2030-02-03T10:00:00Z</g)];
+
+    expect(dated.map((match) => match[1])).toEqual([canonicalUrl('/download'), canonicalUrl('/release-notes')]);
   });
 
   it('has a link preview on every page, with a picture that exists in the size it says', () => {
@@ -102,5 +142,18 @@ describe('the static site', () => {
   it('says what to do when the pages were made already, and leaves nothing behind', async () => {
     await expect(prerender(folder)).rejects.toThrow('npm run build:static');
     expect(readdirSync(root).filter((name) => name.startsWith('.prerender-'))).toEqual([]);
+  });
+
+  it('changes nothing without an answer from GitHub in a deployment, and makes the pages without it elsewhere', async () => {
+    const offline = { fetchImpl: () => Promise.reject(new Error('offline')) };
+    writeFileSync(join(folder, 'index.html'), empty);
+
+    await expect(prerender(folder, { ...offline, needsReleases: true })).rejects.toThrow('GitHub did not answer');
+    expect(read('index.html')).toBe(empty);
+    expect(open('release-notes.html').querySelector('.release h2')?.textContent).toBe('Version 9.8.7');
+
+    expect(await prerender(folder, offline)).toEqual({ count: pages.length, version: null });
+    expect(open('download.html').querySelector('.download-card__button')?.getAttribute('href')).toBe(RELEASES_PAGE_URL);
+    expect(open('release-notes.html').querySelector('h1')?.textContent).toBe('Release notes');
   });
 });

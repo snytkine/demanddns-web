@@ -15,9 +15,9 @@ interface DownloadButtonsProps {
  * Download buttons for each supported platform, all in the same blue. The visitor's platform, when
  * detected, is listed first.
  *
- * Each button first links to the releases page. Once GitHub reports the latest release, it links
- * straight to that platform's installer and shows the version, the file size and a link to the
- * SHA-256 checksum.
+ * Each button links straight to the installer of the latest release, with its version, file size and a
+ * link to the SHA-256 checksum. The static HTML has them already. A platform without an installer, or
+ * a page that knows no release, links to the releases page.
  */
 export function DownloadButtons({ showStatus = false }: DownloadButtonsProps) {
   // Until React took over the static HTML, index.html and the style sheet put the visitor's platform first.
