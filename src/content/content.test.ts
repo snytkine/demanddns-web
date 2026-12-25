@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { docTopics } from '../config/documentation';
 import { SCREENSHOT_PREFIX, findScreenshot, screenshotNames } from '../config/screenshots';
+import appPrivacy from './app-privacy.md?raw';
 import features from './features.md?raw';
 import homePreview from './home-preview.md?raw';
 import home from './home.md?raw';
 
 const pages: Readonly<Record<string, string>> = {
+  'app-privacy': appPrivacy,
   features,
   'home-preview': homePreview,
   ...Object.fromEntries(docTopics.map((topic) => [`documentation/${topic.id}`, topic.content])),
@@ -87,6 +89,8 @@ describe('the content of the pages', () => {
 
   it('describes every feature as in the downloadable version, not the next one', () => {
     expect(features).toMatch(/## DNS block lists\n\n_PRO_\n/);
+    expect(features).toMatch(/Add the domain to an \*\*Allow List\*\*, and the block lists ignore it/);
+    expect(features).toContain('(/documentation#allow-lists)');
     expect(features).toMatch(/## Updates\n\n_Free and PRO_\n/);
     expect(features).not.toMatch(/next version/i);
   });

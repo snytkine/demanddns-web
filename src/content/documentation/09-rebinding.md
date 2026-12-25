@@ -54,7 +54,7 @@ The **Rebind protection** column on the **Upstream DNS** page has a switch for e
 
 The switch under **Settings** > **Rebinding protection** turns the protection off for all upstream servers and recursive lookups. In the free version, which has no list of allowed domains, this is the way to use a service such as Plex by its public name. Nothing is blocked then, but Logs still marks risky answers as **Rebind risk**. Events records every time the protection is switched on or off.
 
-For your safety this switch is not part of an exported file, and importing a file never changes it.
+This switch, the switch of each server and the allowed domains are part of an exported file with settings. Importing such a file can switch the protection off, so import only files you trust. See the topic **Export and import**.
 
 ### What it does not protect against
 

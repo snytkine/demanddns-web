@@ -1,0 +1,71 @@
+DEMAND DNS SOFTWARE LICENSE AGREEMENT
+
+Version 1.0, 25 December 2026
+
+Copyright 2026 Dmitri Snytkine. All rights reserved.
+
+This is an agreement between you and Dmitri Snytkine, the developer of Demand DNS ("the developer"). It covers the Demand DNS application, its installers, its web interface and its documentation, together called "the app". It covers both the free version and the PRO version.
+
+By clicking Agree, or by installing or using the app, you accept this agreement. If you do not accept it, do not install or use the app. If you accept it for a company or another organization, you confirm that you are allowed to do so, and "you" then means that organization.
+
+1. THE APP IS LICENSED, NOT SOLD
+
+The app is proprietary software. It is not open source. The developer keeps all rights to the app that this agreement does not give you.
+
+2. FREE VERSION
+
+You may install and use the free version at no charge, on any number of computers that you own or manage, for personal use and for use within your business or organization. The free version has limits, which are described in the documentation of the app.
+
+3. PRO VERSION
+
+The PRO version has more features and higher limits. You may use them only with a valid PRO license that you got from the developer or from a seller the developer has authorized. The price, how long the PRO license lasts and the number of computers it covers are those shown to you when you buy it. You may not share, publish, resell or rent out a license key. Without a valid PRO license, the app may be used only as the free version. Everything else in this agreement applies to both versions.
+
+4. WHAT YOU MAY NOT DO
+
+You may not:
+
+- sell, rent out, sublicense or publicly redistribute the app, or offer it for download. You may link to the official download page;
+- change the app, or make other software from it;
+- decompile, disassemble or reverse engineer the app, except where the law allows this even if an agreement forbids it;
+- go around the limits of the free version or the checks of a PRO license;
+- remove copyright or license notices from the app;
+- use the app to break the law, or on a network that you have no permission to manage.
+
+You may make copies of the installer for your own backup, and to install the app on computers that you own or manage.
+
+5. YOUR DATA AND PRIVACY
+
+Your zones, records, settings, query log and statistics are stored on the computer that runs the app. The app does not send them to the developer. The query log can show which names the devices on your network look up. If other people use your network, you are responsible for telling them and for following the privacy laws that apply to you.
+
+To do its work, the app connects to other services. It sends DNS queries to the upstream DNS servers you choose, or to the name servers on the Internet that are in charge of a name. It also checks GitHub for new versions, unless you switch the automatic check off in Settings. The operators of those services handle what they receive under their own terms.
+
+6. THIRD-PARTY SOFTWARE
+
+The app contains open source components made by others. Each of them is covered by its own license. Nothing in this agreement limits the rights that those licenses give you to those components.
+
+7. UPDATES AND CHANGES TO THIS AGREEMENT
+
+The developer may release new versions of the app, but does not have to, and may add, change or remove features in new versions. A new version may come with a new version of this agreement, which applies when you accept it or install that version of the app. The version of the app that you already have stays under the agreement it came with.
+
+8. NO WARRANTY
+
+The app is provided "as is" and "as available", without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose and non-infringement. The developer does not promise that the app is free of errors, that it always runs without interruption, or that it blocks every unwanted or harmful site. A DNS server affects every device that uses it. Do not rely on the app where a failure could lead to injury, death or serious damage.
+
+9. LIMIT OF LIABILITY
+
+As far as the law allows, the developer is not liable for indirect, incidental, special or consequential damages, or for lost profits, lost data, network outages or business interruption, that come from using the app or from not being able to use it. As far as the law allows, the developer's total liability under this agreement is limited to the amount you paid for the app in the 12 months before the claim.
+
+Some countries and states do not allow some of these exclusions or limits, so they may not all apply to you. Nothing in this agreement limits liability that cannot be limited by law, or takes away rights that the law gives you as a consumer.
+
+10. ENDING THIS AGREEMENT
+
+You may end this agreement at any time by removing the app from your computers. It ends automatically if you break it in a serious way, or if you break it and do not put this right within 30 days after being asked to. When it ends, you must stop using the app and delete your copies of it. Sections 1, 8, 9 and 11 stay in effect.
+
+11. GENERAL
+
+If a court finds that a part of this agreement is not valid, the rest stays in effect. If the developer does not enforce a part of this agreement, that does not mean that the right to do so later is given up. This agreement, together with the terms shown when you buy a PRO license, is the whole agreement between you and the developer about the app.
+
+12. CONTACT
+
+Website: https://demanddns.com
+Questions and problems: https://github.com/snytkine/demanddns-web/issues

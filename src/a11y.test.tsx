@@ -18,12 +18,15 @@ const PAGES = [
   '/features',
   '/documentation',
   '/documentation#blocklists',
+  '/documentation#allow-lists',
   '/documentation?q=zone',
   '/documentation?q=nothing-matches-this',
   '/tutorials',
   '/download',
   '/release-notes',
   '/privacy',
+  '/app-license',
+  '/app-privacy',
   '/no-such-page',
 ] as const;
 

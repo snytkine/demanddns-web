@@ -1,6 +1,6 @@
 # Privacy
 
-This notice covers this website, demanddns.com. It does not cover the Demand DNS app.
+This notice covers this website, demanddns.com. It does not cover the Demand DNS app, which has its own page: [App privacy](/app-privacy).
 
 ## Google Analytics
 

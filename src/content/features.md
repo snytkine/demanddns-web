@@ -47,7 +47,7 @@ Add your own zones and give workstations, servers, printers and services memorab
 
 _Free and PRO_
 
-Save your zones, and optionally your settings, to a plain text file as a backup, or to move them to Demand DNS on another computer. The file never holds accounts, passwords or any private information.
+Save your zones, settings with your upstream servers, and Allow Lists (PRO) to a plain text file as a backup, or to move them to Demand DNS on another computer. You choose what the file holds. The free version can import a file from PRO: it takes the first zone and the first upstream server. The file never holds accounts, passwords or any private information.
 
 ![The Export zones window, with the option to include settings](screenshot:export_zones)
 
@@ -100,6 +100,10 @@ Talk to your upstream servers over DNS over HTTPS (DoH), DNS over TLS (DoT) or D
 _PRO_
 
 Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
+
+Does a list block something you need? Add the domain to an **Allow List**, and the block lists ignore it. Allow a single name, such as `www.sometracker.com`, or a whole domain with `*.sometracker.com`. You can keep up to ten Allow Lists, each with its own name and on/off switch.
+
+See [Allow Lists](/documentation#allow-lists) for how they work.
 
 ![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
 

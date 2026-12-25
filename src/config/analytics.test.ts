@@ -49,6 +49,8 @@ describe('analyticsPageTitle', () => {
     ['/download', 'Download — Demand DNS'],
     ['/release-notes', 'Release notes — Demand DNS'],
     ['/privacy', 'Privacy — Demand DNS'],
+    ['/app-license', 'App license — Demand DNS'],
+    ['/app-privacy', 'App privacy — Demand DNS'],
   ])('names %s by the page, whatever the tab says', (path, title) => {
     expect(analyticsPageTitle(path, 'Blocklists — Documentation — Demand DNS')).toBe(title);
   });
