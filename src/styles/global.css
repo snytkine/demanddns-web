@@ -1196,11 +1196,30 @@ a:hover {
 
 /* ---------- Footer ---------- */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: center;
   padding: 22px 0 26px;
   text-align: center;
   font-size: 0.8438rem;
   color: var(--muted);
   border-top: 1px solid var(--hairline);
+}
+
+/* A separator stays on the line of the link after it. */
+.footer__item {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.footer__separator {
+  width: 6px;
+  height: 6px;
+  fill: var(--accent);
 }
 
 /* Underlined, so the link does not stand out by color alone (WCAG 1.4.1). */

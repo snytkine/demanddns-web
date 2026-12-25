@@ -24,6 +24,13 @@ export const navItems: readonly NavItem[] = [
   { path: '/download', label: 'Download', icon: 'download' },
 ];
 
+/** The links at the end of the footer. */
+export const footerLinks: readonly { readonly path: string; readonly label: string }[] = [
+  { path: '/privacy', label: 'Privacy' },
+  { path: '/app-license', label: 'App license' },
+  { path: '/app-privacy', label: 'App privacy' },
+];
+
 /** Supported desktop platforms. */
 export type Platform = 'mac' | 'windows';
 

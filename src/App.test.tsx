@@ -32,6 +32,8 @@ describe('App', () => {
     ['/download', 'Download'],
     ['/release-notes', 'Release notes'],
     ['/privacy', 'Privacy'],
+    ['/app-license', 'App license'],
+    ['/app-privacy', 'App privacy'],
   ])('shows the %s page', (path, title) => {
     renderApp(path);
     expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
@@ -43,6 +45,8 @@ describe('App', () => {
     ['/tutorials', 'Tutorials — Demand DNS'],
     ['/download', 'Download — Demand DNS'],
     ['/release-notes', 'Release notes — Demand DNS'],
+    ['/app-license', 'App license — Demand DNS'],
+    ['/app-privacy', 'App privacy — Demand DNS'],
     ['/no-such-page', 'Page not found — Demand DNS'],
   ])('names the browser tab after the page %s', (path, title) => {
     renderApp(path);

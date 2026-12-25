@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { site } from '../config/site';
+import { footerLinks, site } from '../config/site';
+import { FooterSeparator } from './FooterSeparator';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,11 +11,17 @@ export function Footer() {
 
   return (
     <footer className="footer">
-      Copyright © {years} {site.name}
-      <span aria-hidden="true"> · </span>
-      <Link to="/privacy" className="footer__link">
-        Privacy
-      </Link>
+      <span>
+        Copyright © {years} {site.name}
+      </span>
+      {footerLinks.map(({ path, label }) => (
+        <span key={path} className="footer__item">
+          <FooterSeparator />
+          <Link to={path} className="footer__link">
+            {label}
+          </Link>
+        </span>
+      ))}
     </footer>
   );
 }

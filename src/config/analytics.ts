@@ -1,5 +1,5 @@
 import { documentTitle } from '../hooks/useDocumentTitle';
-import { navItems } from './site';
+import { footerLinks, navItems } from './site';
 
 /** The Google tag (gtag.js); the measurement ID is added as the `id` query parameter. */
 export const GA_SCRIPT_URL = 'https://www.googletagmanager.com/gtag/js';
@@ -37,7 +37,7 @@ export function analyticsMeasurementId(env: AnalyticsEnv, nav: Navigator): strin
 const PAGE_NAMES: ReadonlyMap<string, string | undefined> = new Map<string, string | undefined>([
   ...navItems.map((item): [string, string | undefined] => [item.path, item.path === '/' ? undefined : item.label]),
   ['/release-notes', 'Release notes'],
-  ['/privacy', 'Privacy'],
+  ...footerLinks.map((link): [string, string] => [link.path, link.label]),
 ]);
 
 /** The title analytics reports for a page: its fixed name, or the tab title for a path it does not know. */

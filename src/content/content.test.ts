@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { docTopics } from '../config/documentation';
 import { SCREENSHOT_PREFIX, findScreenshot, screenshotNames } from '../config/screenshots';
+import appPrivacy from './app-privacy.md?raw';
 import features from './features.md?raw';
 import homePreview from './home-preview.md?raw';
 import home from './home.md?raw';
 
 const pages: Readonly<Record<string, string>> = {
+  'app-privacy': appPrivacy,
   features,
   'home-preview': homePreview,
   ...Object.fromEntries(docTopics.map((topic) => [`documentation/${topic.id}`, topic.content])),

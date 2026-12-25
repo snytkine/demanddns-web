@@ -25,6 +25,8 @@ const PAGES = [
   '/download',
   '/release-notes',
   '/privacy',
+  '/app-license',
+  '/app-privacy',
   '/no-such-page',
 ] as const;
 

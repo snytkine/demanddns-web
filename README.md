@@ -44,12 +44,13 @@ Tests live next to the code as `*.test.ts(x)` and use Vitest with React Testing 
 
 ## Updating content
 
-| What                                              | Where                     |
-| ------------------------------------------------- | ------------------------- |
-| Page text (Markdown)                              | `src/content/*.md`        |
-| Home page cards (Markdown)                        | `src/content/cards/*.md`  |
-| Navigation items, site name, copyright start year | `src/config/site.ts`      |
-| Home animation speed, traffic frequency, duration | `src/config/animation.ts` |
+| What                                                            | Where                                                                        |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Page text (Markdown)                                            | `src/content/*.md`                                                           |
+| Home page cards (Markdown)                                      | `src/content/cards/*.md`                                                     |
+| App license                                                     | `src/content/app-license.txt`, an unchanged copy of `LICENSE.txt` of the app |
+| Footer links, navigation items, site name, copyright start year | `src/config/site.ts`                                                         |
+| Home animation speed, traffic frequency, duration               | `src/config/animation.ts`                                                    |
 
 ## Deployment
 
