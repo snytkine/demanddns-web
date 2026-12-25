@@ -67,17 +67,31 @@ One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub
 ### URLs and deep links
 
 Pages have plain URLs such as `/features` (React Router's `BrowserRouter`, no `#`). GitHub
-Pages only serves files that exist, so two things make direct links work:
+Pages only serves files that exist, so these things make direct links work:
 
-- The build copies `index.html` to `404.html`. Pages serves it for any address without a
-  file behind it, the app starts, and the router shows the page for that address (or its own
-  "Page not found" screen).
+- The build writes an HTML file for every page, such as `features.html`, which Pages serves for
+  `/features` with status 200. Each has its own title, description and canonical address.
+- For any other address Pages serves `404.html`, with status 404. The app starts and shows its own
+  "Page not found" screen.
 - Assets are loaded from absolute URLs, which a deep link needs. The deploy workflow gets
   the site's path from `actions/configure-pages` and passes it to the build as `BASE_PATH`
   (`/<repository>` for a project site, empty on a custom domain; see `build/base.ts`).
   Locally it defaults to `/`.
 
 `public/.nojekyll` stops Pages from running Jekyll over the build.
+
+### Search engines
+
+`src/config/pages.ts` lists every page with its title and description. From it `build/seo.ts` makes the
+HTML files above and `/sitemap.xml`. **Add a new page to that list as well as to the routes in
+`src/App.tsx`**; a test fails when they differ. `public/robots.txt` lets every search engine in and points
+to the sitemap.
+
+The date of a page in the sitemap is the last commit of its text, so the deploy workflow checks out the
+whole history. Release notes have no date, because their text comes from GitHub.
+
+After the first deployment, submit `https://demanddns.com/sitemap.xml` once in Google Search Console and in
+Bing Webmaster Tools.
 
 ### Google Analytics
 

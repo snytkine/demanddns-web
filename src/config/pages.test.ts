@@ -1,0 +1,36 @@
+import { existsSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import app from '../App.tsx?raw';
+import { canonicalUrl, findPage, pages } from './pages';
+import { footerLinks, navItems } from './site';
+
+describe('pages', () => {
+  it('has every route of the site, and nothing else', () => {
+    const routes = [...app.matchAll(/<Route\s+path="([^"*]+)"/g)].map((match) => match[1] ?? '');
+
+    expect(pages.map((page) => page.path).sort()).toEqual(routes.sort());
+  });
+
+  it('names the pages as the links to them do', () => {
+    for (const { path, label } of [...navItems, ...footerLinks]) {
+      expect(findPage(path)?.title, path).toBe(path === '/' ? undefined : label);
+    }
+  });
+
+  it('describes every page differently, short enough for a search result', () => {
+    expect(new Set(pages.map((page) => page.description)).size).toBe(pages.length);
+    for (const { path, description } of pages) {
+      expect(description.length, path).toBeGreaterThan(50);
+      expect(description.length, path).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('only names sources that exist', () => {
+    for (const source of pages.flatMap((page) => page.sources)) expect(existsSync(source), source).toBe(true);
+  });
+
+  it('gives full addresses', () => {
+    expect(canonicalUrl('/')).toBe('https://demanddns.com/');
+    expect(canonicalUrl('/features')).toBe('https://demanddns.com/features');
+  });
+});

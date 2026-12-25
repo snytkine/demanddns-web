@@ -1,9 +1,10 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NetworkBackground } from './components/NetworkBackground';
 import { PageTransition } from './components/PageTransition';
 import { SkipLink } from './components/SkipLink';
+import { usePageMetadata } from './hooks/usePageMetadata';
 import { useTheme } from './hooks/useTheme';
 import { DocumentationPage } from './pages/DocumentationPage';
 import { DownloadPage } from './pages/DownloadPage';
@@ -24,6 +25,7 @@ const appLicensePage = licenseMarkdown(appLicense);
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  usePageMetadata(useLocation().pathname);
 
   return (
     <>
