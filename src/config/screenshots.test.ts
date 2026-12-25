@@ -40,6 +40,7 @@ describe('the screenshots of the app', () => {
     'menubar_menu',
     'own_zone_records',
     'own_zones',
+    'recursive_lookup_chart',
     'remote_admin_functionality',
     'remote_admin_setup',
     'remote_web_based_admin_login',
