@@ -1,6 +1,6 @@
 ## Before you install
 
-- **Mac:** open the downloaded `.dmg` and drag Demand DNS to Applications. The app is signed and notarized by Apple, so
+- **Mac:** open the downloaded `.dmg`, accept the license and drag Demand DNS to Applications. The app is signed and notarized by Apple, so
   macOS opens it without an "unidentified developer" warning.
 - **Windows:** run the downloaded `-setup.exe`. The installer is not code-signed yet, so Windows SmartScreen may say it
   protected your PC. Choose _More info_, then _Run anyway_.

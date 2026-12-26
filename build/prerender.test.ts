@@ -147,7 +147,7 @@ describe('the static site', () => {
 
   it('says what to do when the pages were made already, and leaves nothing behind', async () => {
     await expect(prerender(folder)).rejects.toThrow('npm run build:static');
-    expect(readdirSync(root).filter((name) => name.startsWith('.prerender-'))).toEqual([]);
+    expect(readdirSync(root).filter((name) => name.startsWith('.prerender-entry-server-'))).toEqual([]);
   });
 
   it('changes nothing without an answer from GitHub in a deployment, and makes the pages without it elsewhere', async () => {

@@ -15,19 +15,19 @@ The remote web interface uses the same keys to go to the sidebar, show or hide t
 
 ### Shortcuts
 
-| Action                                                                    | macOS  | Windows        |
-| ------------------------------------------------------------------------- | ------ | -------------- |
-| Add a zone on Zones, or a record on a zone's page                         | `⌘+N`  | `Ctrl+N`       |
-| Go to the search or filter field on Logs, Events and Documentation        | `⌘+F`  | `Ctrl+F`       |
-| Show the sidebar with its labels, or only its icons                       | `⌃⌘+S` | `Ctrl+Shift+S` |
-| Switch between the light and the dark appearance                          | `⇧⌘+D` | `Ctrl+Shift+D` |
-| Make everything in the window larger, up to 300%                          | `⌘+=`  | `Ctrl+=`       |
-| Make everything in the window smaller                                     | `⌘+-`  | `Ctrl+-`       |
-| Show the window at 100% again                                             | `⌘+0`  | `Ctrl+0`       |
-| Open Settings                                                             | `⌘+,`  | `Ctrl+,`       |
-| Show the list of shortcuts                                                | `⌃⌘+/` | `Ctrl+Shift+/` |
-| Go to the sidebar, on the view you are in, ready for the arrow keys       | `⌃⌘+M` | `F6`           |
-| Quit the app; closing the window keeps it running in the menu bar or tray | `⌘+Q`  | `Ctrl+Q`       |
+| Action                                                                        | macOS  | Windows        |
+| ----------------------------------------------------------------------------- | ------ | -------------- |
+| Add a zone on Own Zones, or a record on a zone's page                         | `⌘+N`  | `Ctrl+N`       |
+| Go to the search or filter field on Own Zones, Logs, Events and Documentation | `⌘+F`  | `Ctrl+F`       |
+| Show the sidebar with its labels, or only its icons                           | `⌃⌘+S` | `Ctrl+Shift+S` |
+| Switch between the light and the dark appearance                              | `⇧⌘+D` | `Ctrl+Shift+D` |
+| Make everything in the window larger, up to 300%                              | `⌘+=`  | `Ctrl+=`       |
+| Make everything in the window smaller                                         | `⌘+-`  | `Ctrl+-`       |
+| Show the window at 100% again                                                 | `⌘+0`  | `Ctrl+0`       |
+| Open Settings                                                                 | `⌘+,`  | `Ctrl+,`       |
+| Show the list of shortcuts                                                    | `⌃⌘+/` | `Ctrl+Shift+/` |
+| Go to the sidebar, on the view you are in, ready for the arrow keys           | `⌃⌘+M` | `F6`           |
+| Quit the app; closing the window keeps it running in the menu bar or tray     | `⌘+Q`  | `Ctrl+Q`       |
 
 ### Moving around with the keyboard
 
@@ -59,7 +59,7 @@ The remote web interface uses the same keys to go to the sidebar, show or hide t
 ### Remote web interface
 
 - The keys follow the computer the browser runs on, not the one Demand DNS runs on: a Mac uses ⌃⌘+M, ⌃⌘+S and ⌃⌘+/ even when it manages Demand DNS on Windows. The sidebar shows them next to **Menu**, **Shortcuts** and **Collapse**, as in the app.
-- The areas are the sidebar, the title bar (with **Log out** and the light and dark switch) and the view. Each browser tab is named after its view, such as **Zones — Demand DNS Remote Admin**.
+- The areas are the sidebar, the title bar (with **Log out** and the light and dark switch) and the view. Each browser tab is named after its view, such as **Own Zones — Demand DNS Remote Admin**.
 - On the login form, Tab moves from Username to Password to **Log in**, and Return logs in. A missing or wrong entry is marked on its field, which gets the focus. After a login ends, the form says why.
 - A login ends after 30 minutes without activity. Two minutes before, a warning asks whether you are still there; **Stay logged in** has the focus, so Return keeps the login.
 - The zoom and text size of the browser work. In a narrow window, or zoomed to 400%, the sidebar shows only its icons, the title bar wraps, and a wide table scrolls by itself: Tab reaches it and the arrow keys scroll it.

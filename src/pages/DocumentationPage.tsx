@@ -4,12 +4,18 @@ import { DocOverview } from '../components/DocOverview';
 import { DocSearchForm } from '../components/DocSearchForm';
 import { DocSearchResults } from '../components/DocSearchResults';
 import { Markdown } from '../components/Markdown';
+import { PdfIcon } from '../components/PdfIcon';
 import { DOCS_PATH, docSearchConfig, docTopics, resultsHeading, topicPath } from '../config/documentation';
+import { manual, manualUrl } from '../config/manual';
 import intro from '../content/documentation.md?raw';
 import { useDocSearch } from '../hooks/useDocSearch';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { moveFocusTo } from '../lib/focus';
 import { NotFoundPage } from './NotFoundPage';
+
+/** The title, which shares its line with the button of the manual, and the text below it. */
+const introTitle = intro.slice(0, intro.indexOf('\n'));
+const introText = intro.slice(introTitle.length);
 
 /** The section a search result asked to open, which it passes in the history state. */
 function sectionFrom(state: unknown): string | undefined {
@@ -62,7 +68,15 @@ export function DocumentationPage() {
 
   return (
     <article className="glass panel prose docs">
-      <Markdown content={intro} />
+      <div className="docs__header">
+        <Markdown content={introTitle} />
+        {/* A file, not a page of the site, so the browser saves it and the router leaves it alone. */}
+        <a className="button button--primary docs__manual" href={manualUrl} type="application/pdf" download>
+          <PdfIcon />
+          {manual.linkText}
+        </a>
+      </div>
+      <Markdown content={introText} />
       <DocSearchForm
         query={query}
         onSearch={(input) => {

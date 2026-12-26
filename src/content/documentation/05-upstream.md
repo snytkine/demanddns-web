@@ -4,7 +4,7 @@ The upstream servers are listed on the **Upstream DNS** page: one server in the 
 
 In PRO the app can also look names up itself, without these servers. It then asks them only for the domains you choose, and, if you like, when it cannot find a name itself. See **Recursive lookups**.
 
-![The Upstream DNS page lists the servers in the order they are asked, with a Test button, a switch and arrows to change the order](screenshot:upstream_dns_servers)
+![The Upstream DNS page: the list of servers, each with a Test button, switches and an arrow to change the order, and below it how names are looked up and the lookup strategy](screenshot:upstream_dns_servers)
 
 The **Rebind protection** switch of each server decides whether its answers may lead to addresses in your own network. Keep it on for public DNS servers; see **Rebinding protection**.
 
@@ -34,7 +34,7 @@ Every attempt that got no answer in time is listed in **Logs** with the result *
 
 Answers are cached for as long as their TTL allows, at most one day. Negative answers (names that do not exist) are cached for the time the domain asks for. The cache holds 1,000 answers by default; change it under **Settings** > **Caching** (1 to 5,000). Restarting the server empties it.
 
-![Settings: the cache size, Cache+ and clearing the cache, with the block lists and the appearance below](screenshot:settings)
+![Settings: the cache size, Cache+ and clearing the cache](screenshot:settings)
 
 ### Identical queries at the same time (Shared)
 

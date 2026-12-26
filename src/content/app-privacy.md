@@ -7,8 +7,8 @@ This page covers the Demand DNS app, the free version and PRO. For this website,
 ## What the app keeps on your computer
 
 - **Your setup:** zones and records, upstream servers, block lists, Allow Lists, settings and certificates, until you change or delete them.
-- **Logs:** each DNS query of the last 7 days, with the name that was looked up, the time, the result and the IP address of the device that asked. You can clear the log at any time.
-- **Statistics:** counts for the last 30 days, including the names asked for most and the busiest devices.
+- **Logs:** each DNS query, with the name that was looked up, the time, the result and the IP address of the device that asked. The free version keeps them for 24 hours. PRO keeps them for 30 days, or for a shorter time you choose in **Settings**. You can clear the log at any time.
+- **Statistics:** counts for the last 30 days. The names asked for most, the busiest devices and the domains blocked most are counted from the logs, for as long as those are kept.
 - **Events:** what happened in the app, such as changed settings, errors and update checks. Events can contain names and addresses. They are kept until you uninstall the app.
 - **Remote administration accounts:** the usernames, and the passwords only as a hash, from which the password cannot be read.
 

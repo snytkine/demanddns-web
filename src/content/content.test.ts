@@ -50,6 +50,79 @@ describe('the content of the pages', () => {
     }
   });
 
+  it('describes the Export window with everything that can be exported', () => {
+    const descriptions = Object.values(pages).flatMap((text) =>
+      [...text.matchAll(/!\[([^\]]*)\]\(screenshot:export_zones\)/g)].map((match) => match[1] ?? ''),
+    );
+
+    expect(descriptions).toHaveLength(2);
+    for (const description of descriptions) {
+      expect(description).toMatch(/^The Export window.+zones.+settings.+Allow Lists/i);
+    }
+  });
+
+  it('describes the window to add an upstream server with every server type it offers', () => {
+    const descriptions = Object.values(pages).flatMap((text) =>
+      [...text.matchAll(/!\[([^\]]*)\]\(screenshot:upstream_dns_server_configuration\)/g)].map(
+        (match) => match[1] ?? '',
+      ),
+    );
+
+    expect(descriptions).toHaveLength(2);
+    for (const description of descriptions) {
+      expect(description).toMatch(/standard DNS, DNS over HTTPS, DNS over TLS or DNS over QUIC/i);
+    }
+  });
+
+  it('describes the Upstream DNS page with its servers and the lookup strategy', () => {
+    const descriptions = Object.values(pages).flatMap((text) =>
+      [...text.matchAll(/!\[([^\]]*)\]\(screenshot:upstream_dns_servers\)/g)].map((match) => match[1] ?? ''),
+    );
+
+    expect(descriptions).toHaveLength(2);
+    for (const description of descriptions) {
+      expect(description).toMatch(/list of servers.+Test button.+lookup strategy/);
+    }
+  });
+
+  it('describes the settings of a new upstream server as the picture shows them', () => {
+    const descriptions = Object.values(pages).flatMap((text) =>
+      [...text.matchAll(/!\[([^\]]*)\]\(screenshot:adding_custom_upstream_server\)/g)].map((match) => match[1] ?? ''),
+    );
+
+    expect(descriptions).toHaveLength(2);
+    for (const description of descriptions) {
+      expect(description).toMatch(/address it connects to, the timeout and Retry on failure/);
+    }
+  });
+
+  it('shows the settings of the rebinding protection where it is explained', () => {
+    const section = features.split(/^## /m).find((part) => part.startsWith('Protection against DNS rebinding\n')) ?? '';
+    const topic = docTopics.find((entry) => entry.id === 'rebinding')?.content ?? '';
+
+    expect(referenced(section)).toEqual(['dnssec_and_rebinding_protection']);
+    expect(referenced(topic)).toEqual(['dnssec_and_rebinding_protection']);
+  });
+
+  it('says that PRO takes the URL of any encrypted server, with a picture after those of the listed providers', () => {
+    const section = features.split(/^## /m).find((part) => part.startsWith('Encrypted upstream DNS\n')) ?? '';
+
+    expect(section).toMatch(/In PRO choose \*\*Custom server\*\* and enter the URL of any DoH server/);
+    expect(referenced(section)).toEqual([
+      'upstream_dns_server_configuration',
+      'adding_custom_upstream_server',
+      'custom_upstream_server_url',
+    ]);
+  });
+
+  it('names every supported record type wherever the types are listed', () => {
+    const zones = docTopics.find((topic) => topic.id === 'zones');
+
+    for (const text of [features, zones?.content, zones?.description]) {
+      expect(text).toMatch(/A, AAAA, CNAME, MX, TXT, NS, SRV, PTR, CAA (and|or) HTTPS/);
+    }
+  });
+
   it('uses every screenshot on the Features page', () => {
     expect(new Set(referenced(features))).toEqual(new Set(screenshotNames()));
   });
@@ -86,6 +159,16 @@ describe('the content of the pages', () => {
     expect(docTopics.map((doc) => doc.id)).toContain(topic);
   });
 
+  it('presents IPv6 right after accessibility, with a link to its documentation topic', () => {
+    const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    const section = features.split(/^## /m).find((part) => part.startsWith('Full support for IPv6\n')) ?? '';
+
+    expect(titles[titles.indexOf('Accessible by Design') + 1]).toBe('Full support for IPv6');
+    expect(section).toMatch(/listens for requests on their IPv6 addresses/);
+    expect(section).toMatch(/AAAA records.+even on a computer that has only IPv4/);
+    expect(section).toContain('(/documentation/ipv6)');
+  });
+
   it('presents Local mode right after using it from any device', () => {
     const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
     const index = titles.indexOf('Local mode');
@@ -94,6 +177,16 @@ describe('the content of the pages', () => {
     expect(features).toMatch(
       /## Local mode\n\n_Free and PRO_\n\nIn Local mode the DNS server answers only this computer\./,
     );
+  });
+
+  it('shows the Allow Lists below the text about them, and the block lists before it', () => {
+    const section = features.split(/^## /m).find((part) => part.startsWith('DNS block lists\n')) ?? '';
+    const text = section.indexOf('**Allow List**');
+
+    expect(referenced(section)).toEqual(['block_lists', 'adding_blocklist', 'allow_lists']);
+    expect(section.indexOf('screenshot:adding_blocklist')).toBeLessThan(text);
+    expect(section.indexOf('screenshot:allow_lists')).toBeGreaterThan(text);
+    expect(section).toMatch(/up to ten Allow Lists with 1,000 domains each/);
   });
 
   it('describes every feature as in the downloadable version, not the next one', () => {

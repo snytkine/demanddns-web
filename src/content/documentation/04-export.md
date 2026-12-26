@@ -8,7 +8,7 @@
 2. **Zones**, **Settings** and **Allow Lists** are all switched on. Switch off what the file should not hold. **Allow Lists** is shown only when you have any.
 3. Click **Export…** and choose where to save the file.
 
-![The Export zones window: all zones and records are saved, and Include settings adds the app settings](screenshot:export_zones)
+![The Export window: switches for Zones, Settings and Allow Lists choose what the file holds](screenshot:export_zones)
 
 ### Where the file is saved
 
@@ -23,7 +23,7 @@ The suggested name is `demanddns-export-YYYYMMDDHHMMSS.json`, with the date and 
 The file is JSON, which any text editor can open. It holds only values you entered in the app:
 
 - With **Zones**: every zone you added: its name, whether it is enabled and its default TTL, with each of its records: the name, whether it is enabled, and its values with their TTLs.
-- With **Settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time, how names are looked up, the lookup strategy, the maximum DNS lookup timeout, the DNSSEC validation mode, the switches for private, reserved and home network names, the switch of the rebinding protection, whether the app checks for updates, and the appearance (light, dark or system).
+- With **Settings**: the values of the app settings, which are the number of answers kept in the cache, the extra caching time, how names are looked up, the lookup strategy, the maximum DNS lookup timeout, the DNSSEC validation mode, the switches for private, reserved and home network names, the switch of the rebinding protection, how long logs are kept, whether the app checks for updates, and the appearance (light, dark or system).
 - Also with **Settings**: the upstream DNS servers in their order, each with its address, whether it is enabled, its timeout, whether it is asked again after a failure and its **Rebind protection** switch; the DNSSEC exceptions; the allowed domains of the rebinding protection; and the domains under **Always forward these domains**.
 - With **Allow Lists**: every Allow List: its name, whether it is enabled, and its domains.
 - The time of the export and the version of the file layout, so the app can recognise the file.
@@ -47,7 +47,7 @@ The file is not encrypted. It holds the names and addresses of your zones and of
 - Zones whose names are new are added straight away with all their records.
 - When zones of the same name already exist, the app tells you how many records of the file belong to them, lists those zones and asks whether to override them. **Yes** replaces the records of those zones with the records from the file. **No** keeps your zones exactly as they are.
 - An Allow List in the file **replaces** your Allow List of the same name, without asking: its domains, and whether it is enabled, are then those of the file. Capital letters make no difference in the name. Your Allow Lists with other names stay as they are, and lists with new names are added.
-- Settings in the file are saved as well. A new appearance is used the next time the app starts.
+- Settings in the file are saved as well. A new appearance is used the next time the app starts. A shorter log retention time in the file applies only to future logs; an import never deletes logs.
 - The upstream servers, DNSSEC exceptions, allowed domains of the rebinding protection and always forwarded domains in the file **replace** yours, without asking. Those that are only in the app are removed. A file from an older version does not have them, and then yours stay. Your upstream servers also stay when the file has none.
 - Import only files you trust. A file can send your lookups to other upstream servers and switch the rebinding protection off. Events records such changes.
 - When the file has more than PRO allows, such as more than 10,000 records or 4 upstream servers, nothing is imported and the app says why.
@@ -61,4 +61,4 @@ The free version imports what it has room for and tells you what it left out. Th
 - **Records**: only the first 3 records of that zone, by name. Wildcard records are left out.
 - **Upstream servers**: only the first one in the file, with its settings, also when it is switched off. It replaces your server. When it is an encrypted server that needs PRO, such as AdGuard, NextDNS or a server of your own, no server is imported and yours stays.
 - **Left out completely**: Allow Lists, the allowed domains of the rebinding protection and the domains that are always forwarded.
-- **Settings that need PRO** are changed to what the free version has: DNSSEC _Enforce_ to _Log only_, Recursive lookups to upstream servers, the lookup strategy to Sequential, and any longer extra caching time to 1 hour.
+- **Settings that need PRO** are changed to what the free version has: DNSSEC _Enforce_ to _Log only_, Recursive lookups to upstream servers, the lookup strategy to Sequential, and any longer extra caching time to 1 hour. The log retention time is left out, as the free version always keeps logs for 24 hours.

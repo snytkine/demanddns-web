@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 22 topics of the app in its order', () => {
+  it('has the 24 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -44,12 +44,14 @@ describe('the documentation of the app', () => {
       'export',
       'upstream',
       'recursive-lookups',
+      'local-names',
       'secure',
       'dnssec',
       'rebinding',
       'blocklists',
       'allow-lists',
       'updates',
+      'uninstall',
       'devices',
       'ipv6',
       'local-mode',

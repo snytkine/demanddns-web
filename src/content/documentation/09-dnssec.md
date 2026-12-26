@@ -13,10 +13,10 @@ DNSSEC detects answers that were forged or changed on the way: cache poisoning, 
 Choose the mode under **Settings** > **DNSSEC validation**. Only answers from upstream servers and recursive lookups are checked; answers from your own zones and block lists are not.
 
 - **Off**: nothing is checked.
-- **Log only** (the default): every answer is checked and the outcome is shown in **Logs** and **Statistics**, but nothing is blocked. It is safe to leave on, and it shows which domains would fail before you enforce.
+- **Log only** (the default): every answer is checked and the outcome is shown in **Logs** and **Statistics**, but nothing is blocked. It is safe to leave on, and it shows which domains would fail before you enforce. Devices do not wait for the check: they get the answer first, and its row appears in Logs once the check is done.
 - **Enforce** (PRO): answers that fail the check (**Bogus**), and answers that cannot be checked because the keys could not be fetched (**Indeterminate**), are blocked. Clients get SERVFAIL with an Extended DNS Error that says why. Verified answers get the AD bit for clients that ask for DNSSEC.
 
-The first lookup in a domain the app has not seen before costs a few extra round trips to fetch its keys. The keys are then reused for every name in that domain, and each answer is checked once, when it is cached.
+The first lookup in a domain the app has not seen before costs a few extra round trips to fetch its keys. The keys are then reused for every name in that domain, and each answer is checked once, when it is cached. Only Enforce makes devices wait for this, and with upstream servers it fetches the keys while the answer is on its way.
 
 ### When Enforce can make lookups fail
 

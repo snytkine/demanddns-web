@@ -10,6 +10,8 @@ An **Allow List** holds domains that are never blocked, even when a block list c
 
 With more than one list, choose the list to see and change from the menu at the top. The app remembers your choice. There can be 10 lists with 1,000 domains each. The web interface of remote administration has the same view.
 
+![The Allow Lists view: the menu to choose a list, its switch, and its domains with the names each one matches](screenshot:allow_lists)
+
 ### One name or a whole domain
 
 - `www.sometracker.com` allows that name only.

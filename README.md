@@ -52,6 +52,25 @@ Tests live next to the code as `*.test.ts(x)` and use Vitest with React Testing 
 | Footer links, navigation items, site name, copyright start year | `src/config/site.ts`                                                         |
 | Home animation speed, traffic frequency, duration               | `src/config/animation.ts`                                                    |
 
+## PDF manual
+
+`public/demanddns-manual.pdf` is the whole documentation as one file, with a cover, a table of contents with page
+numbers and links, and bookmarks. The site serves it at `/demanddns-manual.pdf`, and the documentation page links to it.
+
+```sh
+npx playwright install chromium   # once on every computer that commits changes of the documentation
+npm run docs:pdf                  # makes the file again
+```
+
+- The pre-commit hook makes it again and adds it to the commit when the commit changes the documentation, a
+  screenshot or the code of the manual (`SOURCES` in `build/manual.ts`). Other commits leave it alone. It stops when one of
+  those files has changes that are not in the commit, as they would be in the manual.
+- The deploy workflow makes no PDF: it publishes the committed file. A test fails when its headings are not those of
+  the documentation.
+- `src/components/ManualDocument.tsx` and `src/styles/manual.css` are its layout, `src/config/manual.ts` its title.
+  `build/printer.ts` prints it with Chromium through Playwright, and `build/manual.ts` prints it twice: the first print
+  tells on which page every section starts.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` runs the quality checks, then builds and deploys to

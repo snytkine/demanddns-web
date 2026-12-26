@@ -45,7 +45,7 @@ describe('DocumentationPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Documentation' })).toBeInTheDocument();
     const links = within(topicList()).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual(docTopics.map((topic) => topic.title));
-    expect(links).toHaveLength(22);
+    expect(links).toHaveLength(24);
     expect(links.map((link) => link.getAttribute('href'))).toContain('/documentation/blocklists');
   });
 
@@ -158,6 +158,16 @@ describe('DocumentationPage', () => {
     expect(screen.getAllByRole('button', { name: /Enlarge the screenshot/ })).toHaveLength(2);
     await userEvent.click(screen.getByRole('button', { name: /Enlarge the screenshot: The Dashboard shows/ }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('has a button next to the title that downloads the PDF manual', () => {
+    renderDocs();
+
+    const link = screen.getByRole('link', { name: 'Download Documentation in PDF format' });
+    expect(link).toHaveAttribute('href', '/demanddns-manual.pdf');
+    expect(link).toHaveAttribute('download');
+    expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(link.parentElement).toContainElement(screen.getByRole('heading', { name: 'Documentation', level: 1 }));
   });
 
   describe('search', () => {

@@ -1,3 +1,7 @@
+# Makes the PDF manual again and adds it to the commit, only when the commit changes the documentation or
+# something else the manual is made from. It comes first, as the tests and the build below use the file.
+node build/manual.ts --staged
+
 # Blocks the commit unless everything passes:
 # type-check, lint, formatting, unit tests with the 90% coverage gate, and the production build with its static pages.
 npm run check

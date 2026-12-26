@@ -61,7 +61,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Verify the static pages and the files for search engines are in the build
-        run: for file in features.html documentation/blocklists.html 404.html .nojekyll robots.txt sitemap.xml og-image.png google2d498fac98535128.html; do test -f "dist/$file" || exit 1; done
+        run: for file in features.html documentation/blocklists.html 404.html .nojekyll robots.txt sitemap.xml og-image.png demanddns-manual.pdf google2d498fac98535128.html; do test -f "dist/$file" || exit 1; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
