@@ -72,9 +72,13 @@ Or in an administrator Command Prompt or PowerShell:
 certutil -addstore -f Root C:\full\path\to\demanddnsCA.pem
 ```
 
-Close and reopen the browser afterwards. Safari, Chrome and Edge use the system's list of trusted certificate authorities. Firefox keeps its own list: import the file in Settings, Privacy & Security, View Certificates, Authorities, Import, or let Firefox use the system list (`security.enterprise_roots.enabled`).
+Quit the browser and open it again afterwards. Safari, Chrome and Edge use the system's list of trusted certificate authorities. Firefox keeps its own list: import the file in Settings, Privacy & Security, View Certificates, Authorities, Import, or let Firefox use the system list (`security.enterprise_roots.enabled`).
 
 Anyone who has the private key of a certificate authority that your computer trusts can impersonate websites to that computer. The key of this app's CA stays in the data folder of this computer, readable only by your user account. Import the CA only on computers you control, and never import a CA file you did not export yourself.
+
+### If the browser still says "Not secure"
+
+A browser that was already open when you trusted the certificate may still show the page as _Not secure_ or not trusted. Chrome on macOS can do this while Safari already accepts the page. Quit the browser completely and open it again: on macOS press **⌘Q**, because closing the window leaves the browser running; on Windows close all of its windows. Then open the address again, starting with `https://`. It makes no difference which system Demand DNS runs on.
 
 ### Deleting the SSL certificate
 
