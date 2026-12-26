@@ -34,7 +34,7 @@ Every attempt that got no answer in time is listed in **Logs** with the result *
 
 Answers are cached for as long as their TTL allows, at most one day. Negative answers (names that do not exist) are cached for the time the domain asks for. The cache holds 1,000 answers by default; change it under **Settings** > **Caching** (1 to 5,000). Restarting the server empties it.
 
-![Settings: the cache size, Cache+ and clearing the cache, with the block lists and the appearance below](screenshot:settings)
+![Settings: the cache size, Cache+ and clearing the cache](screenshot:settings)
 
 ### Identical queries at the same time (Shared)
 

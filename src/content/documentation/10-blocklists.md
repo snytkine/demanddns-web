@@ -1,10 +1,10 @@
 ## Block lists
 
-A **block list** is a list of names, usually advertising, tracking or malware servers, that the DNS server refuses to resolve. A blocked name is answered with `0.0.0.0` (or `::` for an IPv6 address), so the program or web page that asked cannot connect to it. Block lists are a PRO feature: the free version shows a notice under **Settings** > **Block Lists** and does not use lists.
+A **block list** is a list of names, usually advertising, tracking or malware servers, that the DNS server refuses to resolve. A blocked name is answered with `0.0.0.0` (or `::` for an IPv6 address), so the program or web page that asked cannot connect to it. Block lists are a PRO feature: the free version shows a notice under **Block Lists** and does not use lists.
 
 ### Adding a list
 
-1. Open **Settings** and click **Add List** in the **Block Lists** box.
+1. Open **Block Lists** and click **Add List**.
 2. Choose the file. If it does not look like a block list, an alert says that the file does not appear to be a properly formatted block list and nothing is added.
 3. The app reads the file, which shows _Parsing block list file_ and takes a moment for a big list. You cannot add another list until it is finished. If it fails, an alert says that parsing of the block list failed and gives the cause.
 4. The list appears in the table, named after its file without the extension, and is switched on.
@@ -13,9 +13,9 @@ Nothing needs to be saved: every step takes effect at once. Use the **Enabled** 
 
 ![Add List opens a window to choose the block list file](screenshot:adding_blocklist)
 
-![The Block Lists box of Settings: the order of the lists, the number of names in each and a switch to turn each on or off](screenshot:block_lists)
+![Block Lists: the order of the lists, the number of names in each and a switch to turn each on or off](screenshot:block_lists)
 
-In the remote administration web interface the same box is in **Settings**. There **Add List** opens the file chooser of the browser and sends the file to the app. Like everything else in the web interface it can only be changed in PRO.
+The remote administration web interface has the same **Block Lists** view. There **Add List** opens the file chooser of the browser and sends the file to the app. Like everything else in the web interface it can only be changed in PRO.
 
 ### The order of the lists
 
@@ -64,4 +64,4 @@ You can also write your own block list: create a plain text file with one name p
 
 ### After a switch to the free version
 
-Lists are kept but no longer shown or used while the free version is active; the Settings only say that block lists are a PRO feature. They work again, with the same order, when PRO is active again.
+Lists are kept but no longer shown or used while the free version is active; the **Block Lists** view only says that they are a PRO feature. They work again, with the same order, when PRO is active again.

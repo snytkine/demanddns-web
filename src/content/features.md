@@ -45,7 +45,7 @@ _Free: 1 zone and 3 records. PRO: any number of zones and up to 10,000 records._
 
 Add your own zones and give workstations, servers, printers and services memorable names. Records can be A, AAAA, CNAME, MX, TXT, NS, SRV, PTR, CAA or HTTPS, with up to six values each. Changes take effect at once, and names you do not define still work: they go to the upstream servers. PRO adds wildcard records, such as `*.example.com`.
 
-![Zones: the domains Demand DNS answers for, with their records, default TTL and an on/off switch](screenshot:own_zones)
+![Own Zones: the domains Demand DNS answers for, with their records, default TTL and an on/off switch](screenshot:own_zones)
 
 ![The records of a zone: names, values and TTLs, each with an on/off switch](screenshot:own_zone_records)
 
@@ -65,7 +65,7 @@ _Free and PRO_
 
 Answers from the upstream servers are cached for as long as their TTL allows, so repeated lookups are served from memory. Choose how many answers are kept, and clear the cache with one click. When several devices ask for the same name at the same moment, the upstream server is asked only once and everyone gets the answer. **Cache+** keeps answers longer than their TTL for even faster lookups: the free version keeps them an hour past the TTL, and PRO lets you choose up to 24 hours.
 
-![Settings: the cache size, Cache+, block lists and the appearance](screenshot:settings)
+![Settings: the cache size and Cache+](screenshot:settings)
 
 ## Upstream forwarding
 
@@ -115,7 +115,7 @@ _PRO_
 
 Keep advertising, tracking and malware names from resolving. Add up to four block lists from the many available on the Internet, in the hosts, plain domain, Adblock, wildcard and dnsmasq formats. Lists are checked in the order you choose, a blocked name is never sent to an upstream server, and your own records always win. Big lists are fine: a file may have up to 600,000 lines.
 
-![Block Lists in Settings: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
+![Block Lists: the lists in the order they are checked, each with its number of names and an on/off switch](screenshot:block_lists)
 
 ![Choosing a block list file to add](screenshot:adding_blocklist)
 
@@ -173,7 +173,7 @@ Look after the server from another computer on your network with just a web brow
 
 ![The login page of the remote administration web interface](screenshot:remote_web_based_admin_login)
 
-![The Zones page in a browser through remote administration](screenshot:remote_admin_functionality)
+![The Own Zones page in a browser through remote administration](screenshot:remote_admin_functionality)
 
 ## Updates
 

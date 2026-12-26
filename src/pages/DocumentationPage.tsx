@@ -5,6 +5,7 @@ import { DocSearchForm } from '../components/DocSearchForm';
 import { DocSearchResults } from '../components/DocSearchResults';
 import { Markdown } from '../components/Markdown';
 import { DOCS_PATH, docSearchConfig, docTopics, resultsHeading, topicPath } from '../config/documentation';
+import { manual, manualUrl } from '../config/manual';
 import intro from '../content/documentation.md?raw';
 import { useDocSearch } from '../hooks/useDocSearch';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -63,6 +64,12 @@ export function DocumentationPage() {
   return (
     <article className="glass panel prose docs">
       <Markdown content={intro} />
+      <p>
+        {/* A file, not a page of the site, so the browser opens it and not the router. */}
+        <a href={manualUrl} type="application/pdf">
+          {manual.linkText}
+        </a>
+      </p>
       <DocSearchForm
         query={query}
         onSearch={(input) => {

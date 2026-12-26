@@ -2,7 +2,7 @@
 
 Demand DNS is a DNS server that runs on this computer. It answers for the names you define in your own zones and forwards every other name to the upstream DNS servers, remembering the answers so repeated lookups are fast.
 
-1. Open **Zones** and add a zone, for example `mymeeting.com`. You can also enter an address for `mymeeting.com` itself, and the app adds that record (the @ record) for you.
+1. Open **Own Zones** and add a zone, for example `mymeeting.com`. You can also enter an address for `mymeeting.com` itself, and the app adds that record (the @ record) for you.
 2. Add a record inside it, for example `chat.mymeeting.com` with the address of your server.
 3. Point a device at this computer as its DNS server (see _Using it from other devices_) and look the name up.
 

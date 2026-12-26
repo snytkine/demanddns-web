@@ -4,32 +4,12 @@
  *
  *   npm run prerender
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { build } from 'vite';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import type * as ServerEntry from '../src/entry-server.tsx';
 import type { SitePage } from '../src/config/pages.ts';
 import { lastCommit, latestDate, notFoundHtml, pageFile, pageHtml, sitemapXml } from './seo.ts';
-
-const root = resolve(import.meta.dirname, '..');
-
-/** Builds the app for Node and loads it. The build is only needed until it is loaded. */
-async function loadSite(): Promise<typeof ServerEntry> {
-  // Inside the project, so the build finds the packages it imports.
-  const folder = mkdtempSync(join(root, '.prerender-'));
-  try {
-    await build({
-      root,
-      configFile: join(root, 'vite.config.ts'),
-      logLevel: 'warn',
-      build: { ssr: 'src/entry-server.tsx', outDir: folder, copyPublicDir: false },
-    });
-    return (await import(pathToFileURL(join(folder, 'entry-server.js')).href)) as typeof ServerEntry;
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
-  }
-}
+import { root, withSiteBuild } from './ssr.ts';
 
 /** Asks GitHub like the browser does, with the token of the workflow if there is one: it allows more requests. */
 const askGitHub: typeof fetch = (input, init) => {
@@ -57,7 +37,10 @@ export async function prerender(
   if (!html.includes('<div id="root"></div>')) {
     throw new Error('dist/index.html has its text already. Run "npm run build" first, or "npm run build:static".');
   }
-  const { base, fetchReleaseData, pages, render, serializeReleaseData, sitemapPages } = await loadSite();
+  const { base, fetchReleaseData, pages, render, serializeReleaseData, sitemapPages } = await withSiteBuild(
+    'entry-server',
+    (site) => site as typeof ServerEntry,
+  );
   if (!html.includes(`src="${base}assets/`)) {
     throw new Error(
       `The app was not built for ${base}. Use the same BASE_PATH for the build and for the static pages.`,

@@ -13,7 +13,7 @@ A **zone** is a domain you answer for. A **record** is one name inside it with a
 
 Changes take effect immediately; there is nothing to reload.
 
-![The Zones page lists your zones with the number of records, the default TTL and a switch to enable or disable each](screenshot:own_zones)
+![The Own Zones page lists your zones with the number of records, the default TTL and a switch to enable or disable each](screenshot:own_zones)
 
 ![Click a zone to see its records, with their values and TTLs, and to add, edit, disable or delete them](screenshot:own_zone_records)
 

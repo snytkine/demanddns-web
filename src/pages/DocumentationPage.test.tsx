@@ -160,6 +160,15 @@ describe('DocumentationPage', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
+  it('links to the PDF manual', () => {
+    renderDocs();
+
+    expect(screen.getByRole('link', { name: 'Download the manual (PDF)' })).toHaveAttribute(
+      'href',
+      '/demanddns-manual.pdf',
+    );
+  });
+
   describe('search', () => {
     function searchField() {
       return screen.getByRole('searchbox', { name: 'Search documentation' });

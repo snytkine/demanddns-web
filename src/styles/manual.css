@@ -1,0 +1,238 @@
+/* The PDF manual. It is only ever printed, so it has no dark mode, and sizes are those of paper. */
+:root {
+  --text: #1b2433;
+  --muted: #566176;
+  --accent: #1257c4;
+  --line: #d5dce7;
+  --shade: #f1f4f9;
+}
+
+/* A4 is a little taller and narrower than US Letter; these margins leave the text whole on both. */
+@page {
+  size: A4;
+  margin: 20mm 19mm 22mm;
+
+  @bottom-left {
+    content: 'Demand DNS Manual';
+    font:
+      8.5pt 'Helvetica Neue',
+      Arial,
+      sans-serif;
+    color: #566176;
+  }
+
+  @bottom-right {
+    content: counter(page);
+    font:
+      8.5pt 'Helvetica Neue',
+      Arial,
+      sans-serif;
+    color: #566176;
+  }
+}
+
+/* The cover has no footer. */
+@page :first {
+  @bottom-left {
+    content: none;
+  }
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font:
+    10.5pt/1.5 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  break-after: avoid;
+}
+
+h2 {
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  font-size: 21pt;
+  border-bottom: 0.6mm solid var(--accent);
+}
+
+h3 {
+  margin: 7mm 0 2mm;
+  font-size: 13pt;
+}
+
+p {
+  margin: 0 0 3mm;
+  orphans: 3;
+  widows: 3;
+}
+
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-left: 6mm;
+}
+
+li {
+  margin-bottom: 1.2mm;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  padding: 0 0.8mm;
+  font:
+    0.88em Menlo,
+    Consolas,
+    monospace;
+  background: var(--shade);
+  border-radius: 0.8mm;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0 0 4mm;
+  padding: 3mm;
+  font-size: 9pt;
+  white-space: pre-wrap;
+  background: var(--shade);
+  border-radius: 1.5mm;
+  break-inside: avoid;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+table {
+  width: 100%;
+  margin: 0 0 4mm;
+  font-size: 9pt;
+  line-height: 1.4;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.25mm solid var(--line);
+}
+
+th {
+  background: var(--shade);
+}
+
+tr {
+  break-inside: avoid;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  padding-top: 85mm;
+}
+
+.cover h1 {
+  margin: 0 0 5mm;
+  font-size: 36pt;
+}
+
+.cover__subtitle {
+  max-width: 120mm;
+  margin-bottom: 12mm;
+  padding-bottom: 12mm;
+  font-size: 14pt;
+  color: var(--muted);
+  border-bottom: 0.6mm solid var(--accent);
+}
+
+.cover__date {
+  margin-bottom: 1mm;
+}
+
+/* ---------- Contents ---------- */
+.contents,
+article {
+  break-before: page;
+}
+
+.contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li {
+  margin: 0;
+}
+
+.contents > ul > li {
+  margin-bottom: 2.5mm;
+}
+
+.contents > ul > li > .contents__entry {
+  font-weight: 700;
+  break-after: avoid;
+}
+
+.contents ul ul {
+  padding-left: 6mm;
+  font-size: 9.5pt;
+}
+
+.contents__entry {
+  display: flex;
+  gap: 4mm;
+  color: var(--text);
+}
+
+.contents__title {
+  flex: 1;
+}
+
+/* Its width does not depend on the number, so filling the numbers in moves nothing. */
+.contents__page {
+  width: 10mm;
+  text-align: right;
+}
+
+/* ---------- Pictures ---------- */
+.picture {
+  display: block;
+  margin: 2mm 0 4mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.picture img {
+  display: block;
+  max-width: 120mm;
+  max-height: 78mm;
+  margin: 0 auto 1.5mm;
+}
+
+.picture__caption {
+  display: block;
+  font-size: 8.5pt;
+  color: var(--muted);
+}
