@@ -5,8 +5,8 @@ export const manual = {
   title: 'Demand DNS Manual',
   subtitle: 'How to set up and use Demand DNS, the DNS server for macOS and Windows',
   contentsTitle: 'Contents',
-  /** The link on the documentation page. */
-  linkText: 'Download the manual (PDF)',
+  /** The button on the documentation page. */
+  linkText: 'Download Documentation in PDF format',
 } as const;
 
 /** Where the manual is served; the site may be below a path. */

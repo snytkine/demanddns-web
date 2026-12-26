@@ -619,6 +619,35 @@ a:hover {
   fill: currentColor;
 }
 
+.pdf-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The title of the documentation, with the button of the PDF manual to its right, or below it on a phone. */
+.docs__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.docs__header h1 {
+  margin: 0;
+}
+
+.docs__manual {
+  gap: 10px;
+}
+
 .download-card__req {
   font-size: 0.85rem;
   color: var(--muted);
