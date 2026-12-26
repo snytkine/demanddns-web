@@ -29,11 +29,14 @@ describe('groupScreenshots', () => {
 describe('the screenshots of the app', () => {
   const names = [
     'adding_blocklist',
-    'adding_custom_doh_server',
+    'adding_custom_upstream_server',
     'adding_zone_record',
+    'allow_lists',
     'block_lists',
     'check_for_updates',
+    'custom_upstream_server_url',
     'dashboard',
+    'dnssec_and_rebinding_protection',
     'events_view',
     'export_zones',
     'logs',

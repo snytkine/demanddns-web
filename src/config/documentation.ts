@@ -29,7 +29,7 @@ const descriptions: Readonly<Record<string, string>> = {
   start: 'Set up Demand DNS: add a zone and records, choose the upstream servers and test your first DNS lookups.',
   accessibility:
     'Use Demand DNS with the keyboard alone or with a screen reader, with a list of every keyboard shortcut.',
-  zones: 'Create DNS zones for your own domains and add A, AAAA, CNAME, MX, TXT, NS, SRV, PTR and CAA records.',
+  zones: 'Create DNS zones for your own domains and add A, AAAA, CNAME, MX, TXT, NS, SRV, PTR, CAA and HTTPS records.',
   export: 'Save your DNS zones, settings and Allow Lists to a file, as a backup or to move them to another computer.',
   upstream: 'Choose upstream DNS servers, the lookup strategy and the timeouts, and see how answers are cached.',
   'recursive-lookups':

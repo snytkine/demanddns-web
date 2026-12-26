@@ -30,11 +30,13 @@ Not every provider offers DoQ, and some networks block UDP port 853. If a DoQ se
 
 On the **Upstream DNS** page click **Add server** and choose _DNS over HTTPS_, _DNS over TLS_ or _DNS over QUIC_, then pick a **Provider** from the list. The free version offers Cloudflare, Google and Quad9; PRO adds AdGuard and NextDNS. For DNS over QUIC the list shows only the providers that offer it: Quad9, and in PRO also AdGuard and NextDNS. The app fills in the provider's URL or host name, its IP address and the standard port (443 for DoH, 853 for DoT and DoQ) for you.
 
-![The Add upstream server window: choose Standard DNS, DNS over HTTPS or DNS over TLS, then a provider](screenshot:upstream_dns_server_configuration)
+![The Add upstream server window: choose Standard DNS, DNS over HTTPS, DNS over TLS or DNS over QUIC, then a provider](screenshot:upstream_dns_server_configuration)
+
+![The Add upstream server window with Google chosen: the address it connects to, the timeout and Retry on failure](screenshot:adding_custom_upstream_server)
 
 In PRO you can also choose **Custom server** to use any other DoH, DoT or DoQ server. It starts with the details of the provider chosen before, so a small change needs little typing. For DoH enter the URL, which must start with `https://`; for DoT and DoQ enter only the host name, without `tls://`, `quic://` or `https://`. Also enter the **Server IP**, the IP address the server's name stands for. The app connects to that address directly, so reaching your upstream server never depends on another DNS lookup, which could otherwise end up asking this app itself. The certificate is still checked against the server's name. A custom server kept after switching from PRO to the free version keeps working, but changing it means choosing one of the free providers. Click _Test_ to check that the server answers.
 
-![Custom server in PRO: the URL of the DoH server, its IP address and its port](screenshot:adding_custom_doh_server)
+![Custom server in PRO: the URL of the DoH server, its IP address, its port and its timeout](screenshot:custom_upstream_server_url)
 
 For every answer the upstream server gave, **Logs** show which kind of server answered in the **Resolver** column (DNS, DoH, DoT or DoQ). Answers from the cache (Cache and Cache+) and from your own zones leave it empty, as no upstream server was asked. In PRO, where kinds can be mixed, the log can be sorted and filtered by it.
 

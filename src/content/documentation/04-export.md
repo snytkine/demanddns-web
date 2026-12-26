@@ -8,7 +8,7 @@
 2. **Zones**, **Settings** and **Allow Lists** are all switched on. Switch off what the file should not hold. **Allow Lists** is shown only when you have any.
 3. Click **Export…** and choose where to save the file.
 
-![The Export zones window: all zones and records are saved, and Include settings adds the app settings](screenshot:export_zones)
+![The Export window: switches for Zones, Settings and Allow Lists choose what the file holds](screenshot:export_zones)
 
 ### Where the file is saved
 

@@ -1,6 +1,6 @@
 ## Zones and records
 
-A **zone** is a domain you answer for. A **record** is one name inside it with all of its values, for example two IPv4 addresses and one IPv6 address. Supported types are A, AAAA, CNAME, MX, TXT, NS, SRV, PTR and CAA.
+A **zone** is a domain you answer for. A **record** is one name inside it with all of its values, for example two IPv4 addresses and one IPv6 address. Supported types are A, AAAA, CNAME, MX, TXT, NS, SRV, PTR, CAA and HTTPS.
 
 - A record name can be typed relative to its zone: in `example.com`, `www` means `www.example.com`, `@` means `example.com` itself and `*` means `*.example.com`. A full name ending in the zone is kept as it is, and a name ending in a dot is taken as complete.
 - A name in your zone that has no record is **not** answered as missing: it is forwarded to the upstream servers, so the public parts of a domain keep working.

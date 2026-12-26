@@ -42,6 +42,8 @@ A few honest services give public names to devices in your network. They stop wo
 
 Under **Settings** > **Rebinding protection** add the domain to **Allowed domains**, for example `plex.direct`. The domain and all its subdomains may then lead to local addresses, and everything else stays protected. You can also click a **REBIND** label in Logs and choose **Allow this domain**, which allows only that name and the names below it. The list holds up to 500 domains.
 
+![Rebinding protection in Settings, below DNSSEC validation: the switch for the protection and the list of allowed domains](screenshot:dnssec_and_rebinding_protection)
+
 The name a device asks for is what counts. A name that is only an alias of a name in an allowed domain is still blocked, because anybody can create such an alias. Allow a domain only if you trust its owner.
 
 For a company DNS server, you can instead list the company's domain under **Always forward these domains** in Recursive mode, choose the company's server for it, and switch **Rebind protection** off for that server.
