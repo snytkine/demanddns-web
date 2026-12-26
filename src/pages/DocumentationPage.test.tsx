@@ -45,7 +45,7 @@ describe('DocumentationPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Documentation' })).toBeInTheDocument();
     const links = within(topicList()).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual(docTopics.map((topic) => topic.title));
-    expect(links).toHaveLength(22);
+    expect(links).toHaveLength(24);
     expect(links.map((link) => link.getAttribute('href'))).toContain('/documentation/blocklists');
   });
 

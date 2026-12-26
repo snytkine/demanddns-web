@@ -137,13 +137,13 @@ See [Rebinding protection](/documentation/rebinding) for how it works.
 
 ## Query visibility
 
-_Free and PRO_
+_Free: logs of the last 24 hours. PRO: up to 30 days._
 
-See which devices ask for which names. **Logs** lists every query of the last seven days with its result and where the answer came from: your own zone, the cache, an upstream server or a block list. Filter by name, device, type or result, and sort by any column.
+See which devices ask for which names. **Logs** lists every query with its result and where the answer came from: your own zone, the cache, an upstream server or a block list. Filter by name, device, type or result, and sort by any column. In PRO you choose how long logs are kept, from 8 hours to 30 days.
 
 ![Logs: every query with its result and where the answer came from](screenshot:logs)
 
-**Statistics** charts the same data over the last hour, day or week, so you can see how much the cache and your own zones do for you.
+**Statistics** charts the queries of the last hour, day or week, with the names asked for most, the busiest devices and the top blocked domains, so you can see how much the cache and your own zones do for you.
 
 ![Statistics: queries over time by where the answer came from](screenshot:statistics)
 

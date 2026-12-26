@@ -1,8 +1,26 @@
 ## Log viewer
 
-**Logs** lists the DNS queries this server answered in the last 7 days, newest first. **Time** is when the query was answered; point at it to see the full date. **Name** and **Type** are what was asked for, **Source** is where the answer came from, and **MS** is how long it took, in milliseconds. The other columns are explained below.
+**Logs** lists the DNS queries this server answered, newest first. **Time** is when the query was answered; point at it to see the full date. **Name** and **Type** are what was asked for, **Source** is where the answer came from, and **MS** is how long it took, in milliseconds. The other columns are explained below.
 
 The same log view is available in a web browser on another computer through **Remote administration**, with the same columns, filters, sorting and pages.
+
+### How long logs are kept
+
+> This feature is available since version 1.10.0
+
+The free version keeps logs for 24 hours. PRO keeps them for 30 days, unless you choose another time in **Settings** > **Log retention**: 8 hours, 24 hours, 48 hours, 7 days, 14 days or 30 days. Older logs are deleted automatically, about once an hour.
+
+When you choose a shorter time, the app asks what to do with the logs that are older than that:
+
+- **Yes, Delete older logs**: they are deleted at once. This cannot be undone.
+- **Keep older logs, apply this only to future logs**: every log written until now is kept for as long as it would have been before. Only new logs get the shorter time.
+- **Cancel**: nothing changes.
+
+The numbers of queries in **Statistics** are counted separately and do not depend on this time. The most requested names, the busiest clients and the top blocked domains are counted from the log, so they cover only the time it is kept.
+
+### Logs age
+
+**Logs age**, above the list, sets how far back the list goes: 1, 2, 8, 12 or 24 hours, and in PRO also 48 hours, 3, 7, 14 or 30 days. It takes effect at once and your choice is remembered. It only selects what is shown; an age longer than the log retention time shows every log that is kept.
 
 ### Results
 
@@ -61,7 +79,7 @@ See **DNSSEC validation** for the modes and exceptions.
 
 ### Searching and filtering
 
-The filters are above the list. Fill in one or more and click **Apply**, or press Return in a text field. A row must match every filter you set, and the whole log is searched, not only the page shown. **Reset** clears all filters.
+The filters are above the list. Fill in one or more and click **Apply**, or press Return in a text field. A row must match every filter you set, and all logs within the **Logs age** are searched, not only the page shown. **Reset** clears all filters.
 
 - **Name**: all or part of a name. `example` finds example.com and www.example.com. Press ⌘F (Ctrl+F on Windows) to go to this field.
 - **Client**: the complete IP address of a device, IPv4 or IPv6, written as the Client column shows it.

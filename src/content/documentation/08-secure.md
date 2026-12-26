@@ -38,7 +38,7 @@ In PRO you can also choose **Custom server** to use any other DoH, DoT or DoQ se
 
 ![Custom server in PRO: the URL of the DoH server, its IP address, its port and its timeout](screenshot:custom_upstream_server_url)
 
-For every answer the upstream server gave, **Logs** show which kind of server answered in the **Resolver** column (DNS, DoH, DoT or DoQ). Answers from the cache (Cache and Cache+) and from your own zones leave it empty, as no upstream server was asked. In PRO, where kinds can be mixed, the log can be sorted and filtered by it.
+For every answer the upstream server gave, **Logs** show which server was asked in the **Server** column, by its ID and kind, such as `3 (DoT)`; point at it to see the server's URL, host name or address as it was then. Queries logged by earlier versions of the app show only the kind. Answers from the cache (Cache and Cache+) and from your own zones leave it empty, as no upstream server was asked. The log can be filtered by **Server ID**; in PRO, where kinds can be mixed, it can also be sorted by server and filtered by **Server type**.
 
 ### Popular public resolvers
 

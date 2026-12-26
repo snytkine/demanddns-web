@@ -124,7 +124,7 @@ One failed step does not mean that the lookup failed: a domain has several serve
 
 ### How long the steps are kept
 
-The steps are kept in the app's database for 7 days, like the log, and at most 500,000 of them. If there are more, the oldest are removed first and **Events** says so; the log rows themselves stay. **Clear log** deletes all steps together with the log. Answers from the cache need no steps, so those rows have none, and a **Shared** row has none because another query did the lookup.
+The steps are kept in the app's database as long as their row in the log (see [Log viewer](/documentation/logs)), and at most 500,000 of them. If there are more, the oldest are removed first and **Events** says so; the log rows themselves stay. **Clear log** deletes all steps together with the log. Answers from the cache need no steps, so those rows have none, and a **Shared** row has none because another query did the lookup.
 
 ### When something does not work
 

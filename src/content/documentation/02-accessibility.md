@@ -15,19 +15,19 @@ The remote web interface uses the same keys to go to the sidebar, show or hide t
 
 ### Shortcuts
 
-| Action                                                                    | macOS  | Windows        |
-| ------------------------------------------------------------------------- | ------ | -------------- |
-| Add a zone on Own Zones, or a record on a zone's page                     | `⌘+N`  | `Ctrl+N`       |
-| Go to the search or filter field on Logs, Events and Documentation        | `⌘+F`  | `Ctrl+F`       |
-| Show the sidebar with its labels, or only its icons                       | `⌃⌘+S` | `Ctrl+Shift+S` |
-| Switch between the light and the dark appearance                          | `⇧⌘+D` | `Ctrl+Shift+D` |
-| Make everything in the window larger, up to 300%                          | `⌘+=`  | `Ctrl+=`       |
-| Make everything in the window smaller                                     | `⌘+-`  | `Ctrl+-`       |
-| Show the window at 100% again                                             | `⌘+0`  | `Ctrl+0`       |
-| Open Settings                                                             | `⌘+,`  | `Ctrl+,`       |
-| Show the list of shortcuts                                                | `⌃⌘+/` | `Ctrl+Shift+/` |
-| Go to the sidebar, on the view you are in, ready for the arrow keys       | `⌃⌘+M` | `F6`           |
-| Quit the app; closing the window keeps it running in the menu bar or tray | `⌘+Q`  | `Ctrl+Q`       |
+| Action                                                                        | macOS  | Windows        |
+| ----------------------------------------------------------------------------- | ------ | -------------- |
+| Add a zone on Own Zones, or a record on a zone's page                         | `⌘+N`  | `Ctrl+N`       |
+| Go to the search or filter field on Own Zones, Logs, Events and Documentation | `⌘+F`  | `Ctrl+F`       |
+| Show the sidebar with its labels, or only its icons                           | `⌃⌘+S` | `Ctrl+Shift+S` |
+| Switch between the light and the dark appearance                              | `⇧⌘+D` | `Ctrl+Shift+D` |
+| Make everything in the window larger, up to 300%                              | `⌘+=`  | `Ctrl+=`       |
+| Make everything in the window smaller                                         | `⌘+-`  | `Ctrl+-`       |
+| Show the window at 100% again                                                 | `⌘+0`  | `Ctrl+0`       |
+| Open Settings                                                                 | `⌘+,`  | `Ctrl+,`       |
+| Show the list of shortcuts                                                    | `⌃⌘+/` | `Ctrl+Shift+/` |
+| Go to the sidebar, on the view you are in, ready for the arrow keys           | `⌃⌘+M` | `F6`           |
+| Quit the app; closing the window keeps it running in the menu bar or tray     | `⌘+Q`  | `Ctrl+Q`       |
 
 ### Moving around with the keyboard
 

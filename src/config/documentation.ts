@@ -34,6 +34,8 @@ const descriptions: Readonly<Record<string, string>> = {
   upstream: 'Choose upstream DNS servers, the lookup strategy and the timeouts, and see how answers are cached.',
   'recursive-lookups':
     'Let Demand DNS ask the name servers of a domain itself, from the root servers down, without an upstream provider.',
+  'local-names':
+    'How Demand DNS answers private, reserved and home network names itself, such as .local and .lan, and how to change it.',
   secure: 'Encrypt your DNS queries with DNS over HTTPS, DNS over TLS or DNS over QUIC, with popular public resolvers.',
   dnssec: 'What DNSSEC protects against, how Demand DNS validates signatures and how to make exceptions.',
   rebinding: 'What DNS rebinding attacks are, how Demand DNS blocks them and how to allow a service you trust.',
@@ -41,6 +43,7 @@ const descriptions: Readonly<Record<string, string>> = {
     'Block ads, trackers and malware for your whole network with DNS block lists: formats, updates and order.',
   'allow-lists': 'Keep domains reachable that a DNS block list blocks, with exact names or whole domains.',
   updates: 'How Demand DNS looks for new versions, what is sent when it does and how to switch automatic checks off.',
+  uninstall: 'Remove Demand DNS and everything it saved from your computer, and what to change on your network first.',
   devices: 'Make phones, computers and the router on your network use Demand DNS as their DNS server.',
   ipv6: 'Why your devices should get the IPv6 address of your DNS server too, and how to set it in the router.',
   'local-mode': 'Use Demand DNS for one computer only: in Local mode no other device on the network can reach it.',
