@@ -139,6 +139,12 @@ describe('the static site', () => {
     expect(existsSync(join(folder, '.nojekyll'))).toBe(true);
   });
 
+  it('has the file that proves to Google who owns the site, unchanged', () => {
+    const file = 'google2d498fac98535128.html';
+
+    expect(read(file)).toBe(`google-site-verification: ${file}`);
+  });
+
   it('says what to do when the pages were made already, and leaves nothing behind', async () => {
     await expect(prerender(folder)).rejects.toThrow('npm run build:static');
     expect(readdirSync(root).filter((name) => name.startsWith('.prerender-'))).toEqual([]);
