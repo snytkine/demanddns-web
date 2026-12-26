@@ -81,7 +81,9 @@ _PRO_
 
 Do without an upstream provider: Demand DNS can ask the name servers in charge of each domain itself, beginning at the root, so no single DNS company sees every name you look up. Each server is told only as much of a name as it needs. These questions are not encrypted, so choose encrypted upstream servers instead when you do not trust the network you are on.
 
-Open any lookup in **Logs** to see every step it took, with the server, the question, the response and the time. Domains that only a particular server knows, such as company names behind a VPN, can always go to that server. The app warns you when a network blocks or intercepts port 53, and can ask your upstream servers instead if you allow it.
+Open any lookup in **Logs** to see every step it took, with the server, the question, the response and the time. A chart shows at a glance which server was slow and what waited for what. Domains that only a particular server knows, such as company names behind a VPN, can always go to that server. The app warns you when a network blocks or intercepts port 53, and can ask your upstream servers instead if you allow it.
+
+![The chart of a recursive lookup: a row for every step, with a bar that shows when it began and how long it took](screenshot:recursive_lookup_chart)
 
 See [Recursive lookups](/documentation/recursive-lookups) for the details.
 

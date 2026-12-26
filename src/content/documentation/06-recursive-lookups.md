@@ -75,6 +75,27 @@ A network that imitates the name servers perfectly cannot be recognized this way
 
 In **Logs**, click **Recursive** in the Source column to see every step of that lookup. Rows with the source Upstream have steps too when the fallback was used, and so can other rows whose answer needed a recursive lookup, such as an alias in your own zone.
 
+**Chart** and **List** above the steps choose how they are shown. Both hold the same information, and the app remembers your choice. The chart is part of PRO; the free version shows the list of lookups made before a switch from PRO.
+
+### How to read the chart
+
+![The chart of a recursive lookup: a row for every step, with a bar that shows when it began and how long it took](screenshot:recursive_lookup_chart)
+
+The chart has a row for every step, like the network tab of a browser. The bar begins when the step began and is as long as the step took, on a time axis in milliseconds.
+
+- **Long bars** are slow servers. _Slowest step_ above the chart names the slowest one.
+- **Bars above each other** ran at the same time. A bar that begins where another one ends waited for it.
+- **Empty space** is time in which no question was under way: waiting, the app's own work, or, when the fallback was used, the upstream servers.
+- **Steps moved to the right** were needed by the step above them. Click the arrow in front of a step to hide or show them.
+- **A diamond** is something the app knew already, so it has no bar. A striped bar is a server that did not answer in time. The outcome is always written next to its color.
+- **Ended here** marks the step after which a failed lookup gave up. The reason is below the chart.
+
+Click a step to see its server, response and records below the chart. With the keyboard, press Tab until a step is selected: the up and down arrows move between the steps, and the left and right arrows hide and show the steps below one.
+
+_DNSSEC_ above the chart is the time spent on keys and signatures. In the DNSSEC mode _Log only_ a device gets its answer before that check, so the lookup can take longer than the time in Logs says.
+
+### What the steps show
+
 - **Step**: the order in which the steps began. A step that another one needed is moved to the right, with the number of that other step, such as _5 for 3_.
 - **Purpose**: why the step was needed. _Lookup_ looks for the name itself, _Server address_ for the address of a name server, _Alias_ for the name an alias points to, _DNSSEC_ for keys and signatures, and _Root servers_ asks the root for the current list of its servers.
 - **Zone**: the part of the DNS whose server was asked. A single dot is the root.

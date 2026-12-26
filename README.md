@@ -129,6 +129,9 @@ stays out of the sitemap; when its text no longer says "coming soon", a test fai
 
 Submit `https://demanddns.com/sitemap.xml` once in Google Search Console and in Bing Webmaster Tools.
 
+`public/google2d498fac98535128.html` proves to Google Search Console who owns the site. Keep it, unchanged: Google
+checks it again from time to time, and the site loses its verification when the file is gone.
+
 Links to the site show `public/og-image.png` (1200 × 630) in chat apps and social networks. It is made from
 `build/og-image.svg`: open that file in a browser at its own size, take a screenshot and save it under the
 same name. Those services keep a copy, so a new picture can take days to appear.
