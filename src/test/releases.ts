@@ -20,6 +20,10 @@ export const sampleReleases = [
       asset('9.8.7', 'DemandDNS_9.8.7_universal.dmg.sha256', 96),
       asset('9.8.7', 'DemandDNS_9.8.7_x64-setup.exe', 8_000_000),
       asset('9.8.7', 'DemandDNS_9.8.7_x64-setup.exe.sha256', 96),
+      asset('9.8.7', 'DemandDNS_9.8.7_amd64.deb', 15_000_000),
+      asset('9.8.7', 'DemandDNS_9.8.7_amd64.deb.sha256', 96),
+      asset('9.8.7', 'DemandDNS_9.8.7_arm64.deb', 15_000_000),
+      asset('9.8.7', 'DemandDNS_9.8.7_arm64.deb.sha256', 96),
     ],
   },
   {

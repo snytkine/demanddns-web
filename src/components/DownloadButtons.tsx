@@ -1,7 +1,7 @@
 import { DOWNLOADS } from '../config/site';
 import { useHydrated } from '../hooks/useHydrated';
 import { useLatestRelease } from '../hooks/useLatestRelease';
-import { detectPlatform } from '../lib/platform';
+import { detectPlatform, downloadRank } from '../lib/platform';
 import { formatSize } from '../lib/release';
 import { PlatformIcon } from './PlatformIcon';
 import { Separator } from './Separator';
@@ -24,7 +24,9 @@ export function DownloadButtons({ showStatus = false }: DownloadButtonsProps) {
   const hydrated = useHydrated();
   const detected = hydrated ? detectPlatform(navigator.userAgent) : null;
   const { loading, release } = useLatestRelease();
-  const ordered = [...DOWNLOADS].sort((a, b) => Number(b.platform === detected) - Number(a.platform === detected));
+  const ordered = [...DOWNLOADS].sort(
+    (a, b) => downloadRank(a.platform, detected) - downloadRank(b.platform, detected),
+  );
   return (
     <>
       <ul className="download-list">

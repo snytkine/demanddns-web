@@ -604,8 +604,14 @@ a:hover {
 }
 
 /* index.html names the platform, so static HTML has the right order too. */
-:root[data-platform='windows'] .download-card--windows {
+:root[data-platform='windows'] .download-card--windows,
+:root[data-platform^='linux'] .download-card--linux,
+:root[data-platform^='linux'] .download-card--linux-arm {
   order: -1;
+}
+
+:root[data-platform='linux-arm'] .download-card--linux-arm {
+  order: -2;
 }
 
 .download-card__button {

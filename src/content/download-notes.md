@@ -4,8 +4,12 @@
   macOS opens it without an "unidentified developer" warning.
 - **Windows:** run the downloaded `-setup.exe`. The installer is not code-signed yet, so Windows SmartScreen may say it
   protected your PC. Choose _More info_, then _Run anyway_.
+- **Linux:** you need Ubuntu 22.04 or later, or a system based on it. Most PCs have an Intel or AMD processor; the ARM
+  package is for computers such as a Raspberry Pi with a 64-bit system. Not sure? `dpkg --print-architecture` prints
+  `amd64` for Intel and AMD, or `arm64` for ARM. Install the file in a terminal with
+  `sudo apt install ./<file>.deb`. See [Demand DNS on Linux](/documentation/linux).
 - **Check your download:** each file has a SHA-256 checksum next to it. Compare it with `shasum -a 256 <file>` on a Mac,
-  or `Get-FileHash <file>` in PowerShell on Windows.
+  `Get-FileHash <file>` in PowerShell on Windows, or `sha256sum <file>` on Linux.
 
 ## After you download
 

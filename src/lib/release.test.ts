@@ -23,6 +23,10 @@ const FULL = {
     asset('DemandDNS_1.0.1_universal.dmg.sha256'),
     asset('DemandDNS_1.0.1_x64-setup.exe', 5 * 1024 * 1024),
     asset('DemandDNS_1.0.1_x64-setup.exe.sha256'),
+    asset('DemandDNS_1.0.1_arm64.deb', 15 * 1024 * 1024),
+    asset('DemandDNS_1.0.1_arm64.deb.sha256'),
+    asset('DemandDNS_1.0.1_amd64.deb', 15 * 1024 * 1024),
+    asset('DemandDNS_1.0.1_amd64.deb.sha256'),
   ],
 };
 
@@ -36,6 +40,15 @@ describe('parseLatestRelease', () => {
       checksumUrl: `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_universal.dmg.sha256`,
     });
     expect(release?.assets.windows?.name).toBe('DemandDNS_1.0.1_x64-setup.exe');
+  });
+
+  it('finds the Linux package for each processor', () => {
+    const assets = parseLatestRelease(FULL)?.assets;
+    expect(assets?.linux).toMatchObject({
+      name: 'DemandDNS_1.0.1_amd64.deb',
+      checksumUrl: `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_amd64.deb.sha256`,
+    });
+    expect(assets?.['linux-arm']?.name).toBe('DemandDNS_1.0.1_arm64.deb');
   });
 
   it('accepts a tag without the leading v and a pre-release suffix', () => {

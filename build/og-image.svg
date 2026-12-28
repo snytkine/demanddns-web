@@ -38,6 +38,6 @@
   <g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
     <text x="72" y="290" font-size="104" font-weight="800" letter-spacing="-3" fill="url(#ink)">Demand DNS</text>
     <text x="76" y="362" font-size="42" font-weight="500" fill="#11233f">A DNS server for your own network</text>
-    <text x="76" y="424" font-size="32" fill="#586a86">macOS and Windows · demanddns.com</text>
+    <text x="76" y="424" font-size="32" fill="#586a86">macOS, Windows and Linux · demanddns.com</text>
   </g>
 </svg>

@@ -40,7 +40,7 @@ describe('App', () => {
   });
 
   it.each([
-    ['/', 'Demand DNS — DNS server for macOS and Windows'],
+    ['/', 'Demand DNS — DNS server for macOS, Windows and Linux'],
     ['/features', 'Features — Demand DNS'],
     ['/tutorials', 'Tutorials — Demand DNS'],
     ['/download', 'Download — Demand DNS'],

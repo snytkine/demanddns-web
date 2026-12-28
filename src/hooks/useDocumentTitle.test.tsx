@@ -9,8 +9,8 @@ describe('documentTitle', () => {
   });
 
   it('is the title of the home page without a page', () => {
-    expect(documentTitle()).toBe('Demand DNS — DNS server for macOS and Windows');
-    expect(documentTitle('')).toBe('Demand DNS — DNS server for macOS and Windows');
+    expect(documentTitle()).toBe('Demand DNS — DNS server for macOS, Windows and Linux');
+    expect(documentTitle('')).toBe('Demand DNS — DNS server for macOS, Windows and Linux');
   });
 });
 
@@ -31,6 +31,6 @@ describe('useDocumentTitle', () => {
     expect(document.title).toBe('Download — Demand DNS');
 
     rerender({ page: undefined });
-    expect(document.title).toBe('Demand DNS — DNS server for macOS and Windows');
+    expect(document.title).toBe('Demand DNS — DNS server for macOS, Windows and Linux');
   });
 });

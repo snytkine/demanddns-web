@@ -11,7 +11,7 @@ export interface NavItem {
 export const site = {
   name: 'Demand DNS',
   /** The title of the home page, which search engines show for the site. */
-  homeTitle: 'Demand DNS — DNS server for macOS and Windows',
+  homeTitle: 'Demand DNS — DNS server for macOS, Windows and Linux',
   copyrightStartYear: 2026,
 } as const;
 
@@ -46,8 +46,8 @@ export const footerLinks: readonly { readonly path: string; readonly label: stri
   { path: '/app-privacy', label: 'App privacy' },
 ];
 
-/** Supported desktop platforms. */
-export type Platform = 'mac' | 'windows';
+/** Supported desktop platforms. Linux has a package for each processor: Intel and AMD, and ARM. */
+export type Platform = 'mac' | 'windows' | 'linux' | 'linux-arm';
 
 /** Describes a downloadable build. */
 export interface DownloadOption {
@@ -91,6 +91,18 @@ export const DOWNLOADS: readonly DownloadOption[] = [
     platform: 'windows',
     label: 'Download for Windows',
     requirement: 'Windows 10 or later, 64-bit',
+    url: RELEASES_PAGE_URL,
+  },
+  {
+    platform: 'linux',
+    label: 'Download for Linux (Intel and AMD)',
+    requirement: 'Ubuntu 22.04 or later, 64-bit',
+    url: RELEASES_PAGE_URL,
+  },
+  {
+    platform: 'linux-arm',
+    label: 'Download for Linux (ARM)',
+    requirement: 'Ubuntu 22.04 or later, 64-bit',
     url: RELEASES_PAGE_URL,
   },
 ];

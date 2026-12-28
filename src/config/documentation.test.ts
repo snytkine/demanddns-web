@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 24 topics of the app in its order', () => {
+  it('has the 25 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -58,6 +58,7 @@ describe('the documentation of the app', () => {
       'pause',
       'logs',
       'tiers',
+      'linux',
       'trouble',
       'certificates',
       'remote',
@@ -200,6 +201,21 @@ describe('the documentation of the app', () => {
       expect(topic?.content).toContain(`\n- **${response}**: `);
     }
     expect(topic?.content).toContain('**not encrypted**');
+  });
+
+  it('explains the package for Linux, what it changes and how to remove it', () => {
+    const content = (id: string) => docTopics.find((entry) => entry.id === id)?.content ?? '';
+
+    for (const heading of [
+      'What the package changes on the computer',
+      'Next to the DNS service of the system',
+      'Using it as the DNS server of this computer',
+    ]) {
+      expect(content('linux')).toContain(`\n### ${heading}\n`);
+    }
+    expect(content('linux')).toContain('sudo apt install ./DemandDNS_<version>_amd64.deb');
+    expect(content('uninstall')).toMatch(/\n- \*\*Linux:\*\* .+sudo apt purge demand-dns/);
+    expect(content('devices')).toContain('gnome-session-inhibit --list');
   });
 
   it('says from which version Local mode is available', () => {

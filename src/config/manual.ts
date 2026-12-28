@@ -3,7 +3,7 @@ export const manual = {
   /** The file in `public`, which is served at the root of the site. */
   file: 'demanddns-manual.pdf',
   title: 'Demand DNS Manual',
-  subtitle: 'How to set up and use Demand DNS, the DNS server for macOS and Windows',
+  subtitle: 'How to set up and use Demand DNS, the DNS server for macOS, Windows and Linux',
   contentsTitle: 'Contents',
   /** The button on the documentation page. */
   linkText: 'Download Documentation in PDF format',

@@ -18,6 +18,8 @@ describe('DownloadButtons', () => {
       { name: 'DemandDNS_1.0.1_universal.dmg', size: 20 * 1024 * 1024 },
       { name: 'DemandDNS_1.0.1_universal.dmg.sha256', size: 90 },
       { name: 'DemandDNS_1.0.1_x64-setup.exe', size: 5 * 1024 * 1024 },
+      { name: 'DemandDNS_1.0.1_amd64.deb', size: 15 * 1024 * 1024 },
+      { name: 'DemandDNS_1.0.1_arm64.deb', size: 14 * 1024 * 1024 },
     ]);
     render(<DownloadButtons />);
     expect(screen.getByRole('link', { name: 'Download for macOS' })).toHaveAttribute('href', RELEASES_PAGE_URL);
@@ -31,6 +33,12 @@ describe('DownloadButtons', () => {
       'href',
       `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/DemandDNS_1.0.1_x64-setup.exe`,
     );
+    for (const [name, file] of [
+      ['Download for Linux (Intel and AMD)', 'DemandDNS_1.0.1_amd64.deb'],
+      ['Download for Linux (ARM)', 'DemandDNS_1.0.1_arm64.deb'],
+    ] as const) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', `${RELEASES_DOWNLOAD_PREFIX}v1.0.1/${file}`);
+    }
     // The requirement and the version describe each button; the dots between them are not read.
     expect(screen.getByRole('link', { name: 'Download for Windows' })).toHaveAccessibleDescription(
       /^Windows 10 or later, 64-bit Version 1\.0\.1, 5\.0 MB/,
@@ -71,6 +79,8 @@ describe('DownloadButtons platform order', () => {
   it.each([
     ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'Download for macOS'],
     ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Download for Windows'],
+    ['Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0', 'Download for Linux (Intel and AMD)'],
+    ['Mozilla/5.0 (X11; Linux aarch64) Firefox/120.0', 'Download for Linux (ARM)'],
   ])('lists the visitor’s own platform first (%s)', (userAgent, first) => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
     render(<DownloadButtons />);
@@ -86,7 +96,9 @@ describe('DownloadButtons look', () => {
     for (const [name, platform] of [
       ['Download for macOS', 'mac'],
       ['Download for Windows', 'windows'],
-    ]) {
+      ['Download for Linux (Intel and AMD)', 'linux'],
+      ['Download for Linux (ARM)', 'linux-arm'],
+    ] as const) {
       const link = screen.getByRole('link', { name });
       expect(link).toHaveClass('button--primary');
       expect(link.querySelector('svg')).toHaveAttribute('data-platform', platform);

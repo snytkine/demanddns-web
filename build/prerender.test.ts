@@ -81,6 +81,8 @@ describe('the static site', () => {
     expect(buttons.map((button) => [button.textContent, button.getAttribute('href')])).toEqual([
       ['Download for macOS', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_universal.dmg`],
       ['Download for Windows', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_x64-setup.exe`],
+      ['Download for Linux (Intel and AMD)', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_amd64.deb`],
+      ['Download for Linux (ARM)', `${RELEASES_DOWNLOAD_PREFIX}v9.8.7/DemandDNS_9.8.7_arm64.deb`],
     ]);
   });
 
