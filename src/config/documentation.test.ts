@@ -240,6 +240,23 @@ describe('the documentation of the app', () => {
     expect(topic?.content).toContain('\n\n> This feature is available since version 1.6.0\n');
   });
 
+  it('lists the keyboard shortcuts of every system next to each other', () => {
+    const content = docTopics.find((entry) => entry.id === 'accessibility')?.content ?? '';
+    const rows = content
+      .split('\n')
+      .filter((line) => line.startsWith('| '))
+      .map((line) => line.split('|').map((cell) => cell.trim()));
+
+    expect(rows[0]?.slice(1, -1)).toEqual(['Action', 'macOS', 'Windows', 'Linux']);
+    expect(rows.length).toBeGreaterThan(10);
+    for (const row of rows.slice(2)) {
+      expect(row[2], row[1]).toMatch(/^`[⌃⇧⌘]+\+.`$/);
+      expect(row[3], row[1]).toMatch(/^`(Ctrl\+.+|F6)`$/);
+      // The app uses the same keys on Linux as on Windows.
+      expect(row[4], row[1]).toBe(row[3]);
+    }
+  });
+
   it('has no leftovers of the conversion: raw tags or unrendered emphasis', () => {
     for (const topic of docTopics) {
       expect(topic.content, topic.id).not.toMatch(/<\/?(p|li|ul|ol|strong|em|code|h4|table|sup)\b/);

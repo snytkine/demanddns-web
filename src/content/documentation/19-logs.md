@@ -81,7 +81,7 @@ See **DNSSEC validation** for the modes and exceptions.
 
 The filters are above the list. Fill in one or more and click **Apply**, or press Return in a text field. A row must match every filter you set, and all logs within the **Logs age** are searched, not only the page shown. **Reset** clears all filters.
 
-- **Name**: all or part of a name. `example` finds example.com and www.example.com. Press ⌘F (Ctrl+F on Windows) to go to this field.
+- **Name**: all or part of a name. `example` finds example.com and www.example.com. Press ⌘F (Ctrl+F on Windows and Linux) to go to this field.
 - **Client**: the complete IP address of a device, IPv4 or IPv6, written as the Client column shows it.
 - **Type**: the record type asked for, such as A, AAAA or MX.
 - **Result**: one of the results above, including TIMEOUT.
