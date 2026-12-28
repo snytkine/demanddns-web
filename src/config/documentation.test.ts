@@ -224,6 +224,16 @@ describe('the documentation of the app', () => {
     expect(topic?.content).toContain('\n\n> This feature is available since version 1.7.0\n');
   });
 
+  it('says for every system how to use Local mode on this computer', () => {
+    const topic = docTopics.find((entry) => entry.id === 'local-mode');
+    const steps = topic?.content.split('### Use it on this computer\n')[1]?.split('\n### ')[0] ?? '';
+
+    for (const system of ['macOS', 'Windows', 'Linux']) {
+      expect(steps).toMatch(new RegExp(`\\n- \\*\\*${system}:\\*\\* .+127\\.0\\.0\\.1`));
+    }
+    expect(topic?.content).toContain('On Windows and Linux the server listens on those two addresses only.');
+  });
+
   it('says from which version the accessibility features are available', () => {
     const topic = docTopics.find((entry) => entry.id === 'accessibility');
     expect(topic?.title).toBe('Accessibility and keyboard shortcuts');
