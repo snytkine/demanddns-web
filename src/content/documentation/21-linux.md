@@ -8,6 +8,12 @@ sudo apt install ./DemandDNS_<version>_amd64.deb
 
 The DNS server works as soon as the app starts; nothing else needs to be set up. Some desktops, such as plain GNOME on Debian, show the tray icon only with an extension for AppIndicator icons.
 
+### Which systems it runs on
+
+- **Tested:** Ubuntu 24.04 with its standard desktop, on Intel/AMD and ARM computers.
+- **Should work, but not tested:** Ubuntu 22.04 and later versions, other editions such as Kubuntu and Xubuntu, and systems based on Ubuntu 22.04 or later, such as Linux Mint 21 and later, Pop!\_OS and Zorin OS 17. Debian 12 and later should work too.
+- **Not supported:** Fedora, Red Hat, openSUSE, Arch and other systems that do not use `.deb` packages.
+
 ### What the package changes on the computer
 
 Linux keeps the ports below 1024 for the administrator. The package adds the file `/usr/lib/sysctl.d/50-demand-dns.conf`, which lets ordinary programs use the ports from 53 up. The app needs 53 for DNS, and 80 and 443 for remote administration. The setting is for the whole computer: every other program may use these ports too. Removing the package puts it back. The DNS settings of the computer are not changed.

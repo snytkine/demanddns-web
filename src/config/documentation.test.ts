@@ -207,6 +207,7 @@ describe('the documentation of the app', () => {
     const content = (id: string) => docTopics.find((entry) => entry.id === id)?.content ?? '';
 
     for (const heading of [
+      'Which systems it runs on',
       'What the package changes on the computer',
       'Next to the DNS service of the system',
       'Using it as the DNS server of this computer',
@@ -214,6 +215,8 @@ describe('the documentation of the app', () => {
       expect(content('linux')).toContain(`\n### ${heading}\n`);
     }
     expect(content('linux')).toContain('sudo apt install ./DemandDNS_<version>_amd64.deb');
+    expect(content('linux')).toMatch(/\n- \*\*Tested:\*\* Ubuntu 24\.04/);
+    expect(content('linux')).toMatch(/\n- \*\*Not supported:\*\* Fedora/);
     expect(content('uninstall')).toMatch(/\n- \*\*Linux:\*\* .+sudo apt purge demand-dns/);
     expect(content('devices')).toContain('gnome-session-inhibit --list');
   });
