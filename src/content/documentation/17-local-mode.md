@@ -7,13 +7,13 @@ In **Local mode** the DNS server answers only this computer. You keep everything
 ### Switch it on or off
 
 - On the **Dashboard**, use the **Local mode** switch at the right of _DNS Server IP address_.
-- In the menu of the menu bar icon (the tray icon on Windows), point to **Local mode ON** or **Local mode OFF** and choose **Local mode**. It has a check mark while Local mode is on.
+- In the menu of the menu bar icon (the tray icon on Windows and Linux), point to **Local mode ON** or **Local mode OFF** and choose **Local mode**. It has a check mark while Local mode is on.
 
 The choice is kept when the app quits. Local mode cannot be switched from the remote administration web interface: switching it on ends remote administration, so it could not be switched off from there again.
 
 ### What changes
 
-- The DNS server answers only queries from this computer itself, sent to **127.0.0.1** or **::1** on port 53. Queries from other devices get no answer. On Windows the server listens on those two addresses only. macOS lets an app use port 53 without administrator rights only on every address at once, so there the port stays open on all addresses and the server ignores what other devices send to it. The Dashboard shows 127.0.0.1 as the DNS Server IP address and says _DNS Server is running in Local mode_.
+- The DNS server answers only queries from this computer itself, sent to **127.0.0.1** or **::1** on port 53. Queries from other devices get no answer. On Windows and Linux the server listens on those two addresses only. macOS lets an app use port 53 without administrator rights only on every address at once, so there the port stays open on all addresses and the server ignores what other devices send to it. The Dashboard shows 127.0.0.1 as the DNS Server IP address and says _DNS Server is running in Local mode_.
 - Remote administration stops: its web server and the name it announces on the network (demanddns.local). It cannot be switched on while Local mode is on. When remote administration was switched on before, it starts again when you switch Local mode off.
 - Other computers and phones that used this server stop getting answers from it.
 - The computer sleeps as usual. Outside Local mode it is kept awake while it serves the network, since other devices depend on it (see _Using it from other devices_).
@@ -24,6 +24,7 @@ Enter 127.0.0.1 as the DNS server of this computer:
 
 - **macOS:** System Settings → Network → choose the connection (for example Wi-Fi) → Details → DNS. Click _+_ under DNS Servers, enter 127.0.0.1, remove any other entry and click OK. The setting of the Wi-Fi connection applies to every Wi-Fi network you join.
 - **Windows:** Settings → Network & internet → choose the connection → Hardware properties (or Wi-Fi properties) → DNS server assignment → Edit. Choose _Manual_, switch on IPv4 and enter 127.0.0.1 as the preferred DNS server.
+- **Linux:** Settings → Network (or Wi-Fi) → the gear next to the connection. On the IPv4 tab switch _Automatic_ off next to DNS and enter 127.0.0.1. On the IPv6 tab switch _Automatic_ off next to DNS and leave the field empty. Click Apply, then switch the connection off and on. See [Demand DNS on Linux](/documentation/linux).
 
 Switch Local mode on before you set the address, and set the address back to automatic before you uninstall the app or quit it for good: while this computer asks 127.0.0.1 and nothing answers there, no name can be looked up.
 

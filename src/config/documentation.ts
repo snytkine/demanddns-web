@@ -50,6 +50,8 @@ const descriptions: Readonly<Record<string, string>> = {
   pause: 'What happens when you pause or restart the DNS server, which caches a restart empties and when to use it.',
   logs: 'Read the DNS query log: results, sources, clients and DNSSEC outcomes, with search and filters.',
   tiers: 'Compare the free version and PRO of Demand DNS: zones, upstream servers, block lists and more.',
+  linux:
+    'Install Demand DNS on Ubuntu, what the package changes for port 53, and how it works next to systemd-resolved.',
   trouble: 'Solve common problems with Demand DNS, such as port 53 already in use or names that do not resolve.',
   certificates: 'Generate, upload and replace the HTTPS certificate of Demand DNS and trust it on other computers.',
   remote: 'Manage Demand DNS from a web browser on another computer: accounts, allowed addresses and HTTPS.',

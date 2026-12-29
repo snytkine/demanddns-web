@@ -14,5 +14,6 @@ The DNS server and the web server of remote administration stop taking new reque
 
 - **macOS:** the Demand DNS app is moved to the Trash, so you can still put it back; empty the Trash to remove it for good. Its folders in Application Support, Caches, WebKit, HTTPStorages, Preferences and Saved Application State in your Library are deleted. An app still opened from the disk image stays there: eject the disk image and delete it yourself.
 - **Windows:** the uninstaller of Demand DNS runs without asking, which also removes the shortcuts and the entry in Installed apps, and the app's folders in AppData are deleted.
+- **Linux:** the system asks for the password of an administrator and removes the package, with the setting it made for the ports. If you cancel, nothing is removed and the app goes on running. Then the app's folders in `.local/share`, `.config` and `.cache` in your home folder are deleted. You can also run `sudo apt purge demand-dns` in a terminal, which leaves those folders.
 
 A certificate authority you trusted on this or other devices stays trusted until you remove it there; the app cannot reach those devices.

@@ -24,7 +24,7 @@ export const pages: readonly SitePage[] = [
   {
     path: '/',
     description:
-      'Demand DNS is a DNS server for macOS and Windows that you host on your own network and manage from a clean graphical interface.',
+      'Demand DNS is a DNS server for macOS, Windows and Linux that you host on your own network and manage from a clean graphical interface.',
     sources: ['src/content/home.md', 'src/content/home-preview.md', 'src/content/cards'],
   },
   {
@@ -58,7 +58,7 @@ export const pages: readonly SitePage[] = [
     path: '/download',
     title: 'Download',
     description:
-      'Download Demand DNS for macOS (Apple Silicon and Intel) or for Windows 10 or later, and run a DNS server on your own computer.',
+      'Download Demand DNS for macOS, for Windows 10 or later or for Linux (Ubuntu 22.04 or later), and run a DNS server on your own computer.',
     sources: ['src/content/download.md', 'src/content/download-notes.md'],
     showsReleases: true,
   },

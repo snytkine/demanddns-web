@@ -1,6 +1,6 @@
 # Features
 
-Demand DNS brings a DNS server for your local network and its administration together in one desktop application for macOS and Windows. Each feature below says whether it is in the **Free** version or in **PRO**.
+Demand DNS brings a DNS server for your local network and its administration together in one desktop application for macOS, Windows and Linux. Each feature below says whether it is in the **Free** version or in **PRO**.
 
 ## Graphical administration
 

@@ -7,7 +7,7 @@ export const previewImage = {
   file: 'og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Demand DNS: a DNS server for your own network, for macOS and Windows',
+  alt: 'Demand DNS: a DNS server for your own network, for macOS, Windows and Linux',
 } as const;
 
 function escapeXml(text: string): string {

@@ -89,8 +89,12 @@ export function parseLatestRelease(data: unknown): LatestRelease | null {
   const assets: Partial<Record<Platform, ReleaseAsset>> = {};
   const mac = pickInstaller(withChecksums, '.dmg');
   const windows = pickInstaller(withChecksums, '-setup.exe');
+  const linux = pickInstaller(withChecksums, '_amd64.deb');
+  const linuxArm = pickInstaller(withChecksums, '_arm64.deb');
   if (mac) assets.mac = mac;
   if (windows) assets.windows = windows;
+  if (linux) assets.linux = linux;
+  if (linuxArm) assets['linux-arm'] = linuxArm;
   return { version, assets };
 }
 

@@ -9,7 +9,7 @@
     />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Demand DNS — DNS server for macOS and Windows</title>
+    <title>Demand DNS — DNS server for macOS, Windows and Linux</title>
     <script>
       // Apply the saved or system theme before first paint to avoid a flash.
       (function () {
@@ -26,7 +26,10 @@
           document.documentElement.dataset.theme = 'light';
         }
         // The Download page shows the buttons of this platform first.
-        if (/windows/i.test(navigator.userAgent)) document.documentElement.dataset.platform = 'windows';
+        var agent = navigator.userAgent;
+        if (/windows/i.test(agent)) document.documentElement.dataset.platform = 'windows';
+        else if (/linux/i.test(agent) && !/android/i.test(agent))
+          document.documentElement.dataset.platform = /aarch64|arm64/i.test(agent) ? 'linux-arm' : 'linux';
       })();
     </script>
   </head>

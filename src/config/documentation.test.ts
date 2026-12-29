@@ -36,7 +36,7 @@ describe('buildTopics', () => {
 });
 
 describe('the documentation of the app', () => {
-  it('has the 24 topics of the app in its order', () => {
+  it('has the 25 topics of the app in its order', () => {
     expect(docTopics.map((topic) => topic.id)).toEqual([
       'start',
       'accessibility',
@@ -58,6 +58,7 @@ describe('the documentation of the app', () => {
       'pause',
       'logs',
       'tiers',
+      'linux',
       'trouble',
       'certificates',
       'remote',
@@ -202,16 +203,61 @@ describe('the documentation of the app', () => {
     expect(topic?.content).toContain('**not encrypted**');
   });
 
+  it('explains the package for Linux, what it changes and how to remove it', () => {
+    const content = (id: string) => docTopics.find((entry) => entry.id === id)?.content ?? '';
+
+    for (const heading of [
+      'Which systems it runs on',
+      'What the package changes on the computer',
+      'Next to the DNS service of the system',
+      'Using it as the DNS server of this computer',
+    ]) {
+      expect(content('linux')).toContain(`\n### ${heading}\n`);
+    }
+    expect(content('linux')).toContain('sudo apt install ./DemandDNS_<version>_amd64.deb');
+    expect(content('linux')).toMatch(/\n- \*\*Tested:\*\* Ubuntu 24\.04/);
+    expect(content('linux')).toMatch(/\n- \*\*Not supported:\*\* Fedora/);
+    expect(content('uninstall')).toMatch(/\n- \*\*Linux:\*\* .+sudo apt purge demand-dns/);
+    expect(content('devices')).toContain('gnome-session-inhibit --list');
+  });
+
   it('says from which version Local mode is available', () => {
     const topic = docTopics.find((entry) => entry.id === 'local-mode');
     expect(topic?.title).toBe('Local mode');
     expect(topic?.content).toContain('\n\n> This feature is available since version 1.7.0\n');
   });
 
+  it('says for every system how to use Local mode on this computer', () => {
+    const topic = docTopics.find((entry) => entry.id === 'local-mode');
+    const steps = topic?.content.split('### Use it on this computer\n')[1]?.split('\n### ')[0] ?? '';
+
+    for (const system of ['macOS', 'Windows', 'Linux']) {
+      expect(steps).toMatch(new RegExp(`\\n- \\*\\*${system}:\\*\\* .+127\\.0\\.0\\.1`));
+    }
+    expect(topic?.content).toContain('On Windows and Linux the server listens on those two addresses only.');
+  });
+
   it('says from which version the accessibility features are available', () => {
     const topic = docTopics.find((entry) => entry.id === 'accessibility');
     expect(topic?.title).toBe('Accessibility and keyboard shortcuts');
     expect(topic?.content).toContain('\n\n> This feature is available since version 1.6.0\n');
+  });
+
+  it('lists the keyboard shortcuts of every system next to each other', () => {
+    const content = docTopics.find((entry) => entry.id === 'accessibility')?.content ?? '';
+    const rows = content
+      .split('\n')
+      .filter((line) => line.startsWith('| '))
+      .map((line) => line.split('|').map((cell) => cell.trim()));
+
+    expect(rows[0]?.slice(1, -1)).toEqual(['Action', 'macOS', 'Windows', 'Linux']);
+    expect(rows.length).toBeGreaterThan(10);
+    for (const row of rows.slice(2)) {
+      expect(row[2], row[1]).toMatch(/^`[⌃⇧⌘]+\+.`$/);
+      expect(row[3], row[1]).toMatch(/^`(Ctrl\+.+|F6)`$/);
+      // The app uses the same keys on Linux as on Windows.
+      expect(row[4], row[1]).toBe(row[3]);
+    }
   });
 
   it('has no leftovers of the conversion: raw tags or unrendered emphasis', () => {
