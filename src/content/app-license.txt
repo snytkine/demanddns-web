@@ -2,9 +2,9 @@ DEMAND DNS SOFTWARE LICENSE AGREEMENT
 
 Version 1.0, 25 December 2026
 
-Copyright 2026 Dmitri Snytkine. All rights reserved.
+Copyright 2026 Demand DNS app developers. All rights reserved.
 
-This is an agreement between you and Dmitri Snytkine, the developer of Demand DNS ("the developer"). It covers the Demand DNS application, its installers, its web interface and its documentation, together called "the app". It covers both the free version and the PRO version.
+This is an agreement between you and the developer of Demand DNS ("the developer"). It covers the Demand DNS application, its installers, its web interface and its documentation, together called "the app". It covers both the free version and the PRO version.
 
 By clicking Agree, or by installing or using the app, you accept this agreement. If you do not accept it, do not install or use the app. If you accept it for a company or another organization, you confirm that you are allowed to do so, and "you" then means that organization.
 
