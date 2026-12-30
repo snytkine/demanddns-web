@@ -100,6 +100,17 @@ describe('the site from the keyboard alone', () => {
     expect(enlarge).toHaveFocus();
   });
 
+  it('copies the email address of the support and keeps the focus on the button', async () => {
+    userEvent.setup(); // Gives jsdom a clipboard, which it does not have.
+    renderSite('/support');
+
+    const copy = await tabTo('button', 'Copy email address');
+    await userEvent.keyboard('{Enter}');
+
+    expect(await screen.findByText('Copied')).toBeInTheDocument();
+    expect(copy).toHaveFocus();
+  });
+
   it('pauses and plays the animation with its button', async () => {
     renderSite('/');
     await screen.findByRole('button', { name: 'Play animation' });

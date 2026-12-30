@@ -63,6 +63,13 @@ export const pages: readonly SitePage[] = [
     showsReleases: true,
   },
   {
+    path: '/support',
+    title: 'Support',
+    description:
+      'Get help with Demand DNS: report a bug or request a feature on GitHub, or send us your questions about the app by email.',
+    sources: ['src/content/support.md', 'src/content/support-contact.md'],
+  },
+  {
     path: '/release-notes',
     title: 'Release notes',
     description: 'What is new in each version of Demand DNS: new features, improvements and fixes, newest first.',

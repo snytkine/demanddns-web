@@ -12,6 +12,7 @@ import { HomePage } from './pages/HomePage';
 import { MarkdownPage } from './pages/MarkdownPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ReleaseNotesPage } from './pages/ReleaseNotesPage';
+import { SupportPage } from './pages/SupportPage';
 import appLicense from './content/app-license.txt?raw';
 import appPrivacy from './content/app-privacy.md?raw';
 import features from './content/features.md?raw';
@@ -43,6 +44,7 @@ export function App() {
                 <Route path="/documentation/:topic?" element={<DocumentationPage />} />
                 <Route path="/tutorials" element={<MarkdownPage title="Tutorials" content={tutorials} />} />
                 <Route path="/download" element={<DownloadPage />} />
+                <Route path="/support" element={<SupportPage />} />
                 <Route path="/release-notes" element={<ReleaseNotesPage />} />
                 <Route path="/privacy" element={<MarkdownPage title="Privacy" content={privacy} />} />
                 <Route path="/app-license" element={<MarkdownPage title="App license" content={appLicensePage} />} />

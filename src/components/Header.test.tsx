@@ -21,7 +21,7 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Demand DNS' })).toHaveAttribute('href', '/');
   });
 
-  it('lists the five navigation items in order, each with an icon', () => {
+  it('lists the six navigation items in order, each with an icon', () => {
     renderHeader();
     const links = within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link');
     expect(links.map((link) => link.textContent)).toEqual([
@@ -30,6 +30,7 @@ describe('Header', () => {
       'Documentation',
       'Tutorials',
       'Download',
+      'Support',
     ]);
     for (const link of links) expect(link.querySelector('.glass-icon')).not.toBeNull();
   });

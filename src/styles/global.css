@@ -374,6 +374,11 @@ a:hover {
   --icon-b: #0a2f7c;
 }
 
+.glass-icon--support {
+  --icon-a: #86bdf2;
+  --icon-b: #2f62b8;
+}
+
 .glass-icon--how-it-works {
   --icon-a: #7aa7f5;
   --icon-b: #1d49ad;
@@ -690,6 +695,52 @@ a:hover {
 .release-more {
   margin-top: 32px;
   font-size: 0.9rem;
+}
+
+/* ---------- Support ---------- */
+.support-email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+/* The button and its message wrap on their own, so the message never moves the button on a phone. */
+.copy {
+  display: contents;
+}
+
+.copy__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  background: var(--glass-strong);
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+}
+
+.copy__button:hover {
+  background: var(--accent-soft);
+}
+
+.copy__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy__status {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 /* ---------- Home: three.js scene ---------- */
@@ -1307,7 +1358,7 @@ a:hover {
 }
 
 /* ---------- Tablet ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1160px) {
   .nav__item {
     padding: 6px 9px 6px 7px;
     gap: 7px;
@@ -1319,7 +1370,7 @@ a:hover {
 }
 
 /* ---------- Mobile: navigation becomes a bottom tab bar ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .app {
     padding-top: 12px;
   }
@@ -1370,7 +1421,8 @@ a:hover {
   }
 
   .nav__item {
-    flex: 1;
+    /* Each tab is as wide as its label needs, so six labels fit on one line on a small phone. */
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 3px;
     padding: 6px 2px 4px;
@@ -1383,6 +1435,17 @@ a:hover {
 
   .footer {
     padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- The smallest phones: the tab labels need the room between them ---------- */
+@media (max-width: 350px) {
+  .nav {
+    gap: 0;
+  }
+
+  .nav__item {
+    padding-inline: 1px;
   }
 }
 
