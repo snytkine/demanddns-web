@@ -1,4 +1,4 @@
-export type IconName = 'home' | 'features' | 'documentation' | 'tutorials' | 'download' | 'how-it-works';
+export type IconName = 'home' | 'features' | 'documentation' | 'tutorials' | 'download' | 'support' | 'how-it-works';
 
 export interface NavItem {
   readonly path: string;
@@ -37,7 +37,14 @@ export const navItems: readonly NavItem[] = [
   { path: '/documentation', label: 'Documentation', shortLabel: 'Docs', icon: 'documentation' },
   { path: '/tutorials', label: 'Tutorials', icon: 'tutorials' },
   { path: '/download', label: 'Download', icon: 'download' },
+  { path: '/support', label: 'Support', icon: 'support' },
 ];
+
+/** Where questions about the app go. */
+export const SUPPORT_EMAIL = 'support@demanddns.com';
+
+/** How long a copy button says that it copied, in milliseconds. */
+export const COPY_MESSAGE_MS = 3000;
 
 /** The links at the end of the footer. */
 export const footerLinks: readonly { readonly path: string; readonly label: string }[] = [

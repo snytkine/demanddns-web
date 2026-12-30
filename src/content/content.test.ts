@@ -6,11 +6,15 @@ import appPrivacy from './app-privacy.md?raw';
 import features from './features.md?raw';
 import homePreview from './home-preview.md?raw';
 import home from './home.md?raw';
+import supportContact from './support-contact.md?raw';
+import support from './support.md?raw';
 
 const pages: Readonly<Record<string, string>> = {
   'app-privacy': appPrivacy,
   features,
   'home-preview': homePreview,
+  support,
+  'support-contact': supportContact,
   ...Object.fromEntries(docTopics.map((topic) => [`documentation/${topic.id}`, topic.content])),
 };
 
