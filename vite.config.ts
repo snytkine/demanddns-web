@@ -10,6 +10,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/polyfills.ts', './src/test/setup.ts'],
+    // The machines of GitHub Actions are much slower than a developer's computer, and their speed varies: a test
+    // that reads the PDF manual went over the default of 5 seconds there and stopped a deployment.
+    testTimeout: 30_000,
     restoreMocks: true,
     unstubGlobals: true,
     coverage: {
