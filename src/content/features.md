@@ -55,7 +55,7 @@ Add your own zones and give workstations, servers, printers and services memorab
 
 _Free and PRO_
 
-Use domain names in your own language and alphabet, such as `bücher.example`, `почта.рф` or `例え.テスト`. Type them as they are when you add your own zones and records: Demand DNS converts them to the form DNS uses, so there is nothing to look up or convert yourself. International names also work when they are forwarded to an upstream server or looked up recursively, and the logs and statistics show them in their own script.
+Use domain names in your own language and alphabet, such as `bücher.example`, `почта.рф` or `例え.テスト`. Type them as they are when you add your own zones and records: Demand DNS converts them to the form DNS uses, so there is nothing to look up or convert yourself. International names also work when they are forwarded to an upstream server or looked up recursively, and the logs and statistics show them in their own script. In PRO, your own DoH, DoT and DoQ servers can have such names too.
 
 See [Zones and records](/documentation/zones) for the details.
 

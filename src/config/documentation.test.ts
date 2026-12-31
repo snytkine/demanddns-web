@@ -221,10 +221,12 @@ describe('the documentation of the app', () => {
     expect(content('devices')).toContain('gnome-session-inhibit --list');
   });
 
-  it('explains international names in the topics about zones and logs', () => {
+  it('explains international names in the topics about zones, encrypted servers and logs', () => {
     const content = (id: string): string => docTopics.find((entry) => entry.id === id)?.content ?? '';
 
     expect(content('zones')).toContain('`bücher.example (xn--bcher-kva.example)`');
+    expect(content('zones')).toContain('rest the pointer on it to see the `xn--` form');
+    expect(content('secure')).toContain('The name can be in any language and alphabet, such as `почта.рф`.');
     expect(content('logs')).toContain('`bücher` finds bücher.example, `büch` does not');
   });
 
