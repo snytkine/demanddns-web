@@ -173,6 +173,19 @@ describe('the content of the pages', () => {
     expect(section).toContain('(/documentation/ipv6)');
   });
 
+  it('presents international domain names right after local names', () => {
+    const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+    const title = 'Support for international domain names';
+    const section = features.split(/^## /m).find((part) => part.startsWith(`${title}\n`)) ?? '';
+
+    expect(titles[titles.indexOf('Local names for local devices') + 1]).toBe(title);
+    expect(section).toContain('_Free and PRO_');
+    for (const text of ['bücher.example', 'zones and records', 'upstream server', 'recursively', 'logs']) {
+      expect(section).toContain(text);
+    }
+    expect(section).toContain('(/documentation/zones)');
+  });
+
   it('presents Local mode right after using it from any device', () => {
     const titles = [...features.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
     const index = titles.indexOf('Local mode');

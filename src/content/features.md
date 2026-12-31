@@ -51,6 +51,14 @@ Add your own zones and give workstations, servers, printers and services memorab
 
 ![Adding a record: its name, and values of any type with their TTLs](screenshot:adding_zone_record)
 
+## Support for international domain names
+
+_Free and PRO_
+
+Use domain names in your own language and alphabet, such as `bücher.example`, `почта.рф` or `例え.テスト`. Type them as they are when you add your own zones and records: Demand DNS converts them to the form DNS uses, so there is nothing to look up or convert yourself. International names also work when they are forwarded to an upstream server or looked up recursively, and the logs and statistics show them in their own script.
+
+See [Zones and records](/documentation/zones) for the details.
+
 ## Export and import
 
 _Free and PRO_

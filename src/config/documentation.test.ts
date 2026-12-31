@@ -221,6 +221,13 @@ describe('the documentation of the app', () => {
     expect(content('devices')).toContain('gnome-session-inhibit --list');
   });
 
+  it('explains international names in the topics about zones and logs', () => {
+    const content = (id: string): string => docTopics.find((entry) => entry.id === id)?.content ?? '';
+
+    expect(content('zones')).toContain('`bücher.example (xn--bcher-kva.example)`');
+    expect(content('logs')).toContain('`bücher` finds bücher.example, `büch` does not');
+  });
+
   it('says from which version Local mode is available', () => {
     const topic = docTopics.find((entry) => entry.id === 'local-mode');
     expect(topic?.title).toBe('Local mode');
