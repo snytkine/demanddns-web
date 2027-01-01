@@ -28,6 +28,8 @@ The file is JSON, which any text editor can open. It holds only values you enter
 - With **Allow Lists**: every Allow List: its name, whether it is enabled, and its domains.
 - The time of the export and the version of the file layout, so the app can recognise the file.
 
+International names are written in their own script, such as `почта.рф`, and importing the file turns them back into the form DNS uses (punycode). You can also import a file that has them in punycode, such as `xn--80a1acny.xn--p1ai`. Version 1.12.0 and older cannot import a file with international names in their own script, unless they are only in Allow Lists.
+
 ### What is never saved to the file
 
 No accounts, passwords or other private information are written to the file. In particular it never holds:
